@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Soft-Close Szenenwahl</title>
-<meta name="claude:search" content="Auswahlseite für das Comic-Reel Soft-Close über einen Küchenmonteur, der im Spülenschrank einschläft. Acht Szenen mit je zwei oder drei Videovarianten antippen, die eigene Fassung am Stück abspielen und den Auswahlcode kopieren. Gelb-orange Baustellenoptik, eine Art Storyboard oder Videoschnitt zum Antippen.">
+<meta name="claude:search" content="Auswahlseite für das Reel Soft-Close über einen Küchenmonteur, der mit dem Kopf im Hängeschrank einschläft. Acht Szenen mit je zwei oder drei Videovarianten antippen, die eigene Fassung am Stück abspielen und den Auswahlcode kopieren. Gelb-orange Baustellenoptik, eine Art Storyboard oder Videoschnitt zum Antippen.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffdf9f,#2a1c12);--ink:light-dark(#22191a,#fff1d6);--card:light-dark(#fff6e2,#3b291b);--or:#ff7a1c;--teal:light-dark(#0f6f6c,#6fd3cd);--line:#22191a}
@@ -33,16 +33,8 @@ button:focus-visible,video:focus-visible{outline:4px solid var(--teal);outline-o
 <main><div class="play"><video id="full" playsinline controls preload="none"></video><p id="now">Deine Fassung am Stück</p></div><div id="list" style="display:grid;gap:30px"></div></main>
 <div id="bar"><button id="go">Meine Fassung ansehen</button><button id="copy">Code kopieren</button><span id="code"></span></div>
 <script>{
-const SC=[
-["Auftakt",["„Um drei kommt die Kundin! Dann steht die Küche!“","„Was ist das denn hier? In einer Stunde kommt die Kundin!“"]],
-["Mareks Antwort",["„Spokojnie, Szefie! Muss ich nur noch, kurwa, schnell machen Siphon.“","„Bez stresu! Erst Kaffee, dann Küche.“","„Um drei? Kurwa, um drei ich bin schon zu Hause!“"]],
-["Eingeschlafen",["Am Telefon: „Der Mann ist eine Maschine!“","Am Telefon: „Der macht nicht mal Pause!“"]],
-["Das Verhör",["Überstunden? Stille. Mehr Geld? BRRRMM!","Samstag? Stille. Feierabend? BRRRMM!"]],
-["Entdeckt",["„Das ist doch kein Bohrer.“ Marek träumt von Mama.","„Und wer bohrt dann weiter?“ Marek murmelt: „Kurwa… nie teraz…“"]],
-["Aufgewacht",["„MAREK!“ „Kurwa! Szefie! Ich teste nur Schrank!“","„Feierabend!“ „Kurwa! Schon? Dann bis morgen, Szefie!“","„MAREK!“ „Kurwa! Eee… Amen.“"]],
-["Die Ausrede",["„Hören Sie mal, wie leise ist Schrank! Soft-Close.“","„Ich hab nur Augen kontrolliert. Von innen.“"]],
-["Das Ende",["Krause legt sich dazu: „Kurwa… Rutsch mal.“","Die Kundin fragt, ob Marek da drin bleibt: „Kurwa… Der ist eingebaut.“"]]];
-const L="ABC",$=i=>document.getElementById(i),KEY="softclose1";let P=SC.map(()=>0);
+const SC=[["Auftakt", ["„Marek! Um drei kommt die Kundin!“", "„Marek! Steht die Küche?“ „Küche fast fertig, Chef.“"]], ["Mareks Antwort", ["„Nur noch, kurwa, schnell machen Schrank.“ Dann schläft er ein.", "„Erst Kaffee, dann Küche.“ Dann schläft er ein.", "„Um drei? Kurwa, um drei ich bin schon zu Hause!“ Dann schläft er ein."]], ["Krause hört Bohren", ["„Der Mann ist eine Maschine!“", "„Der macht nicht mal Pause!“"]], ["Krauses Fragen", ["Überstunden? Stille. Mehr Geld? BRRRMMM.", "Samstag? Stille. Feierabend? BRRRMMM."]], ["Der Verdacht", ["„Das ist kein Bohrer.“ „Mama… noch fünf Minuten…“", "„Akku ist leer. Wer bohrt dann?“ „Kurwa… nicht jetzt…“"]], ["Das Aufwachen", ["„MAREK!“ „Kurwa! Chef! Ich teste nur Schrank!“", "„Feierabend!“ „Schon? Kurwa. Bis morgen, Chef!“", "„MAREK!“ „Kurwa! Äh… Amen.“"]], ["Die Ausrede", ["„Ist Soft-Close. Prima Qualität.“", "„Nur Augen kontrolliert. Von innen.“"]], ["Das Ende", ["Krause: „Kurwa. Rutsch mal.“ Beide schlafen, die Kundin schwärmt.", "Die Kundin fragt, ob Marek drin bleibt: „Kurwa. Der ist eingebaut.“"]]];
+const L="ABC",$=i=>document.getElementById(i),KEY="softclose3d";let P=SC.map(()=>0);
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.length==8)P=o.map((v,i)=>SC[i][1][v]?v:0)}catch(e){}
 const h=window.claude?.hot;h?.snapshot?.(()=>({P}));if(h?.data?.P)P=h.data.P;
 $("list").innerHTML=SC.map(([t,v],i)=>`<section><h2>Szene ${i+1}: ${t}</h2><div class="row" style="--n:${v.length}">${v.map((d,j)=>`<div class="v" id="v${i}${j}"><video src="${i+1}${L[j]}.mp4" poster="${i+1}${L[j]}.jpg" preload="none" playsinline tabindex="0" aria-label="Szene ${i+1}, Variante ${L[j]} abspielen"></video><p>${d}</p><button data-i="${i}" data-j="${j}"></button></div>`).join("")}</div></section>`).join("");

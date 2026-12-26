@@ -87,7 +87,7 @@ for n,x in T["sfx"]:
         for i in range(4): put(fx,x+.1+i*.21,tok(700,.12)+flt(nz(.08),2500)*np.exp(-tt(.08)*60)*.12,.9-.1*i)
     elif n=="fin":
         for q in(45,57,60,64,69): put(mu,x,pluck(q,.5,.05))
-v=sf.read("vo.wav")[0]
+v=sf.read("vo.wav")[0]; v=np.pad(v,(0,max(0,N-len(v))))[:N]
 def verb(x,d,w): i=r.standard_normal(int(d*SR))*np.exp(-np.arange(int(d*SR))/SR*7/d); i/=np.sqrt((i**2).sum()); return x+w*fftconvolve(x,i)[:len(x)]
 v=verb(v,.35,.10)
 e=np.convolve(np.abs(v),np.ones(4800)/4800,"same"); duck=1-.62*np.clip(e/.03,0,1); duck=np.convolve(duck,np.ones(7200)/7200,"same")

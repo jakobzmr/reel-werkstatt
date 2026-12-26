@@ -40,7 +40,7 @@ w=bpy.data.worlds.new("w"); SC.world=w; w.use_nodes=True; w.node_tree.nodes["Bac
 room()
 for X in(0,10): al((X-1.2,-2.2,2.5),62,1.0,(1,.93,.82),(X,.2,1.1)); al((X+1.5,-1.4,2.45),30,.8,(.85,.92,1),(X,.2,1.1))
 LI=al((.4,2.0,2.0),16,.5,(1,.9,.75),(.25,.6,1.6))
-SC.render.engine="CYCLES"; c=SC.cycles; c.samples=SPP; c.use_denoising=True; c.max_bounces=1; c.diffuse_bounces=1; c.glossy_bounces=0; c.transmission_bounces=0; c.use_adaptive_sampling=False; c.caustics_reflective=False; c.caustics_refractive=False; SC.render.resolution_x=W; SC.render.resolution_y=H; SC.view_settings.view_transform="Standard"; SC.render.image_settings.file_format="PNG"; SC.render.image_settings.compression=15; SC.render.threads_mode="FIXED"; SC.render.threads=int(os.environ.get("TH",4)); SC.render.use_persistent_data=True
+SC.render.engine="CYCLES"; c=SC.cycles; c.samples=SPP; c.use_denoising=True; c.denoising_prefilter="FAST"; c.seed=1; c.max_bounces=1; c.diffuse_bounces=1; c.glossy_bounces=0; c.transmission_bounces=0; c.use_adaptive_sampling=False; c.caustics_reflective=False; c.caustics_refractive=False; SC.render.resolution_x=W; SC.render.resolution_y=H; SC.view_settings.view_transform="Standard"; SC.render.image_settings.file_format="PNG"; SC.render.image_settings.compression=15; SC.render.threads_mode="FIXED"; SC.render.threads=int(os.environ.get("TH",4)); SC.render.use_persistent_data=True
 BASE=set(o.name for o in bpy.data.objects); MB=set(m.name for m in bpy.data.meshes)
 ez=lambda x:max(0,min(1,x))**2*(3-2*max(0,min(1,x)))
 MX,KX=.18,.80
