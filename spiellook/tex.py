@@ -46,3 +46,13 @@ def door():
 sv(door(),"door")
 def hand(c): return noise(Image.new("RGB",(32,32),c),9,3)
 sv(hand((206,146,116)),"handK"); sv(hand((196,142,112)),"handM")
+def torsoF():
+    w,h=256,256; im=noise(Image.new("RGB",(w,h),(112,66,138)),12,4); d=ImageDraw.Draw(im); [d.line([(x,0),(x,h)],fill=(96,54,120)) for x in range(0,w,6)]; d.polygon([(100,0),(156,0),(128,60)],fill=(236,226,210)); d.line([(128,60),(128,h)],fill=(70,36,90),width=3); [d.ellipse([124,y,132,y+8],fill=(230,200,120)) for y in range(76,250,34)]
+    for k in range(9): a=np.pi*k/8; x=128+22*np.cos(a); y=10+22*np.sin(a); d.ellipse([x-4,y-4,x+4,y+4],fill=(244,240,228),outline=(180,170,150))
+    return im
+sv(torsoF(),"torsoF"); sv(noise(Image.new("RGB",(64,64),(112,66,138)),12,4),"sleeveF"); sv(noise(Image.new("RGB",(64,64),(86,78,74)),9,3),"skirtF"); sv(hand((222,176,152)),"handF"); sv(noise(Image.new("RGB",(32,32),(214,60,48)),6),"beule")
+def tuer():
+    im=Image.open("t/door.png").copy(); d=ImageDraw.Draw(im); d.rectangle([17,24,46,38],fill=(240,240,232),outline=(40,40,40)); 
+    from PIL import ImageFont
+    d.text((20,26),"KÜCHE",fill=(200,30,20),font=ImageFont.truetype("px2.ttf",11)); return im
+sv(tuer(),"tuer"); ph("painted_plaster_wall","hallw",128,(150,180,186),1.4)

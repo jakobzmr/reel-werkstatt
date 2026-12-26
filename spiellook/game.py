@@ -85,16 +85,17 @@ def head(par,name,hw=.205,loc=(0,0,0),rot=(0,0,0),blink=0,jaw=0,crown=1.0,anger=
     STEP=[(.55,.10,.55),(.93,.30,.9),(.98,.55,.9),(.90,.80,.78),(.62,1.0,.6),(.25,1.08,.35)]
     for g,dy,ug in STEP:
         R=[]
-        for i,k in zip(OV,sm):
+        for i,k,ks in zip(OV,sm,sil):
             o=Q[i]; lo=max(0,-o.z/(abs(V[152].z)+1e-6)); kk=1+(k-1)*g if g in(.55,) else k*g; kz=kk*(crown if o.z>0 else 1)
             v=Vector((o.x*kk,o.y+(dep*dy+.0)*(1-.25*lo)-(o.y-.0)*min(1,dy),o.z*kz*(1-.10*lo*(dy>.3)) + (.18*hw*lo*dy))); 
-            R.append(len(Q)); Q.append(v); q=1+(k-1)*g if g==.55 else k*ug; UV.append(((cx+(x[i]-cx)*q)/iw,1-(cy+(y[i]-cy)*min(q,1.0 if lo>.55 else 9))/ih))
+            R.append(len(Q)); Q.append(v); ks=min(k,ks); q=1+(ks-1)*.5 if g==.55 else 1+(ks-1)*.8 if ug>.85 else ks*ug; UV.append(((cx+(x[i]-cx)*q)/iw,1-(cy+(y[i]-cy)*min(q,1.0 if lo>.55 else 9))/ih))
         rings.append(R)
+    yt=y[10]; bh=max(.12*(cy-yt),(sm[0]-1)*(cy-yt)); HB=lambda v:((cx+v.x/s*.55)/iw,1-(yt-bh*.45-max(-1,min(1,v.z/(hw*.75)))*bh*.38)/ih); nT=len(T)
     F=list(T)
     for A,B in zip(rings,rings[1:]):
         for i in range(36): j=(i+1)%36; F.append((A[i],B[i],B[j],A[j]))
     F.append(tuple(rings[-1]))
-    me=bpy.data.meshes.new("head"); me.from_pydata(Q,[],F); u=me.uv_layers.new(); [setattr(u.data[l.index],"uv",UV[l.vertex_index]) for l in me.loops]
+    me=bpy.data.meshes.new("head"); me.from_pydata(Q,[],F); u=me.uv_layers.new(); [setattr(u.data[li],"uv",HB(Q[me.loops[li].vertex_index]) if q.index>=nT+36*3 else UV[me.loops[li].vertex_index]) for q in me.polygons for li in q.loop_indices]
     bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free()
     o=obj(me,par,mat("face_"+name,path=D+name+"_lo.png"),loc,rot); m=Q[13]
     if jaw>.002: box(o,(0,m.y+.030,mz-jaw*.45),(abs(V[308].x-V[78].x)*.80,.004,jaw*1.0+.006),mat("dark")); box(o,(0,m.y+.026,mz-.004),(abs(V[308].x-V[78].x)*.62,.004,.007),mat("teeth"))

@@ -12,10 +12,14 @@ Werkzeuge für kurze Comedy-Reels (9:16) im Konsolenspiel-Look. Das Thema ist au
 - Rund 30 Sekunden, Schnitt etwa alle 1,5 Sekunden (über 60 Sekunden, wenn es für die TikTok-Vergütung zählen soll)
 - „pov: …“ oben am Anfang, Sätze mit 2 bis 6 Wörtern, trockener Schluss
 - Eigene Figuren: keine Gesichter, Namen oder Sprüche fremder Kanäle, keine echten Personen
+- Frauen grundsätzlich etwas kleiner als Männer (`frau=True` in `film/anim.py`)
+- Marek spricht nur Deutsch mit polnischem Akzent, einziges polnisches Wort ist „kurwa“
 - Als KI-Inhalt kennzeichnen
 
 ## Ordner
 - `spiellook/`: Blender-Figuren und Kulisse (`game.py`), Texturen (`tex.py`), Gesichtspunkte (`lm.py`), Untertitel (`cap.py`)
+- `film/`: Schnittplan, Animation, Musik und Zusammensetzen
+- `figuren/`: freigegebene Gesichter mit Gesichtspunkten
 - `szenenwahl/`: Vorschau-Clips, Musik und Auswahlseite
 - `stimmen/`: Sprachausgabe und Prüfung
 - `restzeit/`: Seite mit Countdown bis zum fertigen Video
