@@ -1,0 +1,14 @@
+# final.py OUT VAR.. : gewaehlte Szenen zu einem Zeitplan verbinden
+import sys,json,glob,os,numpy as np,soundfile as sf
+O=sys.argv[1]; V=sys.argv[2:]; os.makedirs(O+"/f/f",exist_ok=True); [os.remove(x) for x in glob.glob(O+"/f/*/*.png")+glob.glob(O+"/f/*.png")]
+D=dict(mus=[],drill=[],snore=[],sfx=[],shots=[],lines=[],pov=None,txt=[]); n=0; vo=[]; SR=48000; sc=[]
+for v in V:
+    T=json.load(open(f"w/{v}/timing.json")); F=sorted(glob.glob(f"w/{v}/f/f????.png")); o=n/12
+    for i,p in enumerate(F): os.symlink(os.path.abspath(p),f"{O}/f/f{n+i:04d}.png")
+    for k in("drill","snore","shots","lines","txt"): D[k]+=[[x[0]+o,x[1]+o]+x[2:] for x in T[k]]
+    D["sfx"]+=[[a,t+o] for a,t in T["sfx"]]
+    if T["pov"]: D["pov"]=[T["pov"][0]+o,T["pov"][1]+o,T["pov"][2]]
+    x=sf.read(f"w/{v}/vo.wav")[0]; L=len(F)*SR//12; vo.append(np.pad(x,(0,max(0,L-len(x))))[:L]); n+=len(F); sc.append((v,round(o,2)))
+d=n/12; D["dur"]=d; s=dict(sc); g=[t for v,t in sc]
+D["mus"]=[["g",0,g[4],1,.5],["g",g[6]+.3,d,1,.5]]   # Stille ab dem Verdacht bis zur Ausrede
+json.dump(D,open(O+"/timing.json","w"),ensure_ascii=False); sf.write(O+"/vo.wav",np.concatenate(vo),SR); print(sc,round(d,2),n)

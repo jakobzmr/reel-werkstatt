@@ -1,7 +1,7 @@
 # comp.py DIR OUT.mp4 OUT.jpg : Bilder + Schrift + Ton
 import sys,json,glob,subprocess,random,math,os
 from PIL import Image,ImageDraw,ImageFont
-d,o,j=sys.argv[1:4]; W,H=720,1280; T=json.load(open(d+"/timing.json")); F=sorted(glob.glob(d+"/f/f????.png")); G=os.environ["GAME"]
+d,o,j=sys.argv[1:4]; W,H=720,1280; T=json.load(open(d+"/timing.json")); F=sorted(glob.glob(d+"/f/f????.png") or glob.glob(d+"/f/f/f????.png")); G=os.environ["GAME"]
 def font(z): f=ImageFont.truetype(G+"/px.ttf",z); f.set_variation_by_axes([700]); return f
 def wrap(D,s,f,w):
     L=[""]
@@ -19,11 +19,11 @@ for i,q in enumerate(F):
     for a,b,s in T["txt"]:
         if a<=t<b: r=random.Random(i); big=s[0]=="B" and s[1]=="O"; put(im,s,(380 if not big else 330)+r.randint(-9,9),104 if big else 88,r.choice([5,7,9]) ,W/2+r.randint(-10,10),(255,214,40))
     for a,b in T["snore"]:
-        if a<=t<b+.25:
+        if a<=t<b+.1:
             for k in range(3):
                 y=(t-a)*150-k*45
                 if y>0: put(im,"Z",470-y,44+k*14,8+k*4,470+k*52+12*math.sin(t*5+k),(255,255,255))
-    c=next((l for l in T["lines"] if l[0]-.05<=t<=l[1]+.15),None)
+    ce=lambda x:next((q[1] for q in T["shots"] if q[0]<=x<q[1]),1e9); c=next((l for l in T["lines"] if l[0]-.05<=t<=l[1]+.15 and t<ce(l[1]-.05)-.01),None)
     if c: put(im,c[3],int(H*.70),50,0,W/2,{"K":(255,255,255),"M":(255,236,120),"F":(236,200,255)}[c[2]]); 
     if c and (best is None or abs(t-(c[0]+.4))<.06): best=im.copy()
     p.stdin.write(im.tobytes())
