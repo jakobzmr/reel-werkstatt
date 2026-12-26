@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restzeit Baustellen-Reels</title>
+<meta name="claude:search" content="Restzeit-Anzeige für die Produktion der Baustellen-Reels. Zeigt einen großen Countdown bis zum fertigen Video, einen Fortschrittsbalken und die einzelnen Arbeitsschritte mit Stand. Orange Warnwesten-Optik, eine Art Render-Monitor oder Countdown-Timer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffdf9f,#2a1c12);--ink:light-dark(#22191a,#fff1d6);--card:light-dark(#fff6e2,#3b291b);--mute:light-dark(#6d5236,#cdb592)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+header{background:#ff7a1c;color:#22191a;text-align:center;padding:28px 16px 26px;border-block:14px solid #f5f2d0;border-top:0}
+h1{font-size:20px;font-weight:700;line-height:1.2;margin:0}
+#clock{font:400 clamp(84px,27vw,190px)/1 Bangers,Impact,sans-serif;font-variant-numeric:tabular-nums;margin:10px 0 4px}
+#clock.t{font-size:clamp(44px,12vw,90px)}
+#sub{margin:0;font-weight:700}
+main{max-width:640px;margin:auto;padding:24px 16px 48px}
+#track{height:34px;border:4px solid #22191a;border-radius:17px;background:var(--card);overflow:hidden}
+#fill{height:100%;width:0;background:repeating-linear-gradient(-45deg,#ffc93c 0 16px,#22191a 16px 32px)}
+#pct{font-weight:800;margin:6px 0 24px}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;gap:12px;justify-content:space-between;padding:13px 2px;border-bottom:2px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+li b{font-weight:700}li span{color:var(--mute);text-align:right;flex:none}
+li.run b{font-weight:800}li.run span{color:var(--ink);font-weight:800}
+#stamp{color:var(--mute);font-size:15px;margin-top:20px}
+</style></head><body>
+<header><h1 id="ttl">Reel „Soft-Close“</h1><div id="clock" class="t" role="timer">Lädt …</div><p id="sub">Der Stand wird geholt.</p></header>
+<main><div id="track" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div><p id="pct"></p><ol id="steps"></ol><p id="stamp"></p></main>
+<script type="module">{
+const $=i=>document.getElementById(i);let d=null;
+const hm=x=>new Date(x).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+function tick(){if(!d)return;const now=Date.now(),L=(Date.parse(d.eta)-now)/1000,c=$("clock");let tx,sub;
+ if(d.state=="wait"){tx=String(d.head||"Du bist dran");sub=String(d.note||"")}
+ else if(d.state=="done"){tx="Fertig!";sub=String(d.note||"Das Video liegt im Chat.")}
+ else if(!(L>0)){tx="Gleich …";sub="Es dauert länger als geschätzt. Eine neue Zeit folgt."}
+ else{const h=Math.floor(L/3600),m=Math.floor(L%3600/60),s=Math.floor(L%60),p=v=>String(v).padStart(2,"0");tx=h?`${h}:${p(m)}:${p(s)}`:`${m}:${p(s)}`;sub=`${d.goal||"Fertig"} gegen ${hm(d.eta)} Uhr (geschätzt)`}
+ c.textContent=tx;c.classList.toggle("t",!/^\d/.test(tx));$("sub").textContent=sub;
+ let q=d.state=="done"?1:+d.p0||0;if(d.state=="run"&&d.eta&&d.since){const a=Date.parse(d.since),b=Date.parse(d.eta);q+=((+d.p1||1)-q)*Math.min(.97,Math.max(0,(now-a)/(b-a)))}
+ const P=Math.round(q*100);$("fill").style.width=P+"%";$("track").setAttribute("aria-valuenow",P);$("pct").textContent=P+" % geschafft"}
+function paint(){$("ttl").textContent=d.title||"";$("steps").replaceChildren(...(d.steps||[]).map(s=>{const l=document.createElement("li"),b=document.createElement("b"),n=document.createElement("span");b.textContent=s.name;n.textContent=s.info;l.className=s.state=="run"?"run":"";l.append(b,n);return l}));tick()}
+setInterval(tick,1000);
+const fail=x=>{if(!d){$("clock").textContent="Kein Stand";$("sub").textContent=x}};const tm=setTimeout(()=>fail("Bitte die Seite neu öffnen."),12000);
+const db=await window.claude?.use?.("db");
+if(!db)fail("Die Daten sind hier nicht erreichbar. Bitte angemeldet in Claude öffnen.");
+else db.doc("status/current").onSnapshot(s=>{clearTimeout(tm);if(!s.exists)return fail("Noch kein Stand eingetragen.");d=s.data();$("stamp").textContent="Letzte Meldung vom Rechner: "+(d.updated?hm(d.updated)+" Uhr. Dazwischen zählt die Seite selbst weiter.":"");paint()},()=>fail("Der Stand konnte nicht geladen werden."));
+}</script></body></html>

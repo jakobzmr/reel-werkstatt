@@ -1,0 +1,6 @@
+__pycache__/
+*.wav
+*.mp4
+*.gguf
+*.safetensors
+modelle/
