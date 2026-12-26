@@ -38,7 +38,7 @@ def limb(par,a,b,r0,r1,m,n=8):
 OV=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109]
 EYE=[([246,161,160,159,158,157,173],[7,163,144,145,153,154,155],33,133),([466,388,387,386,385,384,398],[249,390,373,374,380,381,382],263,362)]
 LU=[191,80,81,82,13,312,311,310,415]; LD=[95,88,178,87,14,317,402,318,324]; OUTD=[146,91,181,84,17,314,405,321,375]; MIDD=[77,90,180,85,16,315,404,320,307,96,89,179,86,15,316,403,319,325]
-def head(par,name,hw=.205,loc=(0,0,0),rot=(0,0,0),blink=0,jaw=0,crown=1.0):
+def head(par,name,hw=.205,loc=(0,0,0),rot=(0,0,0),blink=0,jaw=0,crown=1.0,anger=0):
     J=json.load(open(D+name+".json")); im=bpy.data.images.load(D+name+".png",check_existing=True); iw,ih=im.size; px=np.array(im.pixels[:]).reshape(ih,iw,-1)[::-1,:,:3]
     P=np.array(J["p"]); x=P[:,0]*iw; y=P[:,1]*ih; z=P[:,2]*iw; s=hw/(x[OV].max()-x[OV].min()); cx=(x[OV].max()+x[OV].min())/2; cy=(y[10]+y[152])/2; zc=z[OV].mean()
     V=[Vector(((a-cx)*s,(c-zc)*s,-(b-cy)*s)) for a,b,c in zip(x,y,z)]; UV=[(a/iw,1-b/ih) for a,b in zip(x,y)]
@@ -65,6 +65,11 @@ def head(par,name,hw=.205,loc=(0,0,0),rot=(0,0,0),blink=0,jaw=0,crown=1.0):
         if i in up: continue
         w=1 if i in LD or i in OUTD or i in MIDD else max(0,min(1,(mz-v.z)/(abs(mz-ch)*.45)))
         if w and v.y<.6*max(q.y for q in V): Q[i].z-=jaw*w; Q[i].y+=jaw*w*.25
+    if anger:
+        for c,q in((55,1),(285,1)):
+            for i,v in enumerate(V):
+                d=hypot(v.x-V[c].x,v.z-V[c].z)/(hw*.16)
+                if d<1 and v.z>V[159].z+hw*.03: Q[i].z-=anger*hw*.055*(1-d); Q[i].x-=(1 if V[c].x>0 else -1)*anger*hw*.02*(1-d)
     # Schaedel: Umriss im Foto suchen
     n0=len(Q); rings=[[i for i in OV]]; dep=hw*1.0; sil=[]
     for i in OV:
@@ -91,8 +96,8 @@ def head(par,name,hw=.205,loc=(0,0,0),rot=(0,0,0),blink=0,jaw=0,crown=1.0):
     F.append(tuple(rings[-1]))
     me=bpy.data.meshes.new("head"); me.from_pydata(Q,[],F); u=me.uv_layers.new(); [setattr(u.data[l.index],"uv",UV[l.vertex_index]) for l in me.loops]
     bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(me); bm.free()
-    o=obj(me,par,mat("face_"+name,path=D+name+".png"),loc,rot); m=Q[13]
-    if jaw>.002: box(o,(0,m.y+.022,mz-jaw*.45),(abs(V[308].x-V[78].x)*.95,.004,jaw*1.5+.01),mat("dark")); box(o,(0,m.y+.016,mz-.003),(abs(V[308].x-V[78].x)*.55,.004,.012),mat("white"))
+    o=obj(me,par,mat("face_"+name,path=D+name+"_lo.png"),loc,rot); m=Q[13]
+    if jaw>.002: box(o,(0,m.y+.030,mz-jaw*.45),(abs(V[308].x-V[78].x)*.80,.004,jaw*1.0+.006),mat("dark")); box(o,(0,m.y+.026,mz-.004),(abs(V[308].x-V[78].x)*.62,.004,.007),mat("teeth"))
     o["top"]=max(q.z for q in Q); o["w"]=max(abs(q.x) for q in Q); o["bot"]=V[152].z; return o
 # ---------- Figuren ----------
 def hand(par,p,d,m,point=False,side=1):
@@ -105,13 +110,13 @@ def drill(par,loc,rot):
 def man(k,loc,rz,arms,hrot=(0,0,0),blink=0,jaw=0,lean=0,**kw):
     K=k=="krause"; r=empty(None,loc,rz); b=empty(r,(0,0,.86)); b.rotation_euler=(lean,0,0); w=.255 if K else .205; sl=mat("shirtK",2) if K else mat("grey",1); pt=mat("pantsK" if K else "denim",1.5); hm=mat("handK" if K else "handM")
     prof=[(w*.92,-.06),(w*1.12 if K else w*.98,.08),(w*1.14 if K else w*1.0,.20),(w*1.02,.36),(w*.98,.46),(w*.62,.55),(.085,.585)]; lathe(b,prof,mat("torsoK" if K else "torsoM"),1.05,.74 if K else .68,n=12)
-    lathe(b,[(.078,.55),(.072,.68)],hm,n=8)
+    lathe(b,[(.082 if K else .072,.54),(.070 if K else .060,.67)],mat("neck_"+k,1),n=8)
     for q in(-1,1):
         hip=(q*w*.5,0,.86); kn=(q*w*.56,-.03,.46); an=(q*w*.56,0,.09); limb(r,hip,kn,.112 if K else .10,.082,pt); limb(r,(kn[0],kn[1],.49),an,.084,.072,pt); box(r,(an[0],-.055,.05),(.105,.27,.10),mat("boot")); box(r,(an[0],-.055,.012),(.112,.285,.024),mat("dark"))
         sh=(q*w*1.0,0,.47); el,ha,op=arms[0 if q<0 else 1]; limb(b,sh,el,.078 if K else .07,.058,sl); limb(b,el,ha,.060,.046,sl if K else hm); hd=Vector(ha)-Vector(el)
         if op.get("dir"): hd=Vector(op["dir"])
         hand(b,ha,hd,hm,op.get("point",False),-q)
-    h=head(b,k,hw=.225 if K else .205,loc=(0,-.035,.80 if K else .79),rot=hrot,blink=blink,jaw=jaw,**kw)
+    h=head(b,k,hw=.25 if K else .232,loc=(0,-.045,.775 if K else .765),rot=hrot,blink=blink,jaw=jaw,**kw)
     if K:
         t=h["top"]; R=h["w"]*1.13; hl=empty(h,(0,.085,t*.52)); lathe(hl,[(R*1.02,0),(R*1.0,.05),(R*.88,.10),(R*.6,.145),(R*.2,.165)],mat("helm"),1,1.12,n=12); lathe(hl,[(R*1.10,-.008),(R*1.10,.008)],mat("helm"),1,1.18,n=12); box(hl,(0,-R*1.22,-.002),(R*1.3,.09,.014),mat("helm"),(.12,0,0)); box(hl,(0,0,.158),(.045,R*1.35,.022),mat("helm"))
     return r,b,h
@@ -131,10 +136,10 @@ def setup():
     SC.render.engine="CYCLES"; c=SC.cycles; c.samples=SPP; c.use_denoising=True; c.max_bounces=2; c.diffuse_bounces=2; c.use_adaptive_sampling=True; c.adaptive_threshold=.05; SC.render.resolution_x=W; SC.render.resolution_y=H; SC.view_settings.view_transform="Standard"; SC.render.image_settings.file_format="PNG"; SC.render.threads_mode="FIXED"; SC.render.threads=4
 SHOT=sys.argv[2]; room(); light(); setup()
 if SHOT=="wide":
-    man("krause",(-.42,-.35,0),.55,[((-.36,-.10,.22),(-.27,-.27,.13),{}),((.38,-.20,.38),(.36,-.42,.56),{"point":1,"dir":(.05,-.15,1)})],hrot=(0,0,.15),jaw=.022)
-    m=man("marek",(.42,-.25,0),-.35,[((-.31,-.06,.22),(-.22,-.28,.22),{}),((.30,-.05,.20),(.22,-.24,.08),{})],hrot=(.10,.12,-.05),blink=.45); drill(m[1],(-.19,-.36,.26),(0,0,2.6)); cam((-.25,-2.75,1.02),(.02,-.2,1.33),42)
+    man("krause",(-.38,-.35,0),.5,[((-.36,-.10,.22),(-.27,-.27,.13),{}),((.38,-.20,.38),(.36,-.42,.56),{"point":1,"dir":(.05,-.15,1)})],hrot=(0,0,.15),jaw=.018,anger=1)
+    m=man("marek",(.37,-.25,0),-.3,[((-.31,-.06,.22),(-.22,-.28,.22),{}),((.30,-.05,.20),(.22,-.24,.08),{})],hrot=(.10,.12,-.05),blink=.45); drill(m[1],(-.19,-.36,.26),(0,0,2.6)); cam((-.22,-3.0,1.05),(-.03,-.2,1.32),43)
 if SHOT=="krause":
-    man("krause",(0,-.35,0),.12,[((-.36,-.10,.22),(-.30,-.30,.10),{}),((.38,-.20,.36),(.31,-.38,.56),{"point":1,"dir":(-.05,-.1,1)})],hrot=(.05,0,-.1),jaw=.03); cam((.12,-1.75,1.55),(.02,-.3,1.50),36)
+    man("krause",(0,-.35,0),.12,[((-.36,-.10,.22),(-.30,-.30,.10),{}),((.38,-.20,.36),(.31,-.38,.56),{"point":1,"dir":(-.05,-.1,1)})],hrot=(.05,0,-.1),jaw=.024,anger=1); cam((.28,-1.8,1.22),(.03,-.3,1.50),42)
 if SHOT=="marek":
-    m=man("marek",(0,-.35,0),-.15,[((-.31,-.06,.20),(-.10,-.27,.22),{}),((.30,-.05,.20),(.08,-.27,.20),{})],hrot=(.28,.22,.1),blink=1,jaw=.014,lean=.06); drill(m[1],(0,-.33,.33),(0,-.5,.2)); cam((-.1,-1.75,1.50),(0,-.3,1.44),36)
+    m=man("marek",(0,-.35,0),-.15,[((-.31,-.06,.20),(-.10,-.27,.22),{}),((.30,-.05,.20),(.08,-.27,.20),{})],hrot=(.28,.22,.1),blink=1,jaw=.014,lean=.06); drill(m[1],(0,-.33,.33),(0,-.5,.2)); cam((-.25,-1.85,1.36),(0,-.3,1.47),40)
 SC.render.filepath=os.path.abspath(sys.argv[1]); t=time.time(); bpy.ops.render.render(write_still=True); print("ZEIT",round(time.time()-t,1))
