@@ -54,5 +54,18 @@ sv(torsoF(),"torsoF"); sv(noise(Image.new("RGB",(64,64),(112,66,138)),12,4),"sle
 def tuer():
     im=Image.open("t/door.png").copy(); d=ImageDraw.Draw(im); d.rectangle([17,24,46,38],fill=(240,240,232),outline=(40,40,40)); 
     from PIL import ImageFont
-    d.text((20,26),"KÜCHE",fill=(200,30,20),font=ImageFont.truetype("px2.ttf",11)); return im
+    d.text((20,26),"KÜCHE",fill=(200,30,20),font=ImageFont.truetype("px.ttf",9)); return im
 sv(tuer(),"tuer"); ph("painted_plaster_wall","hallw",128,(150,180,186),1.4)
+def buero():
+    im=Image.open("t/door.png").copy(); d=ImageDraw.Draw(im); from PIL import ImageFont
+    d.rectangle([17,24,46,38],fill=(240,240,232),outline=(40,40,40)); d.text((21,26),"BÜRO",fill=(30,30,40),font=ImageFont.truetype("px.ttf",9)); return im
+sv(buero(),"buero"); sv(noise(Image.new("RGB",(32,32),(150,62,44)),10,3),"wurst"); sv(noise(Image.new("RGB",(32,32),(226,196,150)),6),"brot")
+def muetze():
+    im=Image.new("RGB",(64,64),(236,232,222)); d=ImageDraw.Draw(im); [d.rectangle([0,y,64,y+7],fill=(60,96,170)) for y in range(0,64,16)]; return noise(im,8,2)
+sv(muetze(),"muetze"); sv(noise(Image.new("RGB",(64,64),(214,220,236)),6,4),"kissen")
+def foto_():
+    im=Image.new("RGB",(48,48),(240,238,230)); m=Image.open("krause.png").convert("RGB").resize((40,40)); im.paste(m,(4,3)); return im
+sv(foto_(),"foto")
+def hoch():
+    im=noise(Image.new("RGB",(64,192),(222,216,200)),5,2); d=ImageDraw.Draw(im); d.rectangle([0,0,63,191],outline=(96,88,76)); d.rectangle([9,10,54,181],outline=(168,160,144)); d.rectangle([10,11,55,182],outline=(240,236,224)); return im
+sv(hoch(),"hoch")

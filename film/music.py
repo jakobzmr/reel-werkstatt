@@ -80,6 +80,10 @@ for n,x in T["sfx"]:
         put(fx,x,thud(.95)); put(fx,x,ring(415,1.6,.22))
         for j in range(5): put(fx,x+.3+j*.13,ring(2300+300*(j%3),.3,.025),.3+.1*j)
     elif n=="close": put(fx,x,flt(nz(1.7),[500,1700],"band")*np.linspace(1,.1,int(1.7*SR))*env(int(1.7*SR),.1,.2)*.05)
+    elif n=="knock":
+        for i in range(3): put(fx,x+i*.33,tok(210,.8)+flt(nz(.08),1500)*np.exp(-tt(.08)*70)*.5)
+    elif n=="chew":
+        for i in range(4): put(fx,x+i*.2,flt(nz(.1),[600,3500],"band")*env(int(.1*SR),.01,.06)*.16)
     elif n=="klick": put(fx,x,tok(2100,.4)); put(fx,x+.03,tok(900,.25))
     elif n=="sigh": put(fx,x,flt(nz(.9),[250,900],"band")*np.sin(np.pi*tt(.9)/.9)*.05)
     elif n=="crack": put(fx,x,creak(.4,.3))
