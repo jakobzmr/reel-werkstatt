@@ -22,7 +22,8 @@ for i,q in enumerate(F):
     t=i/12; im=Image.open(q).convert("RGB").resize((W,H),Image.LANCZOS)
     sh=next((q for q in T["shots"] if q[0]<=t+1e-6<q[1]),T["shots"][-1])
     if sh[2] in("blatt","zeitung"): im=zeichne(im,sh[2],t-sh[0],sh[3])
-    if T["pov"] and T["pov"][0]<=t<T["pov"][1]: pov(im,T["pov"][2])
+    for a_,b_,s_ in T.get("povs") or ([T["pov"]] if T["pov"] else []):
+        if a_<=t<b_: pov(im,s_)
     for a,b,s in T["txt"]:
         if a<=t<b: r=random.Random(i); big=s[0]=="B" and s[1]=="O"; put(im,s,(380 if not big else 330)+r.randint(-9,9),104 if big else 88,r.choice([5,7,9]) ,W/2+r.randint(-10,10),(255,214,40))
     for a,b in T["snore"]:
