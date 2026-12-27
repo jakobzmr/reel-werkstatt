@@ -15,5 +15,5 @@ while True:
     s-=4
 L=Image.new("RGBA",(W,400),(0,0,0,0)); q=ImageDraw.Draw(L); q.text((W//2,200),tx,font=F,anchor="mm",fill=(255,222,50),stroke_width=16,stroke_fill=(20,16,12)); L=L.rotate(8.4,3); A.paste(L,(0,730),L)
 z=ImageDraw.Draw(A)
-for i,(x,y) in enumerate([(255,1290),(170,1200),(65,1090)]): z.text((x,y),"Z",font=ImageFont.truetype(f,60+22*i),fill="white",stroke_width=8,stroke_fill=(20,16,12))
+for i,(x,y) in enumerate([] if len(sys.argv)>6 else [(255,1290),(170,1200),(65,1090)]): z.text((x,y),"Z",font=ImageFont.truetype(f,60+22*i),fill="white",stroke_width=8,stroke_fill=(20,16,12))
 A.save(o,quality=93)
