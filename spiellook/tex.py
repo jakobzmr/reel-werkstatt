@@ -69,3 +69,9 @@ sv(foto_(),"foto")
 def hoch():
     im=noise(Image.new("RGB",(64,192),(222,216,200)),5,2); d=ImageDraw.Draw(im); d.rectangle([0,0,63,191],outline=(96,88,76)); d.rectangle([9,10,54,181],outline=(168,160,144)); d.rectangle([10,11,55,182],outline=(240,236,224)); return im
 sv(hoch(),"hoch")
+sv(noise(Image.new("RGB",(32,32),(150,152,158)),8,2),"band"); sv(noise(Image.new("RGB",(32,32),(232,190,84)),16,3),"schaum")
+def schild():
+    from PIL import ImageFont
+    im=Image.new("RGB",(128,64),(250,214,40)); d=ImageDraw.Draw(im); d.rectangle([1,1,126,62],outline=(30,26,20),width=2); im.paste(Image.open("krause.png").convert("RGB").resize((34,40)),(6,12)); f=lambda z:ImageFont.truetype("px.ttf",z)
+    d.text((46,10),"KRAUSE",fill=(30,26,20),font=f(19)); d.text((46,31),"KÜCHENBAU",fill=(190,30,20),font=f(13)); d.text((46,46),"mit Garantie",fill=(30,26,20),font=f(11)); return im
+sv(schild(),"schild")
