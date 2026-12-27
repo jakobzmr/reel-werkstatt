@@ -75,6 +75,9 @@ for n,x in T["sfx"]:
         for j in range(3):
             put(fx,x+.1+j*.5,thud(.25)); 
             for q in range(4): put(fx,x+.16+j*.5+q*.04,flt(nz(.05),3000,"high")*np.exp(-tt(.05)*70)*.3,.2+.2*q)
+    elif n=="pling": put(fx,x,ring(1568,.9,.10)); put(fx,x+.11,ring(2093,1.1,.12))
+    elif n=="kritz":
+        for j in range(2): put(fx,x+j*.11,flt(nz(.09),[1800,6000],"band")*env(int(.09*SR),.02,.03)*.11,.6)
     elif n=="open": put(fx,x,creak(.55,.35))
     elif n=="bonk":
         put(fx,x,thud(.95)); put(fx,x,ring(415,1.6,.22))
