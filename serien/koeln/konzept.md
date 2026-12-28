@@ -162,7 +162,15 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
   - 7 und 8: dieselben, zusätzlich tiefer, langsamer, leicht zittrig (`stimmen/aelter.py`)
   - Rückmeldung: 7 ist gut, soll aber nach Raucher klingen, 60 bis 65 Jahre alt
   - 9, 10, 11: Grundlage 7 mit `stimmen/raucher.py` (Rauheit .5, .9, .65), kaum Zittern. 11 ist neu gesprochen, mit Husten.
+  - Wahl: 10. Das Rauschen kam vom dazugerechneten Hauch und ist in 12 entfernt (`raucher.py EIN AUS .9`, HAUCH 0). So wird Willi in den Folgen gerechnet.
   - Rezept im Text: `[strong Kölsch accent] [elderly voice] [raspy]`, schweres L als `/ɫ/` (`/kœɫʃ/`, `/ˈaɫəs/`), ich als `/ɪʃ/`
+- **Stimmen der anderen.** Regel: jede neue Figur bekommt drei Stimmen zur Auswahl. Seite: `stimmenwahl.html`, Proben in `hoerproben/`, alle eleven_v4.
+  - Marlies: 1 `4iNvKTplcvykAhCiMnqz`, 2 `gDQfVolj9RbmXgumLcOq`, 3 `9VojQrRhoFFUbqyNRsxF`
+  - Dragan: 1 `GLN45KNb8awuFuikUQiQ`, 2 `mP6GNwIkel9neaN9zZIg`, 3 `ocaele7kOTNS1wQzhbSM`
+  - Can: 1 `77zvir9P2rCWN6psoCbE`, 2 `haNMapediI2iaNrQouti`, 3 `Eg3QT8irxkeRRCznvYga`
+  - Frau Schmitz: 1 `SAOUP5N5SWWofScPAMW1`, 2 `nztoarMvjgs3c0c5DINJ`, 3 `VNHNa6nN6yJdVF3YRyuF`
+  - Dr. Lindlar: 1 `nNYsW9btUgH3ncgkfzdY`, 2 `1R5QO3JCMyxptmE5d2S1`, 3 `DXnPgGs5huxMEWkm71e9`
+  - Pascal, Kalle, Jupp und neue Gäste: drei Proben, sobald ihre Folge dran ist
 - **Kölsch gegenlesen.** Schreibweisen sind noch nicht von einem Muttersprachler geprüft.
 - **Firmenname.** Eine Websuche fand keinen Kölner Betrieb „Pütz & Sohn“, aber eine „Pütz & Empt Haustechnik“ in Troisdorf. Das Handelsregister ist nicht geprüft.
 
