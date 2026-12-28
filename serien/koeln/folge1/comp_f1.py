@@ -8,7 +8,7 @@ def wrap(D,s,f,w):
     for q in s.split(): n=(L[-1]+" "+q).strip(); L=L[:-1]+[n] if D.textlength(n,font=f)<=w else L+[q]
     return "\n".join(L)
 def put(im,s,y,z,ang=0,x=W/2,fill=(255,255,255)):
-    f=font(z); D=ImageDraw.Draw(im)
+    f=font(z) if "2" not in s else ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",int(z*.8)); D=ImageDraw.Draw(im)   # die 2 der Pixelschrift sieht wie eine 8 aus
     if not ang: D.multiline_text((x,y),wrap(D,s,f,W*.86),font=f,fill=fill,stroke_width=max(4,z//9),stroke_fill=(0,0,0),anchor="mm",align="center",spacing=6); return
     l=Image.new("RGBA",(W,300),(0,0,0,0)); ImageDraw.Draw(l).text((W/2,150),s,font=f,fill=fill,stroke_width=max(5,z//8),stroke_fill=(0,0,0),anchor="mm"); l=l.rotate(ang,resample=0); im.paste(l,(int(x-W/2),int(y-150)),l)
 p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","12","-i","-","-i",d+"/mix.wav","-r","24","-c:v","libx264","-preset","medium","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-af","loudnorm=I=-14:TP=-1.2","-ar","48000","-t",str(T["dur"]),"-movflags","+faststart",o],stdin=subprocess.PIPE)
@@ -26,7 +26,7 @@ for i,q in enumerate(F):
     for a,b,s in T["txt"]:
         if a<=t<b: r=random.Random(i); big=s[0]=="B" and s[1]=="O"; put(im,s,(380 if not big else 330)+r.randint(-9,9),104 if big else 88,r.choice([5,7,9]) ,W/2+r.randint(-10,10),(255,214,40))
     ce=lambda x:next((q[1] for q in T["shots"] if q[0]<=x<q[1]),1e9); c=next((l for l in T["lines"] if l[0]-.05<=t<=l[1]+.15 and t<ce(l[1]-.05)-.01),None)
-    if c: put(im,c[3],int(H*.735),74 if c[2]=="X" else 50,0,W/2,{"W":(255,255,255),"M":(255,206,226),"K":(255,186,130),"R":(255,140,130),"S":(214,236,255),"D":(170,240,170),"C":(150,220,255),"X":(255,214,40)}[c[2]]); 
+    if c: put(im,c[3],int(H*.735),74 if c[2]=="X" else 50,0,W/2,{"W":(255,255,255),"M":(255,206,226),"O":(226,200,255),"K":(255,186,130),"R":(255,140,130),"S":(214,236,255),"D":(170,240,170),"C":(150,220,255),"X":(255,214,40)}[c[2]]); 
     if c and (best is None or abs(t-(c[0]+.4))<.06): best=im.copy()
     p.stdin.write(im.tobytes())
 p.stdin.close(); p.wait(); (best or im).resize((360,640)).save(j,quality=82); print("ok",o,len(F))
