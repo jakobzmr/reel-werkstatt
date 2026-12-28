@@ -49,6 +49,13 @@ def bogen(l,tx,n):   # Personalbogen mit roter Handschrift
     for yy in range(700,820,40): d.line((50,yy,W-50,yy),fill=(200,194,180),width=3)
     x,y=e; x+=8; d.polygon([(x,y),(x+44,y+22),(x+26,y+44)],fill=(236,206,160)); d.polygon([(x,y),(x+16,y+9),(x+10,y+17)],fill=r); d.polygon([(x+44,y+22),(x+26,y+44),(x+330,y+290),(x+348,y+268)],fill=(200,40,34),outline=(110,20,20))
     return im
+def rechnung(u):   # Rechnung vom Baumarkt, Posten erscheinen nacheinander
+    W,H=700,900; im=Image.new("RGB",(W,H),(250,249,244)); d=ImageDraw.Draw(im); d.rectangle((0,0,W-1,H-1),outline=(150,140,120),width=4); d.text((W//2,90),"RECHNUNG",font=F(SB,72),fill=TI,anchor="mm"); d.text((W//2,160),"Baumarkt Schlaubauer",font=F(SR_,40),fill=TI,anchor="mm"); d.line((40,205,W-40,205),fill=TI,width=4)
+    for i,(a,b) in enumerate([("1x Luft","299 €"),("1x Nichts","199 €"),("1x Unfug","301 €"),("Tüte","1 €")]):
+        if u>.1+i*.22: d.text((50,290+i*95),a,font=F(SR_,58),fill=TI,anchor="ls"); d.text((W-50,290+i*95),b,font=F(SR_,58),fill=TI,anchor="rs")
+    d.line((40,625,W-40,625),fill=TI,width=4)
+    if u>1.0: d.text((50,730),"SUMME",font=F(SB,64),fill=(190,26,22),anchor="ls"); d.text((W-50,730),"800 €",font=F(SB,64),fill=(190,26,22),anchor="rs"); d.text((W//2,830),"Umtausch ausgeschlossen",font=F(SR_,36),fill=TI,anchor="mm")
+    return im
 def rein(im,p,ang,sc,x=360,y=690):   # Papier in das Bild legen
     im=im.filter(ImageFilter.GaussianBlur(9)).point(lambda v:int(v*.55)); w=int(p.width*sc); h=int(p.height*sc); p=p.resize((w,h),Image.LANCZOS).convert("RGBA").rotate(ang,expand=True,resample=Image.BICUBIC); s=Image.new("RGBA",p.size,(0,0,0,0)); s.putalpha(p.getchannel("A").point(lambda v:v*.5)); im.paste(s,(x-p.width//2+14,y-p.height//2+18),s); im.paste(p,(x-p.width//2,y-p.height//2),p); return im
 _Z=None
@@ -56,6 +63,7 @@ def zeichne(im,art,u,k):
     global _Z
     if art=="zeitung":
         _Z=_Z or zeitung(); q=min(1,u/.42) if k.get("dreh") else 1; q=q*q*(3-2*q); return rein(im,_Z,3-(1-q)*540,.12+.64*q+.012*u)
+    if art=="rechnung": return rein(im,rechnung(u),-3,.88)
     if art=="bogen": return rein(im,bogen(k["l"],k["tx"],int(len(k["tx"])*min(1,u/.8))),-3,.9)
     n=999; tx=k.get("tx",""); note="Note: sechs!" if (k.get("note") or k.get("no")) else ""
     if k.get("tipp"): v=min(1,u/k["tipp"]); n=int(len(note if k.get("no") else tx)*v)+(len(note) if k.get("note") else 0)
