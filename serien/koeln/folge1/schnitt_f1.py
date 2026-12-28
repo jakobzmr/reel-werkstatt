@@ -6,7 +6,11 @@ D=dict(lines=[],shots=[],sfx=[],mus=[],pov=[],txt=[]); vo=np.zeros(SR*90); t=0.;
 def wav(i):
     a,b,c,w=(Z[i]+[i[0]])[:4]; q=1/.95 if w=="W" else 1   # Willi ist nach raucher.py 5 % langsamer
     if w not in _c: _c[w]=librosa.load(f"{ROH}/{w}.mp3",sr=SR)[0]
-    x=_c[w][int(max(0,a*q-.06)*SR):int((b*q+.12)*SR)].copy(); e=np.sqrt(np.convolve(x**2,np.ones(960)/960,"same")); k=np.where(e>.04*e.max())[0]; x=x[max(0,k[0]-1400):k[-1]+3000]; x[:200]*=np.linspace(0,1,200); x[-1200:]*=np.linspace(1,0,1200)
+    i0=int(max(0,a*q-.06)*SR); x=_c[w][i0:int((b*q+.12)*SR)].copy(); e=np.sqrt(np.convolve(x**2,np.ones(960)/960,"same")); k=np.where(e>.04*e.max())[0]; i0+=max(0,k[0]-1400); x=x[max(0,k[0]-1400):k[-1]+3000]; 
+    if os.path.exists(f"{ROH}/{w}_neu.mp3"):   # nachgearbeitete Stimme, Schnitt bleibt exakt wie bei der alten Aufnahme
+        if w+"n" not in _c: _c[w+"n"]=np.concatenate([np.zeros(int(.028*SR)),librosa.load(f"{ROH}/{w}_neu.mp3",sr=SR)[0],np.zeros(SR)])
+        x=_c[w+"n"][i0:i0+len(x)].copy()
+    x[:200]*=np.linspace(0,1,200); x[-1200:]*=np.linspace(1,0,1200)
     return c,x/np.sqrt((x[np.abs(x)>.02]**2).mean())*.13
 def cut(s,d,**k):
     global t; D["shots"].append([round(t,3),round(t+d,3),s,k]); t+=d
