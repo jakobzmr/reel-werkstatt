@@ -3,6 +3,8 @@
 Erfundener Betrieb, erfundene Figuren. Gleicher Konsolenspiel-Look wie „Polnische Baustelle“, eigener Account.
 „Pütz“ heißt auf Kölsch „Brunnen“ und ist zugleich ein echter rheinischer Nachname.
 
+**Zeit:** Köln im Jahr 2002. Der Euro ist neu, das Handy kann nur Snake, und wer den Weg nicht kennt, faltet den Stadtplan auf.
+
 **Der Satz zur Serie:** Vier Leute, ein Transporter, und der Sohn auf dem Firmenschild wohnt in Düsseldorf.
 
 ## Was wir von den Vorbildern lernen
@@ -19,13 +21,23 @@ Erfundener Betrieb, erfundene Figuren. Gleicher Konsolenspiel-Look wie „Polnis
 Bei uns deshalb keine Raucherpause als Ritual, kein VW T4 und kein reines Chef-Azubi-Duo.
 Unser Unterschied: das Büro, Dragan, Köln und die Kundschaft.
 
+## Die Zeit: 2002 (Spielraum 1998 bis 2004)
+
+**Gibt es:** Tastenhandy mit Snake, SMS für 19 Cent, Telefonzelle, Festnetz mit Kabel, Anrufbeantworter, Fax, Faltstadtplan, Gelbe Seiten, Röhrenfernseher, Videorekorder, Discman, Kassetten im Transporter, Heimwerkersendung im Fernsehen, Einwegkamera, Rechnung mit Durchschlag.
+
+**Gibt es nicht:** YouTube, Smartphone, Selfie, WhatsApp, Navi im Transporter, Google-Bewertung, Wärmepumpen-Debatte, LED-Lampen, Akkupresse an jeder Ecke.
+
+**Dauerwitz der Zeit:** Alle rechnen noch in Mark um. „280 Euro?! Dat sin jo 560 Mark!“
+
+Auch „eene_roochen“ spielt laut Berichten um das Jahr 2000. Umso wichtiger sind Köln, Büro und Truppe als eigenes Gesicht.
+
 ## Stammbesetzung
 
 **Willi Pütz, 61, Chef.** Zweite Generation. Hört am Rohr, was kaputt ist, und liegt fast immer daneben. Gibt es nie zu. Weich, sobald eine Oma Kaffee hinstellt.
 - Ritual: Klopf, klopf, Ohr ans Rohr. „Hürste dat, Jung?“
 - Sagt nie „falsch“, sondern: „Dat wor Diagnostik.“
 
-**Marlies Pütz, 57, Büro.** Eigentliche Chefin. Telefon am Ohr, Terminkalender aus Papier, weiß alles über jeden Kunden. Verlässt das Büro nie, beendet aber fast jede Folge mit der Rechnung.
+**Marlies Pütz, 57, Büro.** Eigentliche Chefin. Festnetzhörer mit Kabel am Ohr, Terminkalender aus Papier, Faxgerät, das nie geht, weiß alles über jeden Kunden. Verlässt das Büro nie, beendet aber fast jede Folge mit der Rechnung.
 - Am Telefon: „Firma Pütz, nä, diese Woche nit.“
 
 **Dragan Jovanović, 46, Geselle aus Niš.** Seit 19 Jahren dabei, kann alles, erkennt den Fehler nach drei Sekunden. Sagt ihn einmal leise. Keiner hört zu. Trinkt dann Kaffee und wartet.
@@ -33,7 +45,7 @@ Unser Unterschied: das Büro, Dragan, Köln und die Kundschaft.
 - Einziges weiteres serbisches Wort: „bre“. Sein Cousin besorgt jedes Teil, man sieht ihn nie.
 - Willi spricht den Namen kölsch aus: „Drajan“.
 
-**Can, 18, Azubi aus Kalk.** Schnell, schlau, Handy in der Hand. Gesprochen „Dschan“, Willi sagt seit dem ersten Tag „Kann“. „Kann, kannste ens kumme?“
+**Can, 18, Azubi aus Kalk.** Schnell, schlau, immer Snake auf dem Tastenhandy. Gesprochen „Dschan“, Willi sagt seit dem ersten Tag „Kann“. „Kann, kannste ens kumme?“
 - Findet die Lösung oft aus Versehen. Lernt über die Staffel heimlich Kölsch und kann es am Ende besser als der Chef.
 
 Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnellste. Verlierer ist immer Willis Stolz.
@@ -41,8 +53,8 @@ Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnells
 ## Wiederkehrende Gäste
 
 - **Frau Schmitz, 78, Nippes:** Ruft wegen „nur ner Kleinigkeit“ an, meint Kaffee, Kuchen und Gesellschaft. Dazu fünf Reparaturen.
-- **Herr Dr. Lindlar, 48, Lindenthal:** Hat das Video dazu gesehen. „Müsste man da nicht eigentlich…“
-- **Pascal Pütz, 33:** Der Sohn auf dem Schild. Berater in Düsseldorf, bestellt im Brauhaus ein Alt.
+- **Herr Dr. Lindlar, 48, Lindenthal:** Hat die Heimwerkersendung auf Videokassette aufgenommen. „Im Fernsehen hat der das aber anders gemacht…“
+- **Pascal Pütz, 33:** Der Sohn auf dem Schild. Macht in Düsseldorf „was mit Internet“, keiner versteht es. Bestellt im Brauhaus ein Alt.
 - **Kalle, Theke im Großhandel:** Hat alles da, nur dieses eine Teil nicht.
 - **Hausmeister Jupp:** Hat einen Schlüsselbund mit 80 Schlüsseln. Der richtige fehlt.
 
@@ -60,7 +72,8 @@ Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnells
 2. **Echte Orte, echte Sorgen.** Altbau in Nippes, Parkplatz im Belgischen Viertel, Hochwasser in Rodenkirchen, Karneval.
 3. **Leichtes Kölsch.** Nur Willi (stark) und Marlies (etwas). „dat, wat, nit, jot, ens, ävver“, G wird zu J. Jeder Satz muss in Hamburg verständlich sein. Untertitel so, wie gesprochen wird.
 4. **Kleine Dinge, die nie erklärt werden.** Überklebtes „& Sohn“, Marlies' Kalender, Dragans Kaffeetasse, FC-Schal ohne Vereinswappen.
-5. **Herz.** Etwa jede fünfte Folge endet warm statt fies.
+5. **Die Zeit stimmt.** Jedes Requisit, jeder Preis und jedes Wort muss 2002 möglich sein.
+6. **Herz.** Etwa jede fünfte Folge endet warm statt fies.
 
 ## Aufbau jeder Folge (60 bis 70 Sekunden)
 
@@ -78,24 +91,26 @@ Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnells
 1. **Der rote Schalter:** Heizung tot, das ganze Team sucht. Jemand hat den Notschalter für das Kellerlicht gehalten.
 2. **Nur ne Kleinigkeit:** Frau Schmitz hat einen Tropfhahn. Und Kuchen. Und eine Liste.
 3. **Das passt nicht:** Dreimal zum Großhandel für eine Dichtung.
-4. **Ich hab da ein Video gesehen:** Dr. Lindlar assistiert.
-5. **Parkplatz im Belgischen Viertel:** 90 Minuten suchen, vier Minuten Arbeit.
+4. **Im Fernsehen ging das anders:** Dr. Lindlar hat die Sendung auf Kassette und spult vor.
+5. **Parkplatz im Belgischen Viertel:** 90 Minuten suchen, Stadtplan falsch herum, vier Minuten Arbeit.
 6. **Haupthahn:** „Wasser ist ab!“ Es war der falsche Haupthahn.
 7. **& Sohn:** Pascal kommt aus Düsseldorf zu Besuch.
 8. **Vierter Stock:** Gusseiserne Wanne, enges Treppenhaus. Oben: „Ach, doch lieber die Dusche.“
 9. **Der Papagei:** Drei Tage Lecksuche in Deutz.
 10. **Weiberfastnacht:** Notdienst, alle verkleidet, keiner nüchtern, außer Dragan.
 
+**In Reserve:** Frau Schmitz bezahlt aus der Kaffeedose, alles in D-Mark. Cans erste SMS an den Großhandel. Das Fax mit der Bestellung kommt schwarz an.
+
 ## Folge 1: „Der rote Schalter“
 
 Kundin ist Frau Schmitz. Pro Szene zwei Fassungen zur Auswahl.
 
-**1. Büro.** pov: Heizung kaputt in Köln
+**1. Büro.** pov: Heizung kaputt, Köln 2002
 - A: Marlies: „Firma Pütz, nä, diese Woche nit.“ / Frau Schmitz: „Ich hab noch Kuchen.“ / Marlies: „WILLI! Notdienst!“
 - B: Marlies: „Wie kalt is et dann?“ / Frau Schmitz: „Der Hund trägt meine Mütze.“ / Marlies: „WILLI! Notdienst!“
 
 **2. Keller, Ankunft.**
-- A: Willi: „Ohohoh. Wer hät dat dann jemaat?!“ / Dragan: „Du, Chef. 1998.“
+- A: Willi: „Ohohoh. Wer hät dat dann jemaat?!“ / Dragan: „Du, Chef. 1987.“
 - B: Willi: „Wat för ne Pfusch! Wer wor dat?!“ / Can: „Da steht Pütz drauf.“
 
 **3. Rohr-Ritual.** Klopf, klopf, Ohr ans Rohr.
@@ -110,16 +125,16 @@ Kundin ist Frau Schmitz. Pro Szene zwei Fassungen zur Auswahl.
 - A: Willi: „Jetz hammer et bald.“ / Dragan: „Was ist das für ein Teil?“ / Willi: „Dat wor übrig.“
 - B: Willi: „Die bruch ne neue Pump.“ / Can: „Das ist schon die dritte.“
 
-**6. Der Schalter.** Can sucht Licht für ein Selfie.
+**6. Der Schalter.** Can lehnt gelangweilt an der Wand und spielt Snake.
 - A: Can: „Chef? Was macht der rote Schalter?“ KLICK. Wummm. Heizung läuft. Stille.
-- B: Can: „Boah, ist das dunkel hier.“ KLICK. Wummm. Heizung läuft. Stille.
+- B: Can: „Ich seh meine Schlange nicht.“ KLICK. Wummm. Heizung läuft. Stille.
 
 **7. Ausrede.**
 - A: Willi: „Dat wor Diagnostik.“ / Dragan: „Strom, bre.“
 - B: Willi: „Sühste, Jung? Die Pump.“ / Dragan trinkt aus.
 
 **8. Rechnung im Büro.**
-- A: Marlies: „Schalter drücken: fünf Euro. Wissen, welcher: 280.“ / Can: „Den hab doch ich gefunden!“ / Marlies: „Du kriss e Brütche.“
+- A: Marlies: „Schalter drücken: fünf Euro. Wissen, welcher: 280.“ / Frau Schmitz: „Euro oder Mark?“ / Can: „Den hab doch ich gefunden!“ / Marlies: „Du kriss e Brütche.“
 - B: Marlies: „Drei Stunden Suche, ein Klick. Un wer bezahlt die Pumpen?“ / Willi: „Der Sohn.“
 
 **9. Schluss.** Frau Schmitz geht aus dem Keller.
@@ -131,7 +146,7 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 ## Account
 
 - Name: **puetzundsohn**, Anzeigename „Pütz & Sohn · Köln“ (Verfügbarkeit bei der Anmeldung prüfen)
-- Profiltext: „Sanitär. Heizung. Diagnostik. Köln 🚿 Der Sohn is in Düsseldorf. Fiktive Comedy, mit KI gemacht.“
+- Profiltext: „Sanitär. Heizung. Diagnostik. Köln 2002 🚿 Der Sohn is in Düsseldorf. Fiktive Comedy, mit KI gemacht.“
 - Jedes Video als KI-Inhalt kennzeichnen
 - Frage unter jeder Folge, die Handwerker beantworten wollen, z. B. „Was war euer peinlichster Fehler beim Kunden?“ Gute Antworten werden Folgen.
 
