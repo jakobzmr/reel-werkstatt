@@ -10,5 +10,5 @@ for v in V:
     if T["pov"]: D.setdefault("povs",[]).append([T["pov"][0]+o,min(T["pov"][1],len(F)/12)+o,T["pov"][2]])
     x=sf.read(f"{WD}/{v}/vo.wav")[0]; L=len(F)*SR//12; vo.append(np.pad(x,(0,max(0,L-len(x))))[:L]); n+=len(F); sc.append((v,round(o,2)))
 d=n/12; D["dur"]=d; s=dict(sc); g=[t for v,t in sc]
-D["mus"]=[["g",0,g[-1]+2.3,1,.5]]   # Stille ab "Plan ist im Eimer"
+K9=g[-2]+6.55; D["mus"]=[["g",0,K9,1,.5],["g",g[-1]+5.35,d,1,.5]]   # Stille vom Einsturz bis "Halt mal kurz!"
 json.dump(D,open(O+"/timing.json","w"),ensure_ascii=False); sf.write(O+"/vo.wav",np.concatenate(vo),SR); print(sc,round(d,2),n)

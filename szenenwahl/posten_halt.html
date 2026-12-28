@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Halt mal kurz zum Posten</title>
+<meta name="claude:search" content="Postpaket für das TikTok-Reel Halt mal kurz der Polnischen Baustelle: Video ansehen und speichern, Titelbild speichern, Beschreibung mit Hashtags und ersten Kommentar kopieren, Schritte zum Hochladen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe0a3,#10233f);--ink:light-dark(#231a12,#f6efe0);--card:light-dark(#fff8e6,#1b3358)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+header{background:#1f66c0;color:#fff;padding:26px 20px 22px}
+h1,h2{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1.05;margin:0}
+h1{font-size:46px}h2{font-size:29px;margin-bottom:10px}header p{margin:8px 0 0}
+main{max-width:980px;margin:auto;padding:24px 16px 48px;display:grid;gap:34px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+video,img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:4px solid #231a12;background:#000}
+button{font:700 17px/1.2 "Baloo 2",system-ui,sans-serif;min-height:50px;width:100%;margin-top:10px;padding:10px 14px;border:3px solid #231a12;border-radius:12px;background:#ffd628;color:#231a12;cursor:pointer}
+button:focus-visible{outline:4px solid #e2332a;outline-offset:2px}
+.t{background:var(--card);border-radius:14px;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+ol{margin:0;padding-left:24px}li{margin:6px 0}#m{margin:12px 0 0}
+@media(min-width:760px){.pics{grid-template-columns:repeat(2,minmax(0,320px))}button{max-width:420px}}
+</style></head><body>
+<header><h1>Halt mal kurz!</h1><p>Alles für deinen Post: Video, Titelbild und Text. 69 Sekunden.</p></header>
+<main>
+<section><div class="pics"><div><video src="Reel07_Halt-mal-kurz.mp4" poster="Reel07_Titelbild.jpg" controls playsinline preload="none"></video><button id="sv" hidden>Video sichern</button></div><div><img src="Reel07_Titelbild.jpg" alt="Titelbild: Marek hält jung und nach 20 Jahren mit grauem Bart denselben Balken, Text Halt mal kurz"><button id="si" hidden>Titelbild sichern</button></div></div><p id="m" role="status"></p></section>
+<section><h2>Beschreibung</h2><div class="t" id="b">„Halt mal kurz!“ Marek hält seit 20 Jahren 😂 Wer hat dich so stehen lassen? Markieren! 👇
+
+#baustelle #haltmalkurz #chef #handwerk #baustellenhumor #handwerker #azubi #polnischebaustelle #comedy #lustig</div><button data-c="b">Beschreibung kopieren</button></section>
+<section><h2>Erster Kommentar von dir</h2><div class="t" id="k">Was war dein längstes „kurz“? 😅</div><button data-c="k">Kommentar kopieren</button></section>
+<section><h2>So postest du</h2><ol><li>Video in TikTok hochladen.</li><li>Beim Cover das Titelbild aus deinen Fotos wählen.</li><li>Beschreibung einfügen.</li><li>„KI-generierter Inhalt“ einschalten.</li><li>Posten und gleich den ersten Kommentar schreiben.</li></ol></section>
+</main>
+<script>{
+const $=i=>document.getElementById(i),say=t=>$("m").textContent=t;
+document.querySelectorAll("[data-c]").forEach(b=>{const t=b.textContent;b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent="Kopiert"}catch(e){b.textContent="Text oben antippen und kopieren"}setTimeout(()=>b.textContent=t,2500)}});
+(async()=>{const d=await window.claude?.use?.("downloads");if(!d)return;
+for(const [id,f] of [["sv","Reel07_Halt-mal-kurz.mp4"],["si","Reel07_Titelbild.jpg"]]){const b=$(id);b.hidden=false;b.onclick=async()=>{b.disabled=true;say("Datei wird vorbereitet …");try{const r=await fetch(f);if(!r.ok)throw 0;await d.save({filename:f,data:await r.blob()});say("Gesichert, wenn du es bestätigt hast.")}catch(e){say("Das hat nicht geklappt. Die Datei liegt auch im Chat und lässt sich dort sichern.")}b.disabled=false}}})().catch(()=>{});
+}</script></body></html>
