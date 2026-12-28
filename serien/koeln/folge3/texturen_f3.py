@@ -24,7 +24,7 @@ def fassd(): im=Image.new("RGB",(256,128),(180,120,64)); d=D(im); [d.line([(x,0)
 sv(fassd(),"fassK"); sv(noise(Image.new("RGB",(64,64),(236,184,60)),5,2),"koelsch")
 def rech():
     im=Image.new("RGB",(180,200),(246,244,236)); d=D(im); d.text((90,18),"RECHNUNG",font=FT(20),fill=(30,30,40),anchor="mm")
-    [d.text((8,y),a,font=FT(13),fill=(40,40,60),anchor="lm") or d.text((172,y),b,font=FT(13),fill=(40,40,60),anchor="rm") for a,b,y in(("Rohr","100",52),("Auslandszoschlach","300",80),("Schmerzensjeld","500",108))]; d.line([(8,130),(172,130)],fill=(40,40,40),width=2); d.text((172,162),"900 €",font=FT(28),fill=(190,30,20),anchor="rm"); return im
+    [d.text((8,y),a,font=FT(11 if len(a)>15 else 13),fill=(40,40,60),anchor="lm") or d.text((172,y),b,font=FT(13),fill=(40,40,60),anchor="rm") for a,b,y in(("Rohr","100",52),("Auslandszoschlach","300",80),("Schmerzensjeld","500",108))]; d.line([(8,130),(172,130)],fill=(40,40,40),width=2); d.text((172,162),"900 €",font=FT(28),fill=(190,30,20),anchor="rm"); return im
 sv(rech(),"rechnungJ")
 def zed(): im=Image.new("RGB",(120,90),(250,240,170)); d=D(im); d.text((60,30),"Rohrbruch",font=FT(15),fill=(40,40,90),anchor="mm"); d.text((60,60),"DÜSSELDORF",font=FT(15),fill=(190,30,20),anchor="mm"); return im
 sv(zed(),"zettelD")
