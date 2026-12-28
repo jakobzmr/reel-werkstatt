@@ -1,4 +1,4 @@
-# profilbild.py NR AUS.png : drei Profilbilder (1 Hahn im Broetchen, 2 Marlies am Telefon, 3 Willi mit Ohr am Rohr)
+# profilbild.py NR AUS.png : drei Profilbilder (1 Hahn und Broetchen, 2 Marlies am Telefon, 3 Willi mit Ohr am Rohr, 4 Willi mit Firmenschild, 5 Willi mit Poempel)
 import sys,os
 exec(open(os.path.dirname(os.path.abspath(__file__))+"/folge1/figuren.py").read()); n=sys.argv[1]; welt(.75); technik()
 def flaeche(c):
@@ -15,4 +15,13 @@ if n=="2":
 if n=="3":
     flaeche((236,184,50)); m=figur("willi",(-.045,0),.15,[((-.36,-.10,.22),(-.30,-.26,.06),{}),((.42,-.16,.36),(.33,-.20,.62),{"dir":(.1,-.1,1)})],hrot=(0,.26,.10),blink=0,jaw=.010)
     rohr(None,(.235,-.16,.2),(.235,-.16,2.6),.055); [lathe(None,[(.075,0),(.075,.07)],mat("messing"),n=8,loc=(.235,-.16,z)) for z in(1.17,1.90)]; cam((.02,-2.35,1.60),(.035,-.1,1.56),22)
+if n=="4":
+    from PIL import Image,ImageDraw,ImageFont
+    f=lambda z:ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",z); im=Image.new("RGB",(600,330),(250,244,226)); d=ImageDraw.Draw(im); d.rectangle((9,9,590,320),outline=(28,84,54),width=12)
+    d.text((300,108),"PÜTZ",font=f(150),fill=(28,84,54),anchor="mm"); d.text((300,246),"& SOHN",font=f(84),fill=(28,84,54),anchor="mm"); d.line((96,274,504,218),fill=(214,34,24),width=20); d.line((100,216,500,276),fill=(214,34,24),width=20); q=os.path.dirname(os.path.abspath(sys.argv[2]))+"/schild4.png"; im.save(q)
+    flaeche((240,120,30)); m=figur("willi",(0,0),0,[((-.42,-.14,.24),(-.22,-.40,.26),{"dir":(.35,-.1,.9)}),((.42,-.14,.24),(.22,-.40,.26),{"dir":(-.35,-.1,.9)})],hrot=(.03,.05,-.08),jaw=0,anger=.6)
+    box(None,(0,-.47,1.225),(.47,.03,.26),mat("schild4",path=q)); cam((0,-2.35,1.50),(0,-.1,1.385),25.5)
+if n=="5":
+    flaeche((214,52,40)); m=figur("willi",(-.03,0),.05,[((-.36,-.10,.22),(-.30,-.26,.06),{}),((.42,-.10,.42),(.29,-.24,.62),{"dir":(0,-.1,1)})],hrot=(-.03,-.05,.06),jaw=.032)
+    limb(None,(.25,-.30,1.36),(.27,-.30,1.80),.017,.017,mat("eiche")); lathe(None,[(.022,0),(.035,.015),(.085,.055),(.105,.11),(.10,.13)],mat("dark"),n=14,loc=(.27,-.30,1.79)); cam((.02,-2.35,1.62),(.05,-.1,1.61),24)
 SC.render.filepath=os.path.abspath(sys.argv[2]); bpy.ops.render.render(write_still=True)

@@ -188,7 +188,7 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 
 ## Account
 
-**Neuer Name gesucht (Auswahl offen), Bilder in `profil/`:** 1 „Ne halve Hahn“ @nehalvehahn, 2 „Nutdeens Köln“ @nutdeens.koeln, 3 „Et läuf“ @etlaeuf. Websuche ohne Treffer, auf TikTok selbst noch nicht geprüft.
+**Neuer Name gesucht (Auswahl offen), Vorgabe: am Firmennamen orientiert. Bilder in `profil/`:** 1 „Pütz ohne Sohn“ @puetzohnesohn, 2 „Firma Pütz, nä“ @firmapuetz, 3 „Dä Pütz kütt“ @puetzkuett. Websuche ohne Treffer, auf TikTok selbst noch nicht geprüft. Abgelehnt, weil ohne Firmennamen: Ne halve Hahn, Nutdeens Köln, Et läuf.
 
 - Name: **puetzundsohn**, Anzeigename „Pütz & Sohn · Köln“ (Verfügbarkeit bei der Anmeldung prüfen)
 - Profiltext: „Sanitär. Heizung. Diagnostik. Köln 2002 🚿 Der Sohn is in Düsseldorf. Fiktive Comedy, mit KI gemacht.“
