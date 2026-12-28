@@ -210,6 +210,8 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 
 **Name gewählt: „Et kütt wie et Pütz“**, geplant @etkuettwieetpuetz (bei der Anmeldung prüfen, ob er frei ist). Profilbild gewählt: Nr. 2, `profil/2_schild.png`. Vorgabe: kölsches Wappen im Hintergrund. `wappen.py` malt eine eigene Fassung mit drei Kronen und elf Wassertropfen statt der Flammen, weil das echte Stadtwappen geschützt ist.
 
+**Profilbeschreibung (Idee des Nutzers):** „Heizung & Sanitär Pütz / Bei uns läuf et. Meistens durch de Deck. / 50674 Köln“. Vorschlag dazu, noch offen: „2002“ hinter Köln, damit es nicht wie ein echter Betrieb wirkt.
+
 **Ältere Namen, nicht mehr aktuell.** Neuer Name gesucht (Auswahl offen), Vorgabe: am Firmennamen orientiert. Bilder in `profil/`:** 1 „Pütz ohne Sohn“ @puetzohnesohn, 2 „Firma Pütz, nä“ @firmapuetz, 3 „Dä Pütz kütt“ @puetzkuett. Websuche ohne Treffer, auf TikTok selbst noch nicht geprüft. Abgelehnt, weil ohne Firmennamen: Ne halve Hahn, Nutdeens Köln, Et läuf.
 
 - Name: **puetzundsohn**, Anzeigename „Pütz & Sohn · Köln“ (Verfügbarkeit bei der Anmeldung prüfen)
