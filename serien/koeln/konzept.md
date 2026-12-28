@@ -101,7 +101,36 @@ Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnells
 
 **In Reserve:** Frau Schmitz bezahlt aus der Kaffeedose, alles in D-Mark. Cans erste SMS an den Großhandel. Das Fax mit der Bestellung kommt schwarz an.
 
-## Folge 1: „Der rote Schalter“
+## Neue Vorschläge für Folge 1 (Auswahl offen)
+
+Rückmeldung zum „Roten Schalter“: nicht lustig genug, mehr Köln, mehr, was Handwerker wiedererkennen. Neue Regel: Jede Folge braucht einen Witz, der nur in Köln funktioniert, und einen Fall, den jeder vom Bau kennt.
+
+### 1. „Ne halve Hahn“ (Empfehlung)
+Willi tauscht bei Frau Schmitz einen Hahn, ohne das Wasser abzudrehen. Er meint einen Halbzoll-Hahn, Can bringt das Käsebrötchen aus dem Brauhaus.
+- Willi: „Wasser avdriehe? För die zwei Minutte?“ PFFFFT. Daumen aufs Rohr.
+- Willi: „Kann! Ne halve Hahn! Flöck!“ / Can: „Kein Ding, Chef!“
+- Willi: „Frau Schmitz, wo es dä Haupthahn?“ / Frau Schmitz: „Das weiß nur mein Mann.“ / „Un wo es dä?“ / „Auf Melaten.“
+- 40 Minuten später, Wasser bis zu den Knöcheln, Daumen noch drauf. Can: „Einmal halve Hahn. Mit Senf.“
+- Stille. Frau Schmitz: „Is der mit Zwiebeln?“
+- Dragan dreht im Keller zu, beißt ins Brötchen: „Nema problema.“
+- Marlies: „Ein Hahn: zwölf Euro. Ein halve Hahn: drei achtzisch. Ein neue Boddem: frag nit.“
+
+### 2. „Das Kölsche Grundgesetz“
+Dr. Lindlar geht mit der Mängelliste durchs neue Bad. Willi antwortet nur mit dem Kölschen Grundgesetz.
+- „Das tropft.“ / „Et es wie et es.“
+- „Wird das schlimmer?“ / „Et kütt wie et kütt.“
+- „Und wenn es bricht?“ / „Et hätt noch emmer jot jejange.“
+- „Wo ist mein alter Spiegel?“ / „Wat fott es, es fott.“
+- „Im Fernsehen nehmen die Silikon.“ / „Kenne mer nit, bruche mer nit, fott domet.“
+- Schluss: Marlies' Rechnung. Lindlar liest, zerreißt sie: „Kenne mer nit, bruche mer nit, fott domet.“
+
+### 3. „Kein Parkplatz“
+Fünf Minuten Arbeit im Belgischen Viertel, drei Stunden Parkplatzsuche. Dragan steigt mit der Kloschüssel in die Bahn, ist fertig und wieder zurück, da kreist Willi immer noch.
+- Can: „Da drüben ist frei, Chef.“ / Willi: „Dat es de schäl Sick! Do parke mer nit!“
+- Dragan sitzt in der Bahn, Kloschüssel auf dem Nebensitz. Kontrolleur: „Und für den Herrn?“
+- Schluss: Willi findet eine Lücke. Direkt vor der eigenen Firma.
+
+## Verworfen: „Der rote Schalter“
 
 Kundin ist Frau Schmitz. Pro Szene zwei Fassungen zur Auswahl.
 
