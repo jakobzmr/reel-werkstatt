@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stimmenwahl Pütz &amp; Sohn</title>
-<meta name="claude:search" content="Auswahlseite für die Stimmen der Reel-Serie Pütz &amp; Sohn: Zu jeder Figur drei Hörproben anhören, eine wählen, die ganze Besetzung nacheinander abspielen und den Auswahlcode kopieren. Bunter Comic-Look mit gezeichneten Gesichtern, eine Art Casting-Seite.">
+<meta name="claude:search" content="Auswahlseite für die Stimmen der Reel-Serie Pütz &amp; Sohn: Zu jeder Figur Hörproben anhören, eine wählen, die ganze Besetzung nacheinander abspielen und den Auswahlcode kopieren. Bunter Comic-Look mit gezeichneten Gesichtern, eine Art Casting-Seite.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffdf9f,#2a1c12);--ink:light-dark(#22191a,#fff1d6);--card:light-dark(#fff6e2,#3b291b);--or:#ff7a1c;--teal:light-dark(#0f6f6c,#6fd3cd);--line:#22191a}
@@ -28,29 +28,30 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:-4px}
 #bar button{border-radius:12px}#cp{background:var(--or)}#code{flex:0 1 auto;font-weight:700;user-select:all;overflow-wrap:anywhere}
 @media(max-width:600px){section img{grid-row:1}section{grid-template-columns:84px minmax(0,1fr)}section>div:last-child{grid-column:1/-1}.v{grid-template-columns:52px minmax(0,1fr) 92px}.w{padding:8px 4px}#code{flex-basis:100%;text-align:center;font-size:15px}#bar button{flex:1}}
 </style></head><body>
-<header><h1>Wer spricht wen?</h1><p>Zu jeder Figur drei Stimmen mit ihren echten Sätzen. Anhören, wählen, unten den Code kopieren und mir in den Chat schicken.</p></header>
+<header><h1>Wer spricht wen?</h1><p>Zu jeder neuen Figur drei Stimmen mit ihren Sätzen. Anhören, wählen, unten den Code kopieren und mir in den Chat schicken.</p></header>
 <main id="m"></main>
 <div id="bar"><span id="code" aria-live="polite"></span><button id="alle">Besetzung abspielen</button><button id="cp">Code kopieren</button></div>
 <audio id="a" preload="none"></audio>
 <script>{
 const F=[
 ["willi","Willi, 61, der Chef","Deine Wahl Nr. 10, jetzt ohne Rauschen.",[["Kettenraucher, sauber","hoerproben/willi_12_wie_10_ohne_rauschen.mp3"]]],
-["marlies","Marlies, 57, das Büro","Hat das Sagen und das letzte Wort. Spricht leichtes Kölsch.",[["Tief und selbstsicher","leicht rau"],["Barsch und spitz","schnell ungeduldig"],["Rau und warm","die ruhigste der drei"]]],
-["dragan","Dragan, 46, der Geselle","Weiß alles, sagt es einmal leise.",[["Ruhig und bestimmt","die hellste der drei, aus Serbien"],["Rau und kratzig","ein Geschichtenerzähler"],["Sehr tief und ruhig","die tiefste, kroatischer Einschlag"]]],
-["can","Can, 18, der Azubi","Schnell, schlau, gelangweilt.",[["Locker und lustig","entspannt"],["Hell und jung","ein junger Erzähler"],["Leicht nasal","die höchste, mit Energie"]]],
-["frau_schmitz","Frau Schmitz, 78, die Kundin","Nur ne Kleinigkeit. Und Kuchen.",[["Keck und leicht rau","die Sprecherin ist 82"],["Warm und gemütlich","die klassische Oma"],["Märchenerzählerin","ruhig, etwas feierlich"]]],
+["marlies","Marlies, 57, das Büro","Drei neue Stimmen, mit schwerem L und SCH statt CH.",[["Rauchig","direkt und patent"],["Warm und rau","eher gelassen"],["Weich mit dunklem L","das schwerste L der drei"]],4],
+["dragan","Dragan, 46, der Geselle","Deine Stimme 3, jetzt mit mehr Balkan. Wie stark?",[["Deutlich","Kihe, Tir, fir, grin"],["Richtig dick","dazu Šef, Kafa, Natirlih"]],4],
+["can","Can, 18, der Azubi","Kalker Straßensprache, isch statt ich.",[["Locker und lustig","entspannt"],["Markant und lässig","neue Stimme"],["Leicht nasal","mit mehr Energie"]],4],
+["frau_schmitz","Frau Schmitz, 78, die Kundin","Nur ne Kleinigkeit. Und Kuchen.",[["Keck und leicht rau","hoerproben/frau_schmitz_1.mp3"]]],
 ["lindlar","Dr. Lindlar, 48, der Besserwisser","Kommt erst in Folge 4 dran.",[["Warm und redegewandt","wie ein Vortrag"],["Bedeutungsvoll","sehr von sich überzeugt"],["Trocken und sachlich","wie ein Kollege aus dem Amt"]]]];
 const $=i=>document.getElementById(i),a=$("a"),P='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg>',H='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>',K="puetz-stimmen";
 let W={},Q=[],nun="";try{W=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-const datei=(f,i)=>f[0]=="willi"?f[3][0][1]:`hoerproben/${f[0]}_${i+1}.mp3`,kurz=f=>f[1].split(",")[0];
-$("m").innerHTML=F.map(f=>`<section><img src="figuren/${f[0]}.png" alt="${kurz(f)}"><div><h2>${f[1]}</h2><p>${f[2]}</p></div><div>${f[3].map((v,i)=>`<div class="v" data-f="${f[0]}" data-i="${i+1}"><button class="p" data-s="${datei(f,i)}" aria-label="${kurz(f)} Stimme ${i+1} abspielen">${P}</button><span><b>${f[0]=="willi"?"":i+1+". "}${v[0]}</b>${f[0]=="willi"?"steht fest":v[1]}</span>${f[0]=="willi"?"":'<button class="w">Wählen</button>'}</div>`).join("")}</div></section>`).join("");
-const code=()=>F.slice(1).map(f=>`${kurz(f)} ${W[f[0]]||"?"}`).join(", ");
+const fest=f=>f[3].length==1,ab=f=>f[4]||1,datei=(f,i)=>fest(f)?f[3][0][1]:`hoerproben/${f[0]}_${i}.mp3`,kurz=f=>f[1].split(",")[0];
+F.forEach(f=>{const n=+W[f[0]];if(n<(f[4]||1)||n>=(f[4]||1)+f[3].length)delete W[f[0]]});
+$("m").innerHTML=F.map(f=>`<section><img src="figuren/${f[0]}.png" alt="${kurz(f)}"><div><h2>${f[1]}</h2><p>${f[2]}</p></div><div>${f[3].map((v,k)=>{const i=k+ab(f);return `<div class="v" data-f="${f[0]}" data-i="${i}"><button class="p" data-s="${datei(f,i)}" aria-label="${kurz(f)} Stimme ${i} abspielen">${P}</button><span><b>${fest(f)?"":i+". "}${v[0]}</b>${fest(f)?"steht fest":v[1]}</span>${fest(f)?"":'<button class="w">Wählen</button>'}</div>`}).join("")}</div></section>`).join("");
+const code=()=>F.slice(1).map(f=>`${kurz(f)} ${fest(f)?1:W[f[0]]||"?"}`).join(", ");
 function mal(){document.querySelectorAll(".v").forEach(v=>{const on=W[v.dataset.f]==v.dataset.i;v.classList.toggle("on",on);const b=v.querySelector(".w");if(b){b.textContent=on?"Gewählt":"Wählen";b.setAttribute("aria-pressed",on)}});$("code").textContent=code();$("alle").textContent=Q.length||nun=="alle"?"Stopp":"Besetzung abspielen"}
 function knopf(){document.querySelectorAll(".p").forEach(b=>{const l=!a.paused&&a.getAttribute("src")==b.dataset.s;b.classList.toggle("lauf",l);b.innerHTML=l?H:P})}
 function spiel(s){a.src=s;a.play().catch(()=>{$("code").textContent="Abspielen ging nicht, bitte noch einmal tippen."})}
 function weiter(){if(Q.length)spiel(Q.shift());else{nun="";mal()}}
 $("m").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("p")){Q=[];nun="";mal();if(!a.paused&&a.getAttribute("src")==b.dataset.s)a.pause();else spiel(b.dataset.s)}else{const v=b.parentNode;W[v.dataset.f]=v.dataset.i;try{localStorage.setItem(K,JSON.stringify(W))}catch(x){}mal()}};
-$("alle").onclick=()=>{if(nun=="alle"){Q=[];nun="";a.pause();mal();return}nun="alle";Q=F.map(f=>f[0]=="willi"?datei(f,0):W[f[0]]&&datei(f,W[f[0]]-1)).filter(Boolean);weiter();mal()};
+$("alle").onclick=()=>{if(nun=="alle"){Q=[];nun="";a.pause();mal();return}nun="alle";Q=F.map(f=>fest(f)?datei(f,0):W[f[0]]&&datei(f,W[f[0]])).filter(Boolean);weiter();mal()};
 ["play","pause","ended"].forEach(t=>a.addEventListener(t,knopf));a.addEventListener("ended",()=>{if(nun=="alle")weiter()});
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText("Stimmen: "+code());$("cp").textContent="Kopiert"}catch(e){getSelection().selectAllChildren($("code"));$("cp").textContent="Markiert, bitte kopieren"}setTimeout(()=>$("cp").textContent="Code kopieren",2000)};
 mal()}</script></body></html>
