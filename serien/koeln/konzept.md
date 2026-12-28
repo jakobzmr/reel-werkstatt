@@ -164,6 +164,7 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
   - 9, 10, 11: Grundlage 7 mit `stimmen/raucher.py` (Rauheit .5, .9, .65), kaum Zittern. 11 ist neu gesprochen, mit Husten.
   - Wahl: 10. Das Rauschen kam vom dazugerechneten Hauch und ist in 12 entfernt (`raucher.py EIN AUS .9`, HAUCH 0). So wird Willi in den Folgen gerechnet.
   - Rezept im Text: `[strong Kölsch accent] [elderly voice] [raspy]`, schweres L als `/ɫ/` (`/kœɫʃ/`, `/ˈaɫəs/`), ich als `/ɪʃ/`
+- **Besetzung steht (Wahl des Auftraggebers):** Willi Nr. 10 ohne Rauschen (Datei 12), Marlies 4, Dragan 5, Can 5, Frau Schmitz 1, Dr. Lindlar 3.
 - **Stimmen der anderen.** Regel: jede neue Figur bekommt drei Stimmen zur Auswahl. Seite: `stimmenwahl.html`, Proben in `hoerproben/`, alle eleven_v4.
   - Marlies: 1 bis 3 verworfen (L und SCH fehlten). Neu mit niederländischen Stimmen: 4 `T1uvaoKN7LLhSt9tmJUv`, 5 `3fjjbhBA9yI42Aoj0o18`, 6 `xoc65D3DrU0JxBTKaSgV`. Rezept: `[thick Cologne dialect] [Limburgish accent, very dark heavy L]`, L als `/ɫˠ/`, CH ausgeschrieben als „sch“ (isch, achtzisch, Brütsche).
   - Dragan: Stimme 3 `ocaele7kOTNS1wQzhbSM` gewählt, aber mit mehr Balkan: ü wird i (Kihe, Tir, fir, grin), ch wird h (ih, natirlih), R rollt, Artikel fehlen. 4 deutlich, 5 ganz dick (Šef, Kafa).
