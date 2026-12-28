@@ -101,5 +101,4 @@ def zettel(d,im):
 sv(bild(128,128,(176,130,80),zettel),"pinnwand")
 for k in("willi","marlies","dragan","can","frau_schmitz"):   # Halsfarbe aus dem Gesicht, Gesicht grob wie im Spiel
     J=json.load(open(k+".json")); im=Image.open(k+".png").convert("RGB"); p=J["p"]; w,h=im.size; x,y=p[50][0]*w,p[50][1]*h; a=np.asarray(im.crop((int(x-14),int(y-8),int(x+14),int(y+20))).resize((32,32),1)).astype(float); m=np.median(a,(0,1)); sv(Image.fromarray(np.clip(m*.9+R.normal(0,5,(32,32,1)),0,255).astype("uint8")),"neck_"+k)
-    im.resize((200,200),1).quantize(72,dither=0).convert("RGB").save(k+"_lo.png")
 print(len(os.listdir("t")),"Texturen")

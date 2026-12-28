@@ -105,7 +105,21 @@ Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnells
 
 Rückmeldung zum „Roten Schalter“: nicht lustig genug, mehr Köln, mehr, was Handwerker wiedererkennen. Neue Regel: Jede Folge braucht einen Witz, der nur in Köln funktioniert, und einen Fall, den jeder vom Bau kennt.
 
-### 1. „Ne halve Hahn“ (Empfehlung)
+### Neue Empfehlung: „Fünf Minuten“ (das Mobilklo)
+Rückmeldung zu den drei Ideen darunter: viel besser, aber es geht noch lustiger.
+Rosenmontag auf der Baustelle. Willi sitzt auf dem Mobilklo, das Klo wird abgeholt. Er landet im Karneval, aber in Düsseldorf.
+1. pov: Rosenmontag, Köln 2002. Willi mit Zeitung: „Isch jonn ens op et Klo. Fünf Minutte. Un keiner stört misch!“
+2. Laster hebt das Klo an. Can: „Ey, da ist doch noch der Chef drin!“ / Dragan: „Šef hat gesagt: nix steren.“
+3. Drinnen wackelt alles. Willi: „Drajan! Dat Klo steht nit jrad!“
+4. Marlies am Telefon: „Wo es minge Mann?“ / Can: „Auf Klo.“ / Marlies: „Seit drei Stund?!“ / Dragan: „Is gute Zeitung.“
+5. Drinnen hört Willi Trommeln. „Musik! Dä Zoch kütt!“ Er macht sich die Haare zurecht.
+6. Tür auf, Arme hoch: „Kölle ALAAF!“ Stille. Hunderte Leute starren. Dann alle: „HELAU!“
+7. Willi schaut in die Kamera. Zieht die Tür ganz langsam zu. Das Schloss springt auf BESETZT.
+8. Klopfen. Pascal: „Papa?“ / Willi von drinnen: „Nä. Besetzt.“
+
+Warum es trägt: Jeder vom Bau hat Angst, dass das Klo mit ihm drin umkippt oder abgeholt wird. Und für einen Kölner gibt es nichts Schlimmeres als Karneval in Düsseldorf. Das Klo bekommt keinen Markennamen.
+
+### 1. „Ne halve Hahn“
 Willi tauscht bei Frau Schmitz einen Hahn, ohne das Wasser abzudrehen. Er meint einen Halbzoll-Hahn, Can bringt das Käsebrötchen aus dem Brauhaus.
 - Willi: „Wasser avdriehe? För die zwei Minutte?“ PFFFFT. Daumen aufs Rohr.
 - Willi: „Kann! Ne halve Hahn! Flöck!“ / Can: „Kein Ding, Chef!“
@@ -173,6 +187,8 @@ Kundin ist Frau Schmitz. Pro Szene zwei Fassungen zur Auswahl.
 Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus wie ein Lichtschalter und trennt den Kessel vom Strom. Zerlegt wird nur Pumpe und Verkleidung, an Gasteilen wird nichts gezeigt.
 
 ## Account
+
+**Neuer Name gesucht (Auswahl offen), Bilder in `profil/`:** 1 „Ne halve Hahn“ @nehalvehahn, 2 „Nutdeens Köln“ @nutdeens.koeln, 3 „Et läuf“ @etlaeuf. Websuche ohne Treffer, auf TikTok selbst noch nicht geprüft.
 
 - Name: **puetzundsohn**, Anzeigename „Pütz & Sohn · Köln“ (Verfügbarkeit bei der Anmeldung prüfen)
 - Profiltext: „Sanitär. Heizung. Diagnostik. Köln 2002 🚿 Der Sohn is in Düsseldorf. Fiktive Comedy, mit KI gemacht.“
