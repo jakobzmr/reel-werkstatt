@@ -171,6 +171,8 @@ Neue Figur: der Domschweizer, 60, Aufseher im roten Gewand mit Stab, sehr würde
 ## FOLGE 3, gewählt: „Auftrag in Düsseldorf“ – Drehbuch, je Szene A und B
 Termin: Mittwoch, 30.12.2026, 14:00 Uhr. Neue Figur: **Herr Jansen**, 62, Kunde, übertrieben feines Hochdeutsch, in Wahrheit seit 30 Jahren heimlich Kölner. Kernwitz: Der Todfeind ist einer von uns, und Willi muss ihn retten, indem er das Schlimmste sagt, was ein Kölner sagen kann: „Helau“.
 
+**Besetzung:** Herr Jansen Nr. 2 (`76ZsWRKclBS6MNPWxaLc`, Nachrichtensprecher).
+
 **1. Der Auftrag** (pov: Rohrbruch im Ausland, 2002)
 - A: Marlies: „Rohrbruch! Flöck! Adress steht om Zeddel.“ / Willi liest: „Marlies… he steht DÜSSELDORF.“ / Marlies: „Die zahle bar.“
 - B: Willi: „Wo jeiht et hin?“ / Marlies: „Veezisch Kilometer noh Norde.“ / Willi: „Do es doch nix!“

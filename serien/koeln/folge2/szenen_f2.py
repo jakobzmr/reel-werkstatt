@@ -105,6 +105,8 @@ def frame(t):
         schweizer((-.10,.10),.10,[((-.36,-.10,.38),(-.215,-.13,.64),{"dir":(.12,0,1)}),((.33,-.10,.22),(.16,-.28,.24),{"dir":(-.5,-.2,.4)})]); B=bpy.data.objects; m1=empty(None,(-.10,.10,.86*1.05),.10); m1.scale=(1.05,)*3; h=empty(m1,(-.165,-.12,.79)); h.rotation_euler=(.1,.16,0); [box(h,q,z,mat("dark")) for q,z in(((0,0,0),(.045,.055,.24)),((.02,-.01,.115),(.075,.075,.06)),((.032,-.03,-.115),(.09,.085,.06)))]; cam((.05,-1.75+.1*p,1.58),(-.06,.1,1.60),41)
     if s=="aussen":
         X=30; figur("willi",(X-.42,.6),pi-.15,HANG); figur("can",(X+.12,.75),pi+.1,HANG); figur("dragan",(X+.60,.6),pi+.2,HANG); cam((X-.1,-4.4+.35*p,1.30),(X,4.0,3.95),62)
+    if s=="titel":   # Titelbild: vor dem Dom, Himmel rot
+        X=30; willi((X-.02,-.10,0),0,jaw=.034,anger=0,blink=0,g=0) if 0 else figur("willi",(X-.02,-.10),0,KOPF_D,jaw=.034,blink=0,hrot=(0,0,.05)); schweizer((X-.56,.70),.2,ANG,jaw=.036,blink=0,stab=0); figur("can",(X+.60,.55),-.15,HANG,blink=0,jaw=.014,hrot=(0,0,-.1)); figur("dragan",(X+.98,1.25),-.2,HANG,blink=.35); cam((X,-3.0,1.50),(X,.1,1.72),52)
     if s=="himmel":
         X=30; w=zi(.05); cam((X+w,-4.2+.5*p,1.2+w),(X+w*.5,5,5.4),62)
         if rot:
