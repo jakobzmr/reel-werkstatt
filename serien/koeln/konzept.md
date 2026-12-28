@@ -79,7 +79,7 @@ Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnells
 
 1. **0 bis 3 s:** Problem sofort im Bild, „pov: …“ oben
 2. **Marlies am Telefon:** ein Satz, der alles verharmlost
-3. **Ankunft:** „Wer hät dat dann jemaat?!“
+3. **Ankunft:** „Wä hät dat dann jemaat?!“
 4. **Rohr-Ritual:** Willis falsche Diagnose, Dragan sagt leise die richtige
 5. **Es wird schlimmer:** drei Schritte, jeder teurer
 6. **Auflösung:** meist etwas Peinliches und Kleines
@@ -110,8 +110,8 @@ Kundin ist Frau Schmitz. Pro Szene zwei Fassungen zur Auswahl.
 - B: Marlies: „Wie kalt is et dann?“ / Frau Schmitz: „Der Hund trägt meine Mütze.“ / Marlies: „WILLI! Notdienst!“
 
 **2. Keller, Ankunft.**
-- A: Willi: „Ohohoh. Wer hät dat dann jemaat?!“ / Dragan: „Du, Chef. 1987.“
-- B: Willi: „Wat för ne Pfusch! Wer wor dat?!“ / Can: „Da steht Pütz drauf.“
+- A: Willi: „Ohohoh. Wä hät dat dann jemaat?!“ / Dragan: „Du, Chef. 1987.“
+- B: Willi: „Wat för ene Fusch! Wä wor dat?!“ / Can: „Da steht Pütz drauf.“
 
 **3. Rohr-Ritual.** Klopf, klopf, Ohr ans Rohr.
 - A: Willi: „Hürste dat, Jung?“ / Can: „Ich hör nix.“ / Willi: „Ebe. Dat is die Pump.“
@@ -152,7 +152,12 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 
 ## Offen
 
-- **Willis Stimme.** In der ElevenLabs-Bibliothek ist keine kölsche Stimme zu finden. Weg 1: neue Stimme entwerfen und Kölsch lautgetreu schreiben. Weg 2: ein echter Kölner spricht die Sätze ein, danach wird nur der Klang auf Willi umgewandelt (wie bei Marek).
+- **Willis Stimme.** Pflicht: authentische kölsche Aussprache und Melodie (Vorgabe des Auftraggebers). Fertige kölsche Stimmen gibt es in der ElevenLabs-Bibliothek nicht. Hörproben liegen in `hoerproben/`, alle mit eleven_v4 und `[strong Kölsch accent]`:
+  - 1: GVG6vCY93b4R39IDNNer (Hesse, brummig), kölsch geschrieben
+  - 2: dieselbe Stimme, Lautschrift Wort für Wort
+  - 3: ppGIZI01uUlIWI734dUU (belgisches Limburg, warm)
+  - 4: 5tiZStRJQ98Xw420MFFx (Limburg, nasal)
+  - Alternative: Ein echter Kölner spricht ein, danach Klangtausch wie bei Marek (`stimmen/klang_tauschen.py`). Das übernimmt Aussprache und Melodie vom Menschen.
 - **Kölsch gegenlesen.** Schreibweisen sind noch nicht von einem Muttersprachler geprüft.
 - **Firmenname.** Eine Websuche fand keinen Kölner Betrieb „Pütz & Sohn“, aber eine „Pütz & Empt Haustechnik“ in Troisdorf. Das Handelsregister ist nicht geprüft.
 
