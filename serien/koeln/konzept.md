@@ -160,6 +160,8 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
   - Wunsch: Mischung aus 3 und 4, etwa 15 Jahre älter, mehr schweres L und SCH. Einsprechen kann niemand, es bleibt also bei der künstlichen Stimme.
   - 5 und 6: beide Stimmen halb und halb gemischt (`stimmen/stimmen_mischen.py`), Vorlage gesprochen von 3 bzw. 4
   - 7 und 8: dieselben, zusätzlich tiefer, langsamer, leicht zittrig (`stimmen/aelter.py`)
+  - Rückmeldung: 7 ist gut, soll aber nach Raucher klingen, 60 bis 65 Jahre alt
+  - 9, 10, 11: Grundlage 7 mit `stimmen/raucher.py` (Rauheit .5, .9, .65), kaum Zittern. 11 ist neu gesprochen, mit Husten.
   - Rezept im Text: `[strong Kölsch accent] [elderly voice] [raspy]`, schweres L als `/ɫ/` (`/kœɫʃ/`, `/ˈaɫəs/`), ich als `/ɪʃ/`
 - **Kölsch gegenlesen.** Schreibweisen sind noch nicht von einem Muttersprachler geprüft.
 - **Firmenname.** Eine Websuche fand keinen Kölner Betrieb „Pütz & Sohn“, aber eine „Pütz & Empt Haustechnik“ in Troisdorf. Das Handelsregister ist nicht geprüft.
