@@ -18,7 +18,7 @@ Erfundener Betrieb, erfundene Figuren. Gleicher Konsolenspiel-Look wie „Polnis
 | Die Firma wirkt echt, mit Transporter, Schild und Schrulligkeiten. | Transporter mit überklebtem „& Sohn“, Büro, Stammkunden, Preisliste. |
 
 **Abstand halten:** „eene_roochen“ (Fliesenleger Heiko, Sachsen) und „deskoschdextra“ (Meister Horst, Azubi Leon, Haustechnik) sind schon da.
-Bei uns deshalb keine Raucherpause als Ritual, kein VW T4 und kein reines Chef-Azubi-Duo.
+Unsere Raucherpause muss sich deshalb klar unterscheiden: Willi sagt sie auf Kölsch („Eesch ens ein rauche“), immer im völlig falschen Moment, und die Zigarette geht nie an. Außerdem kein VW T4 und kein reines Chef-Azubi-Duo.
 Unser Unterschied: das Büro, Dragan, Köln und die Kundschaft.
 
 ## Die Zeit: 2002 (Spielraum 1998 bis 2004)
@@ -123,7 +123,9 @@ Rückmeldung zu „Fünf Minuten“: gut, aber das Handwerk fällt fast raus. Ka
 7. Die Kuh hustet. Der Kuhkopf geht ab, drunter sitzt Pascal: „Papa… ich kann das erklären.“
 8. Letztes Bild: Willi streicht auf dem Firmenschild wortlos „& SOHN“ durch.
 
-Handwerk: Notdienst am schlimmsten Tag, Druck durch die Kundschaft, Spirale, der Streit um die Meter, Fundsachen im Rohr. Köln: Weiberfastnacht, abgeschnittene Krawatten, Köbes, Kölsch gegen Alt. Der Schluss erklärt den Namen „Pütz ohne Sohn“. Neue Stimmen: Köbes, Pirat, Pascal (je drei zur Auswahl).
+Handwerk: Notdienst am schlimmsten Tag, Druck durch die Kundschaft, Spirale, der Streit um die Meter, Fundsachen im Rohr. Köln: Weiberfastnacht, abgeschnittene Krawatten, Köbes, Kölsch gegen Alt. Der Schluss erklärt den Namen „Pütz ohne Sohn“. Gewählte Stimmen: Pascal 1 (`XcorKvP1KdIM2TL5vtZ1`), Köbes 2 (`GPj7TWARaf5fPNhxhOI6`), Pirat 2 (`VaRABgCVZ3ugJKxSuaMR`).
+
+Umsetzung: `folge1/drehbuch.json` (Sätze), `schnitt_f1.py` (acht Szenen, je A und B), `szenen.py` (3D), `texturen_f1.py`, `musik_f1.py`, `comp_f1.py`, `vorschau_f1.sh`. Auswahlseite: `szenenwahl_folge1/`.
 
 ### Frühere Fassung: „Fünf Minuten“ (das Mobilklo)
 Rückmeldung zu den drei Ideen darunter: viel besser, aber es geht noch lustiger.
@@ -208,7 +210,7 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 
 ## Account
 
-**Name gewählt: „Et kütt wie et Pütz“**, geplant @etkuettwieetpuetz (bei der Anmeldung prüfen, ob er frei ist). Profilbild gewählt: Nr. 2, `profil/2_schild.png`. Vorgabe: kölsches Wappen im Hintergrund. `wappen.py` malt eine eigene Fassung mit drei Kronen und elf Wassertropfen statt der Flammen, weil das echte Stadtwappen geschützt ist.
+**Name gewählt: „Et kütt wie et Pütz“**, Konto des Nutzers: **@puetz_shk** (früher ceo.enrico), mit Metricool verbunden (blogId 9287594). Profilbild gewählt: Nr. 2, `profil/2_schild.png`. Vorgabe: kölsches Wappen im Hintergrund. `wappen.py` malt eine eigene Fassung mit drei Kronen und elf Wassertropfen statt der Flammen, weil das echte Stadtwappen geschützt ist.
 
 **Profilbeschreibung (Idee des Nutzers):** „Heizung & Sanitär Pütz / Bei uns läuf et. Meistens durch de Deck. / 50674 Köln“. Vorschlag dazu, noch offen: „2002“ hinter Köln, damit es nicht wie ein echter Betrieb wirkt.
 
