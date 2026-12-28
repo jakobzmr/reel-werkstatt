@@ -127,6 +127,28 @@ Handwerk: Notdienst am schlimmsten Tag, Druck durch die Kundschaft, Spirale, der
 
 Umsetzung: `folge1/drehbuch.json` (Sätze), `schnitt_f1.py` (acht Szenen, je A und B), `szenen.py` (3D), `texturen_f1.py`, `musik_f1.py`, `comp_f1.py`, `vorschau_f1.sh`. Auswahlseite: `szenenwahl_folge1/`.
 
+**Auswahl des Nutzers für Folge 1:** 1A 2A 3B 4B 5B 6B 7A 8B. Dazu Can mit mehr Kalker Jugendslang und künstlich tiefer gedrückter Stimme, Marlies mit mehr Kölsch (Hörproben 7 bis 9, Wahl offen).
+
+## Folge 2: drei Vorschläge, Wahl offen
+
+### A. „Römer im Keller“ (Empfehlung)
+Frau Schmitz braucht nur ein neues Abflussrohr. Wer in Köln gräbt, findet Römer, und dann steht die Baustelle still.
+1. Keller, Can gräbt. KLONK. Can: „Ey Schef, isch hab Vase.“ / Willi: „Dat es kein Vas. Dat sin zwei Johr Baustopp.“
+2. Willi: „Zoschödde! Flöck!“ / Dragan schaufelt schon: „Ich habe nichts gesehen.“
+3. Oben klingelt es. Die Archäologin vom Amt: „Wir haben ein Klonk gehört.“
+4. Sie steigt in die Grube. Willi setzt sich genervt hin: „Eesch ens ein rauche.“ / Archäologin: „NICHT AUF DEN ALTAR!“
+5. Zwei Jahre später. Bauzaun, Pinsel, Schulklasse. Frau Schmitz mit Klopapier: „Un wann kann isch op et Klo?“
+6. Sensation: ein römisches Wasserrohr, 2000 Jahre alt und immer noch dicht. Willi, Ohr dran: „Dat wor ene Meister.“
+7. Can wischt den Stempel frei: PVTZ ET FILIVS. Willi ist gerührt. Dahinter schießt das Wasser raus.
+8. Marlies am Telefon: „Garantie? Vun wann es die Rechnung? … Fuffzisch noh Christus?“
+Neue Figur: Archäologin (drei Stimmen).
+
+### B. „Ne halve Hahn“, erweitert
+Wie unten, dazu der Rauch-Gag: Willi steht mit dem Daumen auf dem Rohr, beide Hände voll. „Eesch ens ein rauche.“ Frau Schmitz steckt ihm die Zigarette in den Mund, er hebt kurz den Daumen, der Strahl trifft genau die Zigarette. Keine neue Figur.
+
+### C. „Kein Parkplatz“, erweitert
+Wie unten, dazu der Rauch-Gag: Nach drei Stunden ist endlich eine Lücke frei. Willi steigt aus: „Eesch ens ein rauche.“ Hinter ihm fährt ein Düsseldorfer rein. Neue Figur: Kontrolleur (drei Stimmen).
+
 ### Frühere Fassung: „Fünf Minuten“ (das Mobilklo)
 Rückmeldung zu den drei Ideen darunter: viel besser, aber es geht noch lustiger.
 Rosenmontag auf der Baustelle. Willi sitzt auf dem Mobilklo, das Klo wird abgeholt. Er landet im Karneval, aber in Düsseldorf.
