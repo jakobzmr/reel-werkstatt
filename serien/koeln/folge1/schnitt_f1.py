@@ -4,7 +4,7 @@ V,O=sys.argv[1:3]; ROH=os.environ["ROH"]; SR=48000; os.makedirs(O,exist_ok=True)
 Z={k:v for k,v in json.load(open(os.path.dirname(os.path.abspath(__file__))+"/saetze_f1.json")).items()}
 D=dict(lines=[],shots=[],sfx=[],mus=[],pov=[],txt=[]); vo=np.zeros(SR*90); t=0.; _c={}
 def wav(i):
-    w=i[0]; a,b,c=Z[i]; q=1/.95 if w=="W" else 1   # Willi ist nach raucher.py 5 % langsamer
+    a,b,c,w=(Z[i]+[i[0]])[:4]; q=1/.95 if w=="W" else 1   # Willi ist nach raucher.py 5 % langsamer
     if w not in _c: _c[w]=librosa.load(f"{ROH}/{w}.mp3",sr=SR)[0]
     x=_c[w][int(max(0,a*q-.06)*SR):int((b*q+.12)*SR)].copy(); e=np.sqrt(np.convolve(x**2,np.ones(960)/960,"same")); k=np.where(e>.04*e.max())[0]; x=x[max(0,k[0]-1400):k[-1]+3000]; x[:200]*=np.linspace(0,1,200); x[-1200:]*=np.linspace(1,0,1200)
     return c,x/np.sqrt((x[np.abs(x)>.02]**2).mean())*.13
@@ -12,7 +12,7 @@ def cut(s,d,**k):
     global t; D["shots"].append([round(t,3),round(t+d,3),s,k]); t+=d
 def zeile(a,b,w,c):   # lange Saetze am Satzende in zwei Untertitel teilen
     import re
-    m=[x.end() for x in re.finditer(r"[.?!] ",c)]; k=min(m,key=lambda n:abs(n-len(c)/2)) if m and len(c)>34 else 0
+    m=[x.end() for x in re.finditer(r"[.?!…] ",c)]; k=min(m,key=lambda n:abs(n-len(c)/2)) if m and len(c)>34 else 0
     if k: h=a+(b-a)*k/len(c); D["lines"]+=[[round(a,3),round(h-.16,3),w,c[:k].strip()],[round(h,3),round(b,3),w,c[k:]]]
     else: D["lines"].append([round(a,3),round(b,3),w,c])
 def say(i,s,pre=.06,post=.14,**k):
