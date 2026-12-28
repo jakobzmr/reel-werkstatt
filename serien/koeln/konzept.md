@@ -105,7 +105,20 @@ Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnells
 
 Rückmeldung zum „Roten Schalter“: nicht lustig genug, mehr Köln, mehr, was Handwerker wiedererkennen. Neue Regel: Jede Folge braucht einen Witz, der nur in Köln funktioniert, und einen Fall, den jeder vom Bau kennt.
 
-### Neue Empfehlung: „Fünf Minuten“ (das Mobilklo)
+### Aktuelle Empfehlung: „Notdienst an Weiberfastnacht“
+Rückmeldung zu „Fünf Minuten“: gut, aber das Handwerk fällt fast raus. Karneval darf bleiben. Deshalb jetzt ein echter Einsatz: Rohrverstopfung im Brauhaus, 300 Jecke, ein Klo.
+1. pov: Notdienst an Weiberfastnacht, Köln 2002. Marlies mit Pappnase am Telefon: „Firma Pütz, nä, hück nit. … Nur noch EIN Klo?! WILLI! Nutdeens!“
+2. Schlange aus Piraten, Clowns und einer Kuh. Köbes: „Dreihundert Lück, ein Klo!“ Pirat zu Willi: „Geiles Kostüm! Klempner!“ / Willi: „Dat es kein Kostüm.“ / Pirat: „Wie echt!“
+3. Willi klopft, Ohr ans Rohr: „Hürste dat, Jung? Dat sitz bei drei Meter.“ / Dragan: „Zwei, Šef.“
+4. Die Spirale läuft. Raus kommen: eine Pappnase. Eine Krawatte. Noch eine Krawatte. Can: „Da hängt ein ganzer Vorstand drin, Chef.“
+5. Klonk. Willi zieht das Letzte raus und hält es hoch: ein Altbierglas. Die Musik geht aus.
+6. Köbes: „Dat es en ALTBIERglas.“ Alle schnappen nach Luft. Willi dreht sich langsam zur Schlange: „Wä vun üch kütt us Düsseldorf?“
+7. Die Kuh hustet. Der Kuhkopf geht ab, drunter sitzt Pascal: „Papa… ich kann das erklären.“
+8. Letztes Bild: Willi streicht auf dem Firmenschild wortlos „& SOHN“ durch.
+
+Handwerk: Notdienst am schlimmsten Tag, Druck durch die Kundschaft, Spirale, der Streit um die Meter, Fundsachen im Rohr. Köln: Weiberfastnacht, abgeschnittene Krawatten, Köbes, Kölsch gegen Alt. Der Schluss erklärt den Namen „Pütz ohne Sohn“. Neue Stimmen: Köbes, Pirat, Pascal (je drei zur Auswahl).
+
+### Frühere Fassung: „Fünf Minuten“ (das Mobilklo)
 Rückmeldung zu den drei Ideen darunter: viel besser, aber es geht noch lustiger.
 Rosenmontag auf der Baustelle. Willi sitzt auf dem Mobilklo, das Klo wird abgeholt. Er landet im Karneval, aber in Düsseldorf.
 1. pov: Rosenmontag, Köln 2002. Willi mit Zeitung: „Isch jonn ens op et Klo. Fünf Minutte. Un keiner stört misch!“
