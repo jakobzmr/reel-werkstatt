@@ -13,3 +13,6 @@ for i in range(int(g["dur"]*12)):
 P
 [ $? = 0 ] || exit 1
 (cd fertig/ganz; $PY $D/musik_f1.py) && $PY $D/comp_f1.py fertig/ganz folge1.mp4 folge1.jpg
+# Titelbild als allererste zwei Bilder (0,17 s): TikTok nimmt sonst bei privaten Konten ein beliebiges Standbild als Vorschau. Der Ton verschiebt sich nicht.
+if [ -f folge1.mp4 ]; then G=$(ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=s=x:p=0 folge1.mp4)
+ffmpeg -v error -y -i folge1.mp4 -i $D/titelbild_folge1.jpg -filter_complex "[1:v]scale=${G/x/:}[t];[0:v][t]overlay=enable='lt(t,0.16)',format=yuv420p" -c:v libx264 -crf 17 -preset slow -c:a copy -movflags +faststart folge1_t.mp4 && mv folge1_t.mp4 folge1.mp4; fi

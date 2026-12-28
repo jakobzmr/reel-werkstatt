@@ -166,6 +166,8 @@ Kernsatz, muss in beiden Fassungen von Szene 5 fallen, sonst versteht es außerh
 
 Neue Figur: der Domschweizer, 60, Aufseher im roten Gewand mit Stab, sehr würdevoll, Hochdeutsch.
 
+**Besetzung:** Domschweizer Nr. 3 (`MWiQPmyHkBd29kLWn9T1`, sehr tief und feierlich). Can 11 und Marlies 8 wie in Folge 1.
+
 ### Die drei Ideen der zweiten Runde
 Rückmeldung zu „Römer im Keller“, „Ne halve Hahn“, „Kein Parkplatz“: noch nicht zufrieden. Was an Folge 1 gezogen hat: ein Satz, der alles erklärt, eine Angst aus dem Handwerk, Eskalation, Verrat an Köln am Ende.
 

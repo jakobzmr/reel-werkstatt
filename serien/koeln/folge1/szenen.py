@@ -109,6 +109,8 @@ def frame(t):
         jeck(0,"pirat",(.05,.10),-.15,jaw=j("R",.034),blink=bl(1),arms=KOPF if k.get("g")==2 else [((-.36,-.14,.30),(-.34,-.34,.50+.03*tk),{"dir":(-.3,-.3,1)}),((.36,-.14,.30),(.34,-.34,.50-.03*tk),{"dir":(.3,-.3,1)})] if not k.get("zeig") else [((-.40,-.02,.50),(-.62,.10,.66),{"point":1,"dir":(-1,.45,.2)}),MUSS[1]]); kuh(1,(-.42,1.15),.1); jeck(2,"clown",(.55,1.6),0); jeck(3,"biene",(.05,2.1),0); jeck(4,"funke",(.55,2.8),0); cam((-.02,-1.55,1.52),(.02,.1,1.52),41)
     if s=="willi":
         willi((.05,.10,0),-.10,g=k.get("g",0),kis=not k.get("g"),anger=.5); kuh(1,(-.45,1.5),0); jeck(2,"clown",(.55,1.9),0); jeck(3,"biene",(.05,2.4),0); cam((.02,-1.6,1.52),(.03,.1,1.50),41)
+    if s=="titel":   # Titelbild: Willi vorn, dahinter die verzweifelte Schlange
+        willi((0,-.25,0),0,kis=1,anger=.3,jaw=.004,blink=0,hrot=(.0,0,.05)); jeck(0,"pirat",(.47,.35),-.25,jaw=.034,arms=KOPF); kuh(1,(-.47,.40),.2); jeck(2,"clown",(.22,1.05),-.1,jaw=.03,arms=KOPF); jeck(3,"biene",(-.16,1.35),0,jaw=.03); jeck(4,"funke",(.62,1.6),0,jaw=.03); jeck(5,"clown2",(-.55,1.7),0,jaw=.03,arms=KOPF); cam((0,-3.0,1.56),(0,.1,1.56),45)
     if s=="still":   # alle starren
         schlange(k.get("ab",0)); cam((.12,-1.9+.35*p,1.55),(.22,.9,1.42),40)
     if s=="kuh":
