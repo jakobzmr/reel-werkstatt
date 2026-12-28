@@ -1,0 +1,151 @@
+# Pütz & Sohn, Sanitär und Heizung, Köln
+
+Erfundener Betrieb, erfundene Figuren. Gleicher Konsolenspiel-Look wie „Polnische Baustelle“, eigener Account.
+„Pütz“ heißt auf Kölsch „Brunnen“ und ist zugleich ein echter rheinischer Nachname.
+
+**Der Satz zur Serie:** Vier Leute, ein Transporter, und der Sohn auf dem Firmenschild wohnt in Düsseldorf.
+
+## Was wir von den Vorbildern lernen
+
+| Was dort funktioniert | Was wir daraus machen |
+|---|---|
+| Die Optik erinnert an Konsolenspiele der Kindheit. | Look bleibt, wie er ist. |
+| Die Geschichten sind so oder ähnlich wirklich passiert. Kommentare: „Ist das 'ne Doku?“, „So einer war bei uns auch.“ | Jede Folge beginnt mit einem echten Fall aus dem Gewerk, erst danach kommen die Witze. |
+| Ein Ritual, das jeder nachsprechen kann („Erstma eene roochen“). | Eigenes Ritual: Willi klopft ans Rohr, hält das Ohr dran und fragt: „Hürste dat, Jung?“ |
+| Dialekt und Region sind eindeutig. | Köln, Veedel für Veedel. |
+| Die Firma wirkt echt, mit Transporter, Schild und Schrulligkeiten. | Transporter mit überklebtem „& Sohn“, Büro, Stammkunden, Preisliste. |
+
+**Abstand halten:** „eene_roochen“ (Fliesenleger Heiko, Sachsen) und „deskoschdextra“ (Meister Horst, Azubi Leon, Haustechnik) sind schon da.
+Bei uns deshalb keine Raucherpause als Ritual, kein VW T4 und kein reines Chef-Azubi-Duo.
+Unser Unterschied: das Büro, Dragan, Köln und die Kundschaft.
+
+## Stammbesetzung
+
+**Willi Pütz, 61, Chef.** Zweite Generation. Hört am Rohr, was kaputt ist, und liegt fast immer daneben. Gibt es nie zu. Weich, sobald eine Oma Kaffee hinstellt.
+- Ritual: Klopf, klopf, Ohr ans Rohr. „Hürste dat, Jung?“
+- Sagt nie „falsch“, sondern: „Dat wor Diagnostik.“
+
+**Marlies Pütz, 57, Büro.** Eigentliche Chefin. Telefon am Ohr, Terminkalender aus Papier, weiß alles über jeden Kunden. Verlässt das Büro nie, beendet aber fast jede Folge mit der Rechnung.
+- Am Telefon: „Firma Pütz, nä, diese Woche nit.“
+
+**Dragan Jovanović, 46, Geselle aus Niš.** Seit 19 Jahren dabei, kann alles, erkennt den Fehler nach drei Sekunden. Sagt ihn einmal leise. Keiner hört zu. Trinkt dann Kaffee und wartet.
+- „Nema problema“ (kein Problem) sagt er nur, wenn es ein riesiges Problem ist.
+- Einziges weiteres serbisches Wort: „bre“. Sein Cousin besorgt jedes Teil, man sieht ihn nie.
+- Willi spricht den Namen kölsch aus: „Drajan“.
+
+**Can, 18, Azubi aus Kalk.** Schnell, schlau, Handy in der Hand. Gesprochen „Dschan“, Willi sagt seit dem ersten Tag „Kann“. „Kann, kannste ens kumme?“
+- Findet die Lösung oft aus Versehen. Lernt über die Staffel heimlich Kölsch und kann es am Ende besser als der Chef.
+
+Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnellste. Verlierer ist immer Willis Stolz.
+
+## Wiederkehrende Gäste
+
+- **Frau Schmitz, 78, Nippes:** Ruft wegen „nur ner Kleinigkeit“ an, meint Kaffee, Kuchen und Gesellschaft. Dazu fünf Reparaturen.
+- **Herr Dr. Lindlar, 48, Lindenthal:** Hat das Video dazu gesehen. „Müsste man da nicht eigentlich…“
+- **Pascal Pütz, 33:** Der Sohn auf dem Schild. Berater in Düsseldorf, bestellt im Brauhaus ein Alt.
+- **Kalle, Theke im Großhandel:** Hat alles da, nur dieses eine Teil nicht.
+- **Hausmeister Jupp:** Hat einen Schlüsselbund mit 80 Schlüsseln. Der richtige fehlt.
+
+## Einmalige Figuren
+
+- WG aus Sülz: seit drei Wochen Eimer unter dem Siphon, „läuft doch“
+- Vermieter aus der Südstadt: „Kann man das nicht kleben?“
+- Paar in Ehrenfeld: freistehende Wanne, vierter Stock, kein Aufzug
+- Funkenmajor an Weiberfastnacht: in voller Uniform im Bad eingesperrt
+- Papagei in Deutz: macht das Geräusch einer tropfenden Leitung perfekt nach
+
+## Was die Serie echt macht
+
+1. **Fachlich richtig.** Der Fehler und die Lösung müssen stimmen. Ein Installateur darf in den Kommentaren nichts zu meckern haben.
+2. **Echte Orte, echte Sorgen.** Altbau in Nippes, Parkplatz im Belgischen Viertel, Hochwasser in Rodenkirchen, Karneval.
+3. **Leichtes Kölsch.** Nur Willi (stark) und Marlies (etwas). „dat, wat, nit, jot, ens, ävver“, G wird zu J. Jeder Satz muss in Hamburg verständlich sein. Untertitel so, wie gesprochen wird.
+4. **Kleine Dinge, die nie erklärt werden.** Überklebtes „& Sohn“, Marlies' Kalender, Dragans Kaffeetasse, FC-Schal ohne Vereinswappen.
+5. **Herz.** Etwa jede fünfte Folge endet warm statt fies.
+
+## Aufbau jeder Folge (60 bis 70 Sekunden)
+
+1. **0 bis 3 s:** Problem sofort im Bild, „pov: …“ oben
+2. **Marlies am Telefon:** ein Satz, der alles verharmlost
+3. **Ankunft:** „Wer hät dat dann jemaat?!“
+4. **Rohr-Ritual:** Willis falsche Diagnose, Dragan sagt leise die richtige
+5. **Es wird schlimmer:** drei Schritte, jeder teurer
+6. **Auflösung:** meist etwas Peinliches und Kleines
+7. **Rechnung:** Marlies hat das letzte Wort
+8. **Dreh am Schluss:** letztes Bild passt wieder auf das erste, das Video läuft rund
+
+## Erste zehn Folgen
+
+1. **Der rote Schalter:** Heizung tot, das ganze Team sucht. Jemand hat den Notschalter für das Kellerlicht gehalten.
+2. **Nur ne Kleinigkeit:** Frau Schmitz hat einen Tropfhahn. Und Kuchen. Und eine Liste.
+3. **Das passt nicht:** Dreimal zum Großhandel für eine Dichtung.
+4. **Ich hab da ein Video gesehen:** Dr. Lindlar assistiert.
+5. **Parkplatz im Belgischen Viertel:** 90 Minuten suchen, vier Minuten Arbeit.
+6. **Haupthahn:** „Wasser ist ab!“ Es war der falsche Haupthahn.
+7. **& Sohn:** Pascal kommt aus Düsseldorf zu Besuch.
+8. **Vierter Stock:** Gusseiserne Wanne, enges Treppenhaus. Oben: „Ach, doch lieber die Dusche.“
+9. **Der Papagei:** Drei Tage Lecksuche in Deutz.
+10. **Weiberfastnacht:** Notdienst, alle verkleidet, keiner nüchtern, außer Dragan.
+
+## Folge 1: „Der rote Schalter“
+
+Kundin ist Frau Schmitz. Pro Szene zwei Fassungen zur Auswahl.
+
+**1. Büro.** pov: Heizung kaputt in Köln
+- A: Marlies: „Firma Pütz, nä, diese Woche nit.“ / Frau Schmitz: „Ich hab noch Kuchen.“ / Marlies: „WILLI! Notdienst!“
+- B: Marlies: „Wie kalt is et dann?“ / Frau Schmitz: „Der Hund trägt meine Mütze.“ / Marlies: „WILLI! Notdienst!“
+
+**2. Keller, Ankunft.**
+- A: Willi: „Ohohoh. Wer hät dat dann jemaat?!“ / Dragan: „Du, Chef. 1998.“
+- B: Willi: „Wat för ne Pfusch! Wer wor dat?!“ / Can: „Da steht Pütz drauf.“
+
+**3. Rohr-Ritual.** Klopf, klopf, Ohr ans Rohr.
+- A: Willi: „Hürste dat, Jung?“ / Can: „Ich hör nix.“ / Willi: „Ebe. Dat is die Pump.“
+- B: Willi: „Hürste dat, Jung?“ / Can: „Das ist dein Magen.“ / Willi: „Dat is die Pump!“
+
+**4. Dragan weiß es.**
+- A: Dragan: „Chef. Ist Strom.“ / Willi: „Drajan. Ich ben he der Meister.“ / Dragan: „Nema problema.“ Er schenkt sich Kaffee ein.
+- B: Dragan: „Chef, hat keinen Strom, bre.“ / Willi: „Dat Rohr lüg nit!“ / Dragan: „Nema problema.“ Er setzt sich.
+
+**5. Drei Stunden später.** Heizung komplett zerlegt, überall Teile.
+- A: Willi: „Jetz hammer et bald.“ / Dragan: „Was ist das für ein Teil?“ / Willi: „Dat wor übrig.“
+- B: Willi: „Die bruch ne neue Pump.“ / Can: „Das ist schon die dritte.“
+
+**6. Der Schalter.** Can sucht Licht für ein Selfie.
+- A: Can: „Chef? Was macht der rote Schalter?“ KLICK. Wummm. Heizung läuft. Stille.
+- B: Can: „Boah, ist das dunkel hier.“ KLICK. Wummm. Heizung läuft. Stille.
+
+**7. Ausrede.**
+- A: Willi: „Dat wor Diagnostik.“ / Dragan: „Strom, bre.“
+- B: Willi: „Sühste, Jung? Die Pump.“ / Dragan trinkt aus.
+
+**8. Rechnung im Büro.**
+- A: Marlies: „Schalter drücken: fünf Euro. Wissen, welcher: 280.“ / Can: „Den hab doch ich gefunden!“ / Marlies: „Du kriss e Brütche.“
+- B: Marlies: „Drei Stunden Suche, ein Klick. Un wer bezahlt die Pumpen?“ / Willi: „Der Sohn.“
+
+**9. Schluss.** Frau Schmitz geht aus dem Keller.
+- A: „Ach, da brennt ja noch Licht.“ KLICK. Heizung aus. Telefon klingelt. Marlies: „Firma Pütz, nä…“
+- B: „Strom sparen!“ KLICK. Dunkel. Aus dem Off Willi: „Hürste dat, Jung?“
+
+Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus wie ein Lichtschalter und trennt den Kessel vom Strom. Zerlegt wird nur Pumpe und Verkleidung, an Gasteilen wird nichts gezeigt.
+
+## Account
+
+- Name: **puetzundsohn**, Anzeigename „Pütz & Sohn · Köln“ (Verfügbarkeit bei der Anmeldung prüfen)
+- Profiltext: „Sanitär. Heizung. Diagnostik. Köln 🚿 Der Sohn is in Düsseldorf. Fiktive Comedy, mit KI gemacht.“
+- Jedes Video als KI-Inhalt kennzeichnen
+- Frage unter jeder Folge, die Handwerker beantworten wollen, z. B. „Was war euer peinlichster Fehler beim Kunden?“ Gute Antworten werden Folgen.
+
+## Offen
+
+- **Willis Stimme.** In der ElevenLabs-Bibliothek ist keine kölsche Stimme zu finden. Weg 1: neue Stimme entwerfen und Kölsch lautgetreu schreiben. Weg 2: ein echter Kölner spricht die Sätze ein, danach wird nur der Klang auf Willi umgewandelt (wie bei Marek).
+- **Kölsch gegenlesen.** Schreibweisen sind noch nicht von einem Muttersprachler geprüft.
+- **Firmenname.** Eine Websuche fand keinen Kölner Betrieb „Pütz & Sohn“, aber eine „Pütz & Empt Haustechnik“ in Troisdorf. Das Handelsregister ist nicht geprüft.
+
+## Quellen
+
+- https://www.deutsche-handwerks-zeitung.de/erstmal-eene-roochen-wie-ein-handwerker-in-videospiel-optik-instagram-erobert-388088/
+- https://www.check-app.de/2026/12/16/erstma-eene-roochen-wer-ist-heiko-kretschmar-der-virtuelle-fliesenleger-aus-sachsen/
+- https://chemnitz-lebt.de/2026/12/16/sachsen-hat-einen-neuen-internetstar-erstma-eene-roochen-mit-fliesenleger-heiko/
+- https://deskoschdextra.de/
+
+Alle vier nur über Suchergebnisse gelesen, die Seiten selbst waren von hier nicht erreichbar.
