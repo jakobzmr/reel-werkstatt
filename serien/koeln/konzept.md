@@ -129,7 +129,44 @@ Umsetzung: `folge1/drehbuch.json` (Sätze), `schnitt_f1.py` (acht Szenen, je A u
 
 **Auswahl des Nutzers für Folge 1:** 1A 2A 3B 4B 5B 6B 7A 8B. Dazu Can mit mehr Kalker Jugendslang und künstlich tiefer gedrückter Stimme, Marlies mit mehr Kölsch (Hörproben 7 bis 9, Wahl offen).
 
-## Folge 2: zweite Runde, Wahl offen
+## FOLGE 2, freigegeben: „Der Dom ist fertig“ – Drehbuch, je Szene A und B
+Kernsatz, muss in beiden Fassungen von Szene 5 fallen, sonst versteht es außerhalb Kölns niemand: „Wenn der Dom fertig ist, geht die Welt unter!“ Baubeginn 1248, also 754 Jahre im Jahr 2002.
+
+**1. Der Anruf** (pov: Notruf vom Dom, Köln 2002)
+- A: Marlies: „Firma Pütz… WÄ?! Dä DOM?!“ / „WILLI! Dä Dom tröpp!“
+- B: Domschweizer am Telefon: „Hier ist der Kölner Dom. Es tropft.“ / Marlies: „Noh 754 Johr? Dat es ävver us dä Jarantie.“ / „WILLI!“
+
+**2. Ankunft**
+- A: Domschweizer: „Seit 1248 wird hier gebaut.“ / Willi: „Dat kenn isch. Unse Badezemmer och.“
+- B: Domschweizer: „754 Jahre Baustelle!“ / Dragan: „Is normal, Šef.“ / Willi: „Ohne Baustopp? Respekt.“
+
+**3. Der Hahn**
+- A: Domschweizer: „Das ist das Letzte, was noch kaputt ist.“ / Willi, Ohr am Rohr: „Hürste dat, Jung? Dat es Jotik.“ / Can: „Dat ist Dichtung, Schef.“
+- B: Domschweizer: „Danach ist der Dom fertig.“ / Willi: „Fädisch? En Kölle?“ / Dragan lacht zum ersten Mal in seinem Leben.
+
+**4. Eesch ens ein rauche**
+- A: Domschweizer: „Hier wird nicht geraucht!“ / Willi zeigt aufs Weihrauchfass: „Un wat es DAT?!“
+- B: Domschweizer: „Rauchen verboten! Seit 1248!“ / Willi: „Un dä do?“ / Domschweizer: „Der ist fest angestellt.“
+
+**5. Fertig**
+- A: Can: „Fertig, Schef.“ Der letzte Tropfen. Stille. Himmel rot, Glocken. Domschweizer: „Wenn der Dom fertig ist, geht die Welt unter!“ / Willi: „Mer sin… FÄDISCH jeworde?!“ / Dragan: „Noch nie passiert, Šef.“
+- B: Can: „Dicht.“ / Domschweizer: „Wenn der Dom fertig ist, geht die Welt unter!“ / Willi: „Dat säht mer doch nor su!“ BUMM. / Dragan: „Ich hol Auto.“
+
+**6. Wieder kaputt machen**
+- A: Willi: „Maach et widder kapott! Flöck!“ / Dragan zieht mit der Zange: „Geht nicht, Šef. Is gute Arbeit.“ / Willi: „Eimol em Levve!“
+- B: Willi: „Drajan! Maach Fusch!“ / Dragan: „Kann ich nicht, Šef.“ / Willi: „Dann muss dä Jung ran.“
+
+**7. Die Rettung**
+- A: Can lehnt sich an die Wand. Ein Wasserspeier kracht runter. Himmel blau. Can: „Isch war das nicht, vallah!“ / Domschweizer umarmt ihn: „DANKE!“
+- B: Can: „Schef, wo soll isch bohren?“ KRACH. Himmel blau. / Willi: „Dat es minge Jung!“
+
+**8. Die Rechnung**
+- A: Marlies: „Nächster Termin: 2003. Un 2004. Un 2005.“ / Domschweizer: „Bis wann?“ / Marlies: „Bes en alle Ewigkeit. Amen.“
+- B: Marlies: „Hahn: dressisch. Welt jerettet: fuffzisch.“ / Domschweizer: „Nur fünfzig?“ / Marlies: „Aanfahrt: vierhundert.“
+
+Neue Figur: der Domschweizer, 60, Aufseher im roten Gewand mit Stab, sehr würdevoll, Hochdeutsch.
+
+### Die drei Ideen der zweiten Runde
 Rückmeldung zu „Römer im Keller“, „Ne halve Hahn“, „Kein Parkplatz“: noch nicht zufrieden. Was an Folge 1 gezogen hat: ein Satz, der alles erklärt, eine Angst aus dem Handwerk, Eskalation, Verrat an Köln am Ende.
 
 ### 1. „Der Dom ist fertig“ (Empfehlung)
