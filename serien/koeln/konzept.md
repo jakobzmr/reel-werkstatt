@@ -157,7 +157,10 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
   - 2: dieselbe Stimme, Lautschrift Wort für Wort
   - 3: ppGIZI01uUlIWI734dUU (belgisches Limburg, warm)
   - 4: 5tiZStRJQ98Xw420MFFx (Limburg, nasal)
-  - Alternative: Ein echter Kölner spricht ein, danach Klangtausch wie bei Marek (`stimmen/klang_tauschen.py`). Das übernimmt Aussprache und Melodie vom Menschen.
+  - Wunsch: Mischung aus 3 und 4, etwa 15 Jahre älter, mehr schweres L und SCH. Einsprechen kann niemand, es bleibt also bei der künstlichen Stimme.
+  - 5 und 6: beide Stimmen halb und halb gemischt (`stimmen/stimmen_mischen.py`), Vorlage gesprochen von 3 bzw. 4
+  - 7 und 8: dieselben, zusätzlich tiefer, langsamer, leicht zittrig (`stimmen/aelter.py`)
+  - Rezept im Text: `[strong Kölsch accent] [elderly voice] [raspy]`, schweres L als `/ɫ/` (`/kœɫʃ/`, `/ˈaɫəs/`), ich als `/ɪʃ/`
 - **Kölsch gegenlesen.** Schreibweisen sind noch nicht von einem Muttersprachler geprüft.
 - **Firmenname.** Eine Websuche fand keinen Kölner Betrieb „Pütz & Sohn“, aber eine „Pütz & Empt Haustechnik“ in Troisdorf. Das Handelsregister ist nicht geprüft.
 
