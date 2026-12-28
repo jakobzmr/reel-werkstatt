@@ -76,7 +76,7 @@ def hof():
 def al(loc,e,sz,c,to): l=bpy.data.lights.new("a","AREA"); l.energy=e; l.size=sz; l.color=c; o=bpy.data.objects.new("a",l); COL.objects.link(o); o.location=loc; o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); return o
 w=bpy.data.worlds.new("w"); SC.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(.75,.82,1,1); w.node_tree.nodes["Background"].inputs[1].default_value=.55
 hof()
-al((-2.2,-3.6,4.2),330,2.2,(1,.95,.86),(0,.3,1.1)); al((2.6,-3.0,3.0),110,2.0,(.85,.93,1),(0,.3,1.1)); al((20,-1.1,2.2),17,.6,(1,.95,.85),(20,-.1,1.4))
+al((-2.2,-3.6,4.2),330,2.2,(1,.95,.86),(0,.3,1.1)); al((2.6,-3.0,3.0),110,2.0,(.85,.93,1),(0,.3,1.1)); al((20,-1.1,2.2),27,.6,(1,.95,.85),(20,-.1,1.4))
 LI=al((.45,-.55,2.05),9,.5,(1,.88,.70),(.5,.75,1.4))
 SC.render.engine="CYCLES"; c=SC.cycles; c.samples=SPP; c.use_denoising=True; c.denoising_prefilter="FAST"; c.seed=1; c.max_bounces=1; c.diffuse_bounces=1; c.glossy_bounces=0; c.transmission_bounces=0; c.use_adaptive_sampling=False; c.caustics_reflective=False; c.caustics_refractive=False; SC.render.resolution_x=W; SC.render.resolution_y=H; SC.view_settings.view_transform="Standard"; SC.render.image_settings.file_format="PNG"; SC.render.image_settings.compression=15; SC.render.threads_mode="FIXED"; SC.render.threads=int(os.environ.get("TH",4)); SC.render.use_persistent_data=True
 BASE=set(o.name for o in bpy.data.objects); MB=set(m.name for m in bpy.data.meshes)
