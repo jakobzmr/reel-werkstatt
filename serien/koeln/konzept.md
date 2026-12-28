@@ -129,7 +129,34 @@ Umsetzung: `folge1/drehbuch.json` (Sätze), `schnitt_f1.py` (acht Szenen, je A u
 
 **Auswahl des Nutzers für Folge 1:** 1A 2A 3B 4B 5B 6B 7A 8B. Dazu Can mit mehr Kalker Jugendslang und künstlich tiefer gedrückter Stimme, Marlies mit mehr Kölsch (Hörproben 7 bis 9, Wahl offen).
 
-## Folge 2: drei Vorschläge, Wahl offen
+## Folge 2: zweite Runde, Wahl offen
+Rückmeldung zu „Römer im Keller“, „Ne halve Hahn“, „Kein Parkplatz“: noch nicht zufrieden. Was an Folge 1 gezogen hat: ein Satz, der alles erklärt, eine Angst aus dem Handwerk, Eskalation, Verrat an Köln am Ende.
+
+### 1. „Der Dom ist fertig“ (Empfehlung)
+Kölner Spruch: Wenn der Dom fertig ist, geht die Welt unter. Willi soll dort nur einen tropfenden Hahn reparieren. Es ist die letzte offene Baustelle.
+1. Marlies: „Willi! Dä Dom tröpp!“
+2. Der Domschweizer führt sie zum Hahn: „Das ist das Letzte, was noch kaputt ist.“
+3. Willi: „Eesch ens ein rauche.“ / Domschweizer: „Hier wird nicht geraucht!“ / Willi zeigt aufs Weihrauchfass: „Un wat es DAT?!“
+4. Can dreht die Schraube fest: „Fertig, Schef.“ Stille. Der Tropfen hört auf.
+5. Himmel wird rot, Glocken läuten, Tauben fliehen, der Rhein fließt rückwärts. Domschweizer: „Was haben Sie getan?!“ / Willi: „Mer sin … FERTIG jeworde!“ / Dragan: „Noch nie passiert, Šef.“
+6. Alle versuchen, den Hahn wieder kaputt zu kriegen. Er hält. Willi: „Eimol em Levve mache mer jet richtig!“
+7. Can lehnt sich an die Wand, ein ganzer Wasserspeier kracht runter. Himmel blau, Vögel singen. Alle jubeln.
+8. Marlies' Rechnung an den Dom: „Nächster Termin: 2003. Un 2004. Un 2005 …“
+Neue Figur: Domschweizer (drei Stimmen). Keine echte Kirche nachbauen, nur gotische Kulisse.
+
+### 2. „Falsche Wohnung“
+Das Team reißt ein komplettes Bad raus. Marlies ruft an: „Wo blievt ihr dann? Die Frau Schmitz waadt!“
+Rauchen: Willi setzt sich in die Trümmer, Feuerzeug raus. Dragan: „Šef. Gas.“
+Schluss: Der Bewohner kommt heim. Alle zittern. An der Wand hängt ein Düsseldorf-Wimpel. Willi: „Ach su. Jung, hol dä jroße Hammer.“
+Neue Figur: der Düsseldorfer (drei Stimmen).
+
+### 3. „Mer kennt sich“ (Klüngel)
+Niemand bezahlt mit Geld. Klo beim Köbes gegen Kölsch, Kölsch gegen Parkschein, Parkschein gegen Huhn. Marlies: „Un wie soll ich dat verbuche?“ Das Huhn sitzt im Büro.
+Rauchen: Willi will rauchen, hat die Zigaretten aber gerade gegen ein Ventil getauscht.
+Schluss: Ein Herr sieht sich alles freundlich an. Er ist vom Finanzamt. Pause. Sein Klo tropft. Willi: „Mer kennt sich.“
+Neue Figur: der Mann vom Finanzamt (drei Stimmen).
+
+## Folge 2: erste Runde, nicht überzeugend
 
 ### A. „Römer im Keller“ (Empfehlung)
 Frau Schmitz braucht nur ein neues Abflussrohr. Wer in Köln gräbt, findet Römer, und dann steht die Baustelle still.
