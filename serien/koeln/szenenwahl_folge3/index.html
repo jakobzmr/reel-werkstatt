@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Szenenwahl Auftrag in Düsseldorf</title>
+<meta name="claude:search" content="Auswahlseite für die dritte Folge der Sketchserie Pütz & Sohn, Auftrag in Düsseldorf. Zu jeder der acht Szenen zwei Fassungen ansehen, die eigene Fassung am Stück abspielen und den Auswahlcode kopieren.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1b1210);--ink:light-dark(#211512,#fdeedd);--rot:#c81e1e;--gelb:#f4d43c;--gruen:#1c543a;--karte:light-dark(#fff,#2b1d19);--rand:light-dark(#211512,#6b4a40);--leise:light-dark(#6d5148,#d3b5a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:128px}
+header{background:var(--rot);color:#fff;padding:0 max(16px,4vw) 24px}
+.wimpel{display:flex;gap:10px;height:34px;overflow:hidden;margin:0 calc(-1*max(16px,4vw)) 20px}.wimpel i{flex:0 0 34px;height:30px;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--gelb)}.wimpel i:nth-child(3n){background:#fff}.wimpel i:nth-child(3n+1){background:#2fa39a}
+h1{font:400 clamp(28px,6.4vw,48px)/1.08 "Bowlby One",Impact,sans-serif;margin:0 0 12px;max-width:16ch}
+header p{margin:0;max-width:60ch;font-size:17px}
+main{max-width:1240px;margin:auto;padding:24px max(16px,3vw);display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.play{justify-self:center;width:min(100%,330px)}
+video{width:100%;aspect-ratio:9/16;display:block;background:#211512}
+.play video{border-radius:16px;border:4px solid var(--gruen)}
+#now{text-align:center;font-weight:700;margin:10px 0 0}
+#list{display:grid;gap:40px}
+h2{font:400 22px/1.2 "Bowlby One",Impact,sans-serif;margin:0 0 12px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.v{background:var(--karte);border:2px solid var(--rand);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.v.on{border-color:var(--rot);box-shadow:0 0 0 3px var(--rot)}
+.v video{cursor:pointer}
+.t{padding:10px 12px;flex:1;font-size:15px}.t p{margin:0 0 5px}.t b{color:var(--leise);font-weight:700}.t em{font-style:normal;font-weight:500;display:block;margin-bottom:6px}
+button{font:700 16px/1.1 Rubik,system-ui,sans-serif;min-height:48px;border:0;cursor:pointer;padding:8px 16px;color:#211512;background:#f1e3cf}
+.v button{width:100%}.v.on button{background:var(--rot);color:#fff}
+button:focus-visible,video:focus-visible{outline:4px solid #2fa39a;outline-offset:-4px}
+#bar{position:fixed;inset:auto 0 0;background:var(--gruen);color:#fff;padding:12px max(12px,3vw) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:5}
+#bar button{border-radius:10px}#go{background:var(--gelb)}
+#code{font-weight:700;user-select:all;-webkit-user-select:all}
+@media(min-width:900px){main{grid-template-columns:340px minmax(0,1fr);align-items:start}.play{position:sticky;top:16px}.play video{max-height:calc(100vh - 170px);width:auto;max-width:100%;margin:auto}.row{max-width:680px}}
+</style></head><body>
+<header><div class="wimpel" aria-hidden="true" id="w"></div><h1>Auftrag in Düsseldorf</h1><p>Folge 3 von Pütz &amp; Sohn. Nimm in jeder Szene A oder B, schau dir deine Fassung am Stück an und schick mir den Code in den Chat. Die Bilder stehen hier noch still, der Ton ist echt. Bewegt wird alles nach deiner Wahl.</p></header>
+<main><div class="play"><video id="full" playsinline controls preload="none"></video><p id="now"></p></div><div id="list"></div></main>
+<div id="bar"><button id="go">Meine Fassung ansehen</button><button id="copy">Code kopieren</button><span id="code"></span></div>
+<script>{
+const SC=[["Der Auftrag", [["", [["Marlies", "Ruhrbroch! Flöck! Adress steht om Zeddel."], ["Willi", "Marlies… he steht DÜSSELDORF."], ["Marlies", "Die zahle bar."]]], ["", [["Willi", "Wo jeiht et hin?"], ["Marlies", "Veezisch Kilometer noh Norde."], ["Willi", "Do es doch nix!"]]]]], ["Die Grenze", [["Der Bulli bremst vor dem Ortsschild.", [["Willi", "Wigger fahr isch nit."], ["Dragan", "Šef, ih war schon an schlimmerre Grrenze."]]], ["Der Bulli bremst vor dem Ortsschild.", [["Can", "Schef, brrauchen wir Pass?"], ["Willi", "Nä, Jung. En Impfung."]]]]], ["Beim Kunden", [["", [["Herr Jansen", "Willkommen in Düsseldorf!"], ["Willi", "Et deit mer leid för Üch."]]], ["", [["Herr Jansen", "Ein Altbier zur Begrüßung?"], ["Willi", "Isch ben em Deens. Un bei Verstand."]]]]], ["Eesch ens ein rauche", [["Der Wasserstrahl trifft genau die Zigarette.", [["Willi", "Eesch ens ein rauche."], ["Can", "Schef, sogar das Wasser is gegen Sie."]]], ["Willi steckt die Zigarette wortlos wieder ein.", [["Willi", "Eesch ens ein rauche."], ["Dragan", "Šef. Gasleitung."]]]]], ["Hinter der Fliese", [["Hinter der Fliese: ein Fässchen Kölsch.", [["Dragan", "Šef. Is kein Rohrr. Is Kölsch."], ["Willi", "En DÜSSELDORF?!"]]], ["Hinter der Fliese: ein kleiner beleuchteter Dom.", [["Can", "Schef, der hat Dom in Wand, vallah!"], ["Willi", "Jung, mach de Dür zo un knie disch."]]]]], ["Das Geständnis", [["Willi nimmt ihn in den Arm.", [["Herr Jansen", "Isch ben us NIPPES!"], ["Willi", "Wie lang ald?"], ["Herr Jansen", "Drissisch Johr!"], ["Willi", "Ärme Jung."]]], ["", [["Herr Jansen", "Nit esu laut! De Nohbere!"], ["Willi", "Do bes ene KÖLSCHE?!"], ["Herr Jansen", "Et wor de Liebe!"]]]]], ["Der Nachbar klingelt", [["Alle erstarren. Willi muss das Wort sagen.", [["Herr Jansen", "Sagt was Düsseldorferisches!"], ["Willi", "He… Hel… HELAU."], ["Can", "Schef, geht's Ihnen gut?"]]], ["Willi fällt um. Platsch.", [["Can", "Helau, Alter!"], ["Dragan", "Jung. Niht vorr Šef."]]]]], ["Das Ende", [["Rechnung mit Schmerzensgeld.", [["Marlies", "Ruhr: hundert. Auslandszoschlach: dreihundert. Schmerzensjeld: fünfhundert."], ["Willi", "För dat Wort."]]], ["Sie nehmen Herrn Jansen mit nach Köln.", [["Herr Jansen", "Fahrt! Fahrt!"], ["Marlies", "Wat häs do metjebraht?!"], ["Willi", "Ene verlore Sohn."]]]]]],LEN={"1A": 9.106, "1B": 5.282, "2A": 7.386, "2B": 6.534, "3A": 4.774, "3B": 5.348, "4A": 6.073, "4B": 5.701, "5A": 7.219, "5B": 8.442, "6A": 5.418, "6B": 5.726, "7A": 8.065, "7B": 5.59, "8A": 8.506, "8B": 6.725};
+const L="AB",$=i=>document.getElementById(i),KEY="puetz_f3";let P=SC.map(()=>0);
+const ok=o=>Array.isArray(o)&&o.length===SC.length&&o.every(v=>v===0||v===1);
+try{const o=JSON.parse(localStorage.getItem(KEY));if(ok(o))P=o}catch(e){}
+const h=window.claude?.hot;h?.snapshot?.(()=>({P}));if(ok(h?.data?.P))P=h.data.P;
+$("w").innerHTML="<i></i>".repeat(60);
+$("list").innerHTML=SC.map(([t,v],i)=>`<section><h2>${i+1}. ${t}</h2><div class="row">${v.map(([z,q],j)=>`<div class="v" id="v${i}${j}"><video src="${i+1}${L[j]}.mp4" poster="${i+1}${L[j]}.jpg" preload="none" playsinline tabindex="0" aria-label="${t}, Fassung ${L[j]} abspielen"></video><div class="t">${z?`<em>${z}</em>`:""}${q.map(([n,c])=>`<p><b>${n}:</b> ${c}</p>`).join("")}</div><button data-i="${i}" data-j="${j}"></button></div>`).join("")}</div></section>`).join("");
+const name=k=>k+1+L[P[k]],code=()=>P.map((v,i)=>name(i)).join(" "),idle=()=>`Deine Fassung, ${Math.round(P.reduce((s,v,i)=>s+LEN[name(i)],0))} Sekunden`;
+const full=$("full");let at=0;
+const load=k=>{at=k;full.src=name(k)+".mp4";full.poster=name(k)+".jpg";$("now").textContent=`Szene ${k+1} von ${SC.length}, Fassung ${L[P[k]]}`};
+const start=()=>{load(0);$("now").textContent=idle()};
+function paint(){SC.forEach(([,v],i)=>v.forEach((_,j)=>{const e=$("v"+i+j),on=P[i]===j,b=e.querySelector("button");e.classList.toggle("on",on);b.textContent=on?`${L[j]} gewählt`:`${L[j]} nehmen`;b.setAttribute("aria-pressed",on)}));$("code").textContent=code();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+const quiet=x=>document.querySelectorAll("video").forEach(v=>v!==x&&v.pause());
+full.addEventListener("ended",()=>{if(at<SC.length-1){load(at+1);full.play().catch(()=>{})}else{start();$("now").textContent="Fertig. Passt sie? Dann Code kopieren."}});
+full.addEventListener("play",()=>quiet(full));
+const tog=v=>{if(v.paused){quiet(v);v.play().catch(()=>{})}else v.pause()};
+$("go").onclick=()=>{quiet();load(0);full.play().catch(()=>{});full.scrollIntoView({block:"center"})};
+$("list").addEventListener("click",e=>{const b=e.target.closest("button"),v=e.target.closest("video");if(b){P[+b.dataset.i]=+b.dataset.j;paint();if(full.paused)start()}else if(v)tog(v)});
+$("list").addEventListener("keydown",e=>{if(e.target.tagName==="VIDEO"&&(e.key===" "||e.key==="Enter")){e.preventDefault();tog(e.target)}});
+$("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText("Meine Auswahl: "+code());b.textContent="Kopiert"}catch(e){b.textContent="Code rechts markieren"}setTimeout(()=>b.textContent="Code kopieren",2500)};
+paint();start();
+}</script></body></html>
