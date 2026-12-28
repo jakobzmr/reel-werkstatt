@@ -101,15 +101,22 @@ Der Witz geht nie gegen Herkunft. Dragan ist der Beste im Team, Can der Schnells
 
 **In Reserve:** Frau Schmitz bezahlt aus der Kaffeedose, alles in D-Mark. Cans erste SMS an den Großhandel. Das Fax mit der Bestellung kommt schwarz an.
 
-## Neue Vorschläge für Folge 1 (Auswahl offen)
+## Running Gag: „Eesch ens ein rauche.“
+
+Vorgabe des Nutzers: Willi ist Raucher. In jeder Folge will er zum völlig falschen Zeitpunkt rauchen und sagt jedes Mal denselben Satz: „Eesch ens ein rauche.“ (Erstmal eine rauchen.)
+- „eesch ens“ für „erst mal“ ist in einem kölschen Beispielsatz belegt. Ein Kölner hat den ganzen Satz noch nicht gegengehört.
+- Vorschlag: Die Zigarette geht nie an. Jede Folge kommt etwas anderes dazwischen (Wasser, Marlies, Wind, leeres Feuerzeug). Grund: TikTok nimmt Videos, die Tabak bewerben, aus dem „Für dich“-Feed (Stand der gefundenen Regeln: April 2024). Ob ein Sketch darunter fällt, ist offen.
+- Abstand halten: „Erstma eene roochen“ ist schon das Ritual eines anderen Kanals (siehe Tabelle oben). Eigen wird es durch Kölsch, den falschen Moment und die Zigarette, die nie brennt.
+
+## Folge 1
 
 Rückmeldung zum „Roten Schalter“: nicht lustig genug, mehr Köln, mehr, was Handwerker wiedererkennen. Neue Regel: Jede Folge braucht einen Witz, der nur in Köln funktioniert, und einen Fall, den jeder vom Bau kennt.
 
-### Aktuelle Empfehlung: „Notdienst an Weiberfastnacht“
+### FOLGE 1, freigegeben: „Notdienst an Weiberfastnacht“
 Rückmeldung zu „Fünf Minuten“: gut, aber das Handwerk fällt fast raus. Karneval darf bleiben. Deshalb jetzt ein echter Einsatz: Rohrverstopfung im Brauhaus, 300 Jecke, ein Klo.
 1. pov: Notdienst an Weiberfastnacht, Köln 2002. Marlies mit Pappnase am Telefon: „Firma Pütz, nä, hück nit. … Nur noch EIN Klo?! WILLI! Nutdeens!“
 2. Schlange aus Piraten, Clowns und einer Kuh. Köbes: „Dreihundert Lück, ein Klo!“ Pirat zu Willi: „Geiles Kostüm! Klempner!“ / Willi: „Dat es kein Kostüm.“ / Pirat: „Wie echt!“
-3. Willi klopft, Ohr ans Rohr: „Hürste dat, Jung? Dat sitz bei drei Meter.“ / Dragan: „Zwei, Šef.“
+3. Willi klopft, Ohr ans Rohr: „Hürste dat, Jung? Dat sitz bei drei Meter.“ / Dragan: „Zwei, Šef.“ Hinter ihm tanzen 300 Leute von einem Bein aufs andere. Willi setzt sich auf den Werkzeugkasten, Zigarette in den Mund: „Eesch ens ein rauche.“ Die ganze Schlange: „NÄÄÄ!“ Der Pirat pustet ihm das Feuerzeug aus.
 4. Die Spirale läuft. Raus kommen: eine Pappnase. Eine Krawatte. Noch eine Krawatte. Can: „Da hängt ein ganzer Vorstand drin, Chef.“
 5. Klonk. Willi zieht das Letzte raus und hält es hoch: ein Altbierglas. Die Musik geht aus.
 6. Köbes: „Dat es en ALTBIERglas.“ Alle schnappen nach Luft. Willi dreht sich langsam zur Schlange: „Wä vun üch kütt us Düsseldorf?“
@@ -201,7 +208,9 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 
 ## Account
 
-**Neuer Name gesucht (Auswahl offen), Vorgabe: am Firmennamen orientiert. Bilder in `profil/`:** 1 „Pütz ohne Sohn“ @puetzohnesohn, 2 „Firma Pütz, nä“ @firmapuetz, 3 „Dä Pütz kütt“ @puetzkuett. Websuche ohne Treffer, auf TikTok selbst noch nicht geprüft. Abgelehnt, weil ohne Firmennamen: Ne halve Hahn, Nutdeens Köln, Et läuf.
+**Name gewählt: „Et kütt wie et Pütz“**, geplant @etkuettwieetpuetz (bei der Anmeldung prüfen, ob er frei ist). Profilbild, Auswahl offen, Bilder in `profil/`: 1 Schulterzucken, 2 Schild, 3 Pömpel. Vorgabe: kölsches Wappen im Hintergrund. `wappen.py` malt eine eigene Fassung mit drei Kronen und elf Wassertropfen statt der Flammen, weil das echte Stadtwappen geschützt ist.
+
+**Ältere Namen, nicht mehr aktuell.** Neuer Name gesucht (Auswahl offen), Vorgabe: am Firmennamen orientiert. Bilder in `profil/`:** 1 „Pütz ohne Sohn“ @puetzohnesohn, 2 „Firma Pütz, nä“ @firmapuetz, 3 „Dä Pütz kütt“ @puetzkuett. Websuche ohne Treffer, auf TikTok selbst noch nicht geprüft. Abgelehnt, weil ohne Firmennamen: Ne halve Hahn, Nutdeens Köln, Et läuf.
 
 - Name: **puetzundsohn**, Anzeigename „Pütz & Sohn · Köln“ (Verfügbarkeit bei der Anmeldung prüfen)
 - Profiltext: „Sanitär. Heizung. Diagnostik. Köln 2002 🚿 Der Sohn is in Düsseldorf. Fiktive Comedy, mit KI gemacht.“
