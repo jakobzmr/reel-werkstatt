@@ -168,6 +168,41 @@ Neue Figur: der Domschweizer, 60, Aufseher im roten Gewand mit Stab, sehr würde
 
 **Besetzung:** Domschweizer Nr. 3 (`MWiQPmyHkBd29kLWn9T1`, sehr tief und feierlich). Can 11 und Marlies 8 wie in Folge 1.
 
+## FOLGE 3, gewählt: „Auftrag in Düsseldorf“ – Drehbuch, je Szene A und B
+Termin: Mittwoch, 30.12.2026, 14:00 Uhr. Neue Figur: **Herr Jansen**, 62, Kunde, übertrieben feines Hochdeutsch, in Wahrheit seit 30 Jahren heimlich Kölner. Kernwitz: Der Todfeind ist einer von uns, und Willi muss ihn retten, indem er das Schlimmste sagt, was ein Kölner sagen kann: „Helau“.
+
+**1. Der Auftrag** (pov: Rohrbruch im Ausland, 2002)
+- A: Marlies: „Rohrbruch! Flöck! Adress steht om Zeddel.“ / Willi liest: „Marlies… he steht DÜSSELDORF.“ / Marlies: „Die zahle bar.“
+- B: Willi: „Wo jeiht et hin?“ / Marlies: „Veezisch Kilometer noh Norde.“ / Willi: „Do es doch nix!“
+
+**2. Die Grenze** (Bulli vor dem Ortsschild)
+- A: Willi: „Wigger fahr isch nit.“ / Dragan: „Šef, ich war schon an schlimmere Grenze.“
+- B: Can: „Schef, brauchen wir Pass?“ / Willi: „Nä, Jung. En Impfung.“
+
+**3. Beim Kunden**
+- A: Jansen: „Willkommen in Düsseldorf!“ / Willi: „Et deit mer leid för Üch.“
+- B: Jansen: „Ein Altbier zur Begrüßung?“ / Willi: „Isch ben em Deens. Un bei Verstand.“
+
+**4. Eesch ens ein rauche** (Wasser steht knöcheltief, es spritzt)
+- A: Willi: „Eesch ens ein rauche.“ Der Strahl trifft genau die Zigarette. / Can: „Schef, sogar das Wasser ist gegen Sie.“
+- B: Willi: „Eesch ens ein rauche.“ / Dragan: „Šef. Gasleitung.“ / Willi steckt sie wortlos wieder ein.
+
+**5. Hinter der Wand** (Dragan nimmt eine Fliese ab)
+- A: Dahinter ein Fässchen Kölsch mit Zapfhahn. / Dragan: „Šef. Is kein Rohr. Is Kölsch.“ / Willi: „En DÜSSELDORF?!“
+- B: Dahinter ein kleiner beleuchteter Dom. / Can: „Schef, der hat Dom in Wand!“ / Willi: „Jung, mach de Tür zo un knie disch.“
+
+**6. Das Geständnis**
+- A: Jansen, plötzlich Kölsch: „Isch ben us Nippes!“ / Willi: „Wie lang ald?“ / Jansen: „Drissisch Johr!“ / Willi: „Ärme Jung.“
+- B: Jansen: „Nit esu laut! De Nohbere!“ / Willi: „Do bes ene KÖLSCHE?!“ / Jansen: „Et wor de Liebe!“
+
+**7. Der Nachbar** (es klingelt, alle erstarren)
+- A: Jansen: „Sagt was Düsseldorferisches!“ / Willi, unter Qualen: „He… Hel… HELAU.“ / Stille. Can: „Schef, geht’s Ihnen gut?“
+- B: Can zur Tür: „Helau, Alter!“ / Willi fällt um. / Dragan: „Jung. Nicht vor Šef.“
+
+**8. Die Rechnung**
+- A: Marlies: „Rohr: hundert. Auslandszoschlach: dreihundert. Schmerzensjeld: fünfhundert.“ / Willi: „För dat Wort.“
+- B: Bulli auf der Rückfahrt, hinten im Werkzeug sitzt Jansen: „Fahrt! Fahrt!“ / Marlies am Telefon: „Wat häs do metjebraht?!“ / Willi: „Ene verlore Sohn.“
+
 ### Die drei Ideen der zweiten Runde
 Rückmeldung zu „Römer im Keller“, „Ne halve Hahn“, „Kein Parkplatz“: noch nicht zufrieden. Was an Folge 1 gezogen hat: ein Satz, der alles erklärt, eine Angst aus dem Handwerk, Eskalation, Verrat an Köln am Ende.
 

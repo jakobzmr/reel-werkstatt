@@ -28,15 +28,16 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:-4px}
 #bar button{border-radius:12px}#cp{background:var(--or)}#code{flex:0 1 auto;font-weight:700;user-select:all;overflow-wrap:anywhere}
 @media(max-width:600px){section img{grid-row:1}section{grid-template-columns:84px minmax(0,1fr)}section>div:last-child{grid-column:1/-1}.v{grid-template-columns:52px minmax(0,1fr) 92px}.w{padding:8px 4px}#code{flex-basis:100%;text-align:center;font-size:15px}#bar button{flex:1}}
 </style></head><body>
-<header><h1>Wer spricht wen?</h1><p>Eine neue Figur für Folge 2 „Der Dom ist fertig“, drei Stimmen. Darunter steht deine fertige Besetzung. Anhören, wählen, unten den Code kopieren und mir in den Chat schicken.</p></header>
+<header><h1>Wer spricht wen?</h1><p>Eine neue Figur für Folge 3 „Auftrag in Düsseldorf“, drei Stimmen. Darunter steht deine fertige Besetzung. Anhören, wählen, unten den Code kopieren und mir in den Chat schicken.</p></header>
 <main id="m"></main>
 <div id="bar"><span id="code" aria-live="polite"></span><button id="alle">Besetzung abspielen</button><button id="cp">Code kopieren</button></div>
 <audio id="a" preload="none"></audio>
 <script>{
 const F=[
-["domschweizer","Der Domschweizer, 60, Aufseher im Dom","Neu in Folge 2. Sehr würdevoll, bis der Dom plötzlich fertig ist.",[["Würdevoll","klassischer, warmer Bariton"],["Trocken und ironisch","langsam, verzieht keine Miene"],["Kirchengruft","sehr tief und feierlich"]]],
+["jansen","Herr Jansen, 62, Kunde in Düsseldorf","Neu in Folge 3. Tut sehr fein, ist aber seit 30 Jahren heimlich Kölner.",[["Rheinisch","älter, mit rheinischem Klang"],["Nachrichtensprecher","sehr sauberes Hochdeutsch, dadurch der größte Bruch"],["Langsam und vornehm","trocken, lässt sich Zeit"]]],
 ["can","Can, 18, der Azubi","",[["Leicht gedrückt","hoerproben/can_11.mp3"]]],
 ["marlies","Marlies, 57, das Büro","",[["Kölsch von Willi, Klang von Marlies","hoerproben/marlies_8.mp3"]]],
+["domschweizer","Der Domschweizer, 60, Folge 2","",[["Kirchengruft","hoerproben/domschweizer_3.mp3"]]],
 ["willi","Willi, 61, der Chef","",[["Eesch ens ein rauche.","hoerproben/willi_rauche.mp3"]]],
 ["dragan","Dragan, 46, der Geselle","",[["Richtig dick","hoerproben/dragan_5.mp3"]]],
 ["pascal","Pascal, 33, der verlorene Sohn","",[["Werbeprofi","hoerproben/pascal_1.mp3"]]],
