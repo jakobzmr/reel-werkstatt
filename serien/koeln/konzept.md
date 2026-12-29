@@ -421,3 +421,9 @@ Neue Figuren: **Jupp**, 63, Platzwart mit 80 Schlüsseln, weint bei jedem Spiel.
 
 Gestrichene Ideen, nicht noch einmal vorschlagen: Die letzte Mark, Falsche Wohnung / Falscher Stock, Mer kennt sich, Römer im Keller, Ne halve Hahn, Kein Parkplatz.
 Offen, einmal vorgeschlagen: Die Heinzelmännchen, Wer hat den Rhein abgedreht?
+
+## Folge 5: vorgeschlagen am 29.12.2026 (Auswahl offen)
+1. **Die letzte Rechnung:** Kunde zahlt seit drei Jahren nicht und ist plötzlich tot. Heizung in der Trauerhalle ist kaputt, Willi klopft ans Rohr, und es klopft zurück: aus dem Sarg. Neue Figuren: der „Tote“, die Witwe.
+2. **Dä Blindjänger:** Willi klopft im Keller auf einen alten Boiler. Es ist angeblich eine Weltkriegsbombe, das Veedel wird geräumt. Am Ende ist es doch ein Boiler, Typenschild Pütz 1962. Neue Figur: der Entschärfer.
+3. **Kölsch us dem Hahn:** Leitungen im Brauhauskeller vertauscht, die ganze Straße hat Kölsch aus dem Hahn, das Brauhaus nur Wasser. Einziger Zufriedener dort: ein Düsseldorfer. Figur: Köbes, neu der Düsseldorfer.
+Nicht gewählte hier gelten danach als gestrichen, ebenso Heinzelmännchen und Rhein abgedreht.
