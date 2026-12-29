@@ -11,7 +11,7 @@ def szene(V):
         mus(0); D["pov"].append([round(t+1.0,3),round(t+4.6,3),"2002|Er wollte nur baden"]); rein(3)
         if A: say("K1","krause",e=3,auf=1,post=.25); say("O0","schmitz",e=3,post=.25)
         else: say("O1","schmitz",e=3,g=1,post=.15); say("K2","krause",e=3,post=.2)
-        raus(3)
+        raus(3,B=1)
     if N==2:
         mus(.3); fx("riesel",.0)
         if A: say("C0","canh",post=.15); mus(0); say("W0","willi",post=.3)
@@ -40,5 +40,5 @@ def szene(V):
         mus(.3)
         if A: say("M0","marlies",post=.2); mus(0); say("K11","krauseb",post=.25); say("M1","marlies",g=1,post=.35)
         else: say("M2","marlies",post=.15); mus(0); say("M3","marlies",g=1,post=.25); say("H2","loch",post=.25)
-        fx("tusch",.0); cut("ende",1.7)
+        fx("tusch",.0); cut("ende",1.7,B=1)
 exec(rest[rest.index("for v in V.split"):])

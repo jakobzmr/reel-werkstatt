@@ -483,3 +483,5 @@ Neue Figuren: **Herr Krause** (Manfred), 55, höflicher Beamter, bis zur Brust i
 Stimmen zur Auswahl (ElevenLabs): Krause 1 `BjsDKUXtLmAu98RSzqH0`, 2 `ndyktyz9kUWVz5ifOP2H`, 3 `YgfD7xnpDbkAqDwKKlOz`; Helga 1 `yHQd1usTgoD98O28CwNA`, 2 `4iNvKTplcvykAhCiMnqz`, 3 `f46eMKDCAFikzwQKNKsK`.
 
 Gewählt: Herr Krause 1, Helga 1. Kürzel im Schnitt: K = Krause, H = Helga, L = Lindlar, O = Frau Schmitz. Umsetzung: `folge5/` (Haus als Puppenhaus mit fünf Stockwerken), Auswahlseite: https://claude.ai/artifact/E6GUEEcewHD1EMSmjxt6t3
+
+Auswahl Folge 5: 1A 2A 3B 4A 5B 6A 7A (40 s).

@@ -116,7 +116,7 @@ def frame(t):
         z=Z(ET); zu(ET); [kante(q) for q in range(ET+1,5)]; T0=.30; v=u-T0; top={3:.46,2:0,1:0,0:0}[ET]; h=max(0,1.9*(1-(u/T0)**2)) if v<0 else .05*abs(sin(v*16))*max(0,1-v*2.5); wk=.05*max(0,1-v*3) if v>=0 else 0
         w,m=wanne(z+top+h,jaw=.03 if v<.3 else 0,arm=HOCH if v<.35 else None,blink=0,kipp=.05*sin(u*20)*max(0,1-u)); krach(z+top,v,ET+1); krach(z+2.2,u-.02,ET+9,r=.5)
         tropf(26 if v>0 else 6,0,.0,z+top+.6,1.0,-.9,2.2,bo=z,sp=1.2)
-        if ET==3: tisch(z,1 if v>0 else 0); schmitz(z,blink=0,hrot=(-.05 if v>0 else .15,0,-.1)); cam((.20,-3.15,z+1.35),(.20,.3,z+1.08),51)
+        if ET==3: tisch(z,1 if v>-.07 else 0); schmitz(z,blink=0,hrot=(-.05 if v>0 else .15,0,-.1)); cam((.20,-3.15,z+1.35),(.20,.3,z+1.08),51)
         if ET==2: bett(z,k.get("B",0),hh=(-.05,0,0),hn=(-.05,0,0)); cam((.12,-2.7,z+1.45),(.14,.6,z+1.00),50)
         if ET==1: arzt(z); cam((.14,-3.0,z+1.35),(.16,.3,z+1.05),50)
     if s=="weg":   # Boden gibt nach, Wanne sackt weg
@@ -125,7 +125,7 @@ def frame(t):
         if ET==2: bett(z,k.get("B",0),hh=(.2*min(1,u*3),0,0),hn=(.2*min(1,u*3),0,0)); cam((.12,-2.7,z+1.45),(.14,.6,z+.95),50)
         if ET==1: arzt(z); cam((.14,-3.0,z+1.35),(.16,.3,z+1.0),50)
     if s=="haus":   # Puppenhaus: von ET+1 nach ET, Kamera faellt mit
-        zu(ET); [kante(q) for q in range(ET+1,5)]; q=min(1,p*1.05); zz=Z(ET+1)+.3-(SH-.1)*q*q; wanne(zz,jaw=.03,arm=HOCH,blink=0,kipp=.15*sin(u*9)); krach(Z(ET+1)-.2,u,ET+20,r=.6); tropf(16,0,.2,zz+.6,.5,-.3,3.2,bo=-1)
+        zu(ET); [kante(q) for q in range(ET+1,5)]; q=min(1,p*1.05); zz=Z(ET+1)-.1-(SH-.7)*q*q; wanne(zz,jaw=.03,arm=HOCH,blink=0,kipp=.15*sin(u*9)); krach(Z(ET+1)-.2,u,ET+20,r=.6); tropf(16,0,.2,zz+.6,.5,-.3,3.2,bo=-1)
         if ET>=3 or 1: schmitz(Z(3),blink=0,hrot=(.3,0,-.1))
         if ET<=2: bett(Z(2),k.get("B",0))
         if ET<=1: arzt(Z(1))
@@ -144,6 +144,8 @@ def frame(t):
     if s=="helga": bett(z,k.get("B",0),hh=(.0,.05*tk,.12)); cam((.16,-.35+.08*p,z+1.50),(.20,1.6,z+1.26),46)
     if s=="paar": bett(z,k.get("B",0),hh=(0,0,-.5*ez(u*3)),hn=(.38*ez(u*3-.6),0,.0)); cam((.62,-.45,z+1.42),(.66,1.6,z+1.14),44)
     if s=="arzt": wanne(z,y=.55,x=-.30); arzt(z,(.42,-.15),-.10,blink=0 if g else .45,hrot=(.16 if not g else 0,.03*tk,.0)); cam((.22,-2.0+.1*p,z+1.50),(.24,.2,z+1.34),44)
+    if s=="titel":   # Standbild fuer das Titelbild
+        z=Z(3); zu(3); kante(4); wanne(z+.50,jaw=.034,arm=HOCH,blink=0,kipp=-.05); krach(z+.46,.30,4); tisch(z,1); schmitz(z,blink=0,hrot=(-.05,0,-.1)); cam((.16,-2.75,z+1.45),(.16,.3,z+1.30),50)
     # ---------- Keller ----------
     def team(w=1,o=0,nw=0):   # o: alle schauen nach oben
         hr=lambda x:(-.42*o,0,x)
@@ -181,7 +183,7 @@ def frame(t):
         if kl: cam((X-.36,-1.55,1.50),(X-.38,.3,1.42),42)
         else: cam((X+.0,-2.65+.12*p,1.46),(X+.0,.2,1.32),46)
     if s=="ende":   # ganzes Haus, vier Loecher, unten die Wanne
-        [kante(q) for q in range(1,5)]; wanne(0); m=willi((-1.2,.3,0),.2,hrot=(-.3,0,0)); dragan((1.0,1.2,0)); can((1.35,.3,0),-.2,ham=0,hrot=(-.3,0,0)); arzt(Z(1)); bett(Z(2),0); schmitz(Z(3)); f=ez(u/1.1); cam((1.2*(1-f)+1.6*f,-6-15.5*f,1.8+4.4*f),(0,.4,1.2+5.1*f),44)
+        [kante(q) for q in range(1,5)]; wanne(0); m=willi((-1.2,.3,0),.2,hrot=(-.3,0,0)); dragan((1.0,1.2,0)); can((1.35,.3,0),-.2,ham=0,hrot=(-.3,0,0)); arzt(Z(1)); bett(Z(2),k.get('B',0)); schmitz(Z(3)); f=ez(u/1.1); cam((1.2*(1-f)+1.6*f,-6-15.5*f,1.8+4.4*f),(0,.4,1.2+5.1*f),44)
     if wk: R=random.Random(i); o=SC.camera; o.location=o.location+Vector((R.uniform(-wk,wk),0,R.uniform(-wk,wk)))
 def render(t,f): frame(t); SC.render.filepath=os.path.abspath(f); bpy.ops.render.render(write_still=True)
 if MODE=="still":
