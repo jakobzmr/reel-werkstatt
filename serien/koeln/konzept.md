@@ -383,7 +383,7 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 Alle vier nur über Suchergebnisse gelesen, die Seiten selbst waren von hier nicht erreichbar.
 
 ## FOLGE 4, gewählt: „Loss et laufe!“ – Drehbuch, je Szene A und B
-Termin offen. **Kernwitz:** Der FC trifft seit 1034 Minuten nicht (Saison 2001/02, Tagesspiegel, Serie endete am 02.03.2002). Immer wenn das Rohr platzt, fällt ein Tor. Wird es dicht, treffen die anderen. „Loss et laufe!“ muss in beiden Fassungen von Szene 5 fallen. Kein Vereinswappen, kein Gegner mit Namen, keine echten Spieler, der Geißbock hat keinen Namen.
+Termin: Freitag, 01.01.2027, 16:00 Uhr. **Auswahl des Nutzers:** `1A 2B 3A 4B 5A 6B 7B 8A`. **Kernwitz:** Der FC trifft seit 1034 Minuten nicht (Saison 2001/02, Tagesspiegel, Serie endete am 02.03.2002). Immer wenn das Rohr platzt, fällt ein Tor. Wird es dicht, treffen die anderen. „Loss et laufe!“ muss in beiden Fassungen von Szene 5 fallen. Kein Vereinswappen, kein Gegner mit Namen, keine echten Spieler, der Geißbock hat keinen Namen.
 
 Neue Figuren: **Jupp**, 63, Platzwart mit 80 Schlüsseln, weint bei jedem Spiel. Stimme: Jupp 1. Dazu der **Stadionsprecher** (nur aus dem Lautsprecher, Stimme: Sprecher 1), ein **Geißbock** und der **Präsident** (stumm, treibt vorbei).
 
