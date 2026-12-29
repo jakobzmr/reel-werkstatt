@@ -423,7 +423,7 @@ Gestrichene Ideen, nicht noch einmal vorschlagen: Die letzte Mark, Falsche Wohnu
 Offen, einmal vorgeschlagen: Die Heinzelmännchen, Wer hat den Rhein abgedreht?
 
 ## EXTRA ohne Folgennummer: „Kölsch us dem Hahn“ (gewählt 29.12.2026)
-Termin: Dienstag, 29.12.2026, 15:00 Uhr. Wunsch des Nutzers: vor Folge 2 bis 4 veröffentlichen, deshalb **keine Nummer** auf Titelbild und in der Beschreibung. Folge 5 ist damit noch frei. Dateien in `extra_koelsch/`. Wegen der Eile ohne A/B-Auswahl.
+Termin: Dienstag, 29.12.2026, 15:00 Uhr (Metricool-Beitrag 492058673, eingeplant). Wunsch des Nutzers: vor Folge 2 bis 4 veröffentlichen, deshalb **keine Nummer** auf Titelbild und in der Beschreibung. Folge 5 ist damit noch frei. Dateien in `extra_koelsch/`. Wegen der Eile ohne A/B-Auswahl.
 **Kernwitz:** Can vertauscht im Brauhauskeller zwei Leitungen, die ganze Straße hat Kölsch aus dem Hahn, das Brauhaus nur Wasser. Einziger Zufriedener dort: Pascal aus Düsseldorf („Endlich mal ein gutes Kölsch!“). Willi: „Kenn isch nit.“ Marlies: zurückbauen 100 Euro, so lassen 2000. Rauchen: Der Kölschstrahl trifft die Zigarette.
 
 Zusammen damit vorgeschlagen und nicht gewählt, also gestrichen: Die letzte Rechnung (Sarg), Dä Blindjänger. Ebenso gestrichen: Heinzelmännchen, Wer hat den Rhein abgedreht?
