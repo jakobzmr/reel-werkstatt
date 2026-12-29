@@ -477,7 +477,9 @@ Neue Figuren: **Herr Krause** (Manfred), 55, höflicher Beamter, bis zur Brust i
 - B: Willi: „Un? Es et Wasser wärm?“ / Krause: „Jetzt ist es kalt.“
 
 **7. Die Rechnung**
-- A: Marlies: „Wann eravdrage, vier Stock: vierhundert Euro.“ / Krause: „Und Helga?“ / Marlies: „Die blieht ovve.“
-- B: Marlies: „Wann erav: vierhundert. Widder erop: veerdausend.“ / Helga von ganz oben: „Manfred? Bringst du noch Milch mit?“
+- A: Marlies: „Wann eravdrage, vier Stock: vierhundert Euro.“ / Krause: „Und Helga?“ / Marlies: „Die bliev ovve.“
+- B: Marlies: „Wann erav: vierhundert. Widder erop: vierdausend.“ / Helga von ganz oben: „Manfred? Bringst du noch Milch mit?“
 
 Stimmen zur Auswahl (ElevenLabs): Krause 1 `BjsDKUXtLmAu98RSzqH0`, 2 `ndyktyz9kUWVz5ifOP2H`, 3 `YgfD7xnpDbkAqDwKKlOz`; Helga 1 `yHQd1usTgoD98O28CwNA`, 2 `4iNvKTplcvykAhCiMnqz`, 3 `f46eMKDCAFikzwQKNKsK`.
+
+Gewählt: Herr Krause 1, Helga 1. Kürzel im Schnitt: K = Krause, H = Helga, L = Lindlar, O = Frau Schmitz. Umsetzung: `folge5/` (Haus als Puppenhaus mit fünf Stockwerken), Auswahlseite: `szenenwahl_folge5.py`.
