@@ -46,5 +46,5 @@ def szene_(V):
     if N==8:
         mus(.35)
         if A: say("M3","marlies",g=2,post=.2); mus(0); say("J7","jupp_b",post=.35); fx("tusch",.0); fx("maeh",1.0); cut("bock_b",1.9,zettel=1)
-        else: fx("tel",.0); cut("marlies",.6); say("M4","marlies",g=1,post=.2); mus(0); say("W10","willi_b",post=.35); fx("tusch",.0); fx("maeh",1.0); cut("bock_b",1.9)
+        else: fx("tel",.0); cut("marlies",.6); say("M4","marlies",g=1,post=.2); mus(0); say("W10","willi_b",dd=1,post=.35); fx("tusch",.0); fx("maeh",1.0); cut("bock_b",1.9)
 exec(rest[rest.index("for v in V.split"):])

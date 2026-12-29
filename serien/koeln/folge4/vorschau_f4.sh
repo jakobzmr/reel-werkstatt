@@ -8,7 +8,7 @@ import json,sys
 T=json.load(open(f"w/{sys.argv[1]}/timing.json")); o=[]
 for a,b,s,k in T["shots"]:
     c=[i/12 for i in range(int(a*12)+1,int(b*12)) if a+.12<i/12<b-.08]; x=max(c,key=lambda t:T["env"][min(len(T["env"])-1,int(t*12+.5))]) if c else (a+b)/2
-    o.append(a+(b-a)*.8 if s in("klau","tribuene","praes","hammer","bock_b","bock","platzt","alle") else x)
+    o.append(a+(b-a)*(.5 if s in('klau','praes') else .8) if s in("klau","tribuene","praes","hammer","bock_b","bock","platzt","alle") else x)
 print(*[f"{x:.2f}" for x in o]); json.dump(o,open(f"w/{sys.argv[1]}/still.json","w"))
 P
 )
