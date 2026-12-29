@@ -422,8 +422,8 @@ Neue Figuren: **Jupp**, 63, Platzwart mit 80 Schlüsseln, weint bei jedem Spiel.
 Gestrichene Ideen, nicht noch einmal vorschlagen: Die letzte Mark, Falsche Wohnung / Falscher Stock, Mer kennt sich, Römer im Keller, Ne halve Hahn, Kein Parkplatz.
 Offen, einmal vorgeschlagen: Die Heinzelmännchen, Wer hat den Rhein abgedreht?
 
-## Folge 5: vorgeschlagen am 29.12.2026 (Auswahl offen)
-1. **Die letzte Rechnung:** Kunde zahlt seit drei Jahren nicht und ist plötzlich tot. Heizung in der Trauerhalle ist kaputt, Willi klopft ans Rohr, und es klopft zurück: aus dem Sarg. Neue Figuren: der „Tote“, die Witwe.
-2. **Dä Blindjänger:** Willi klopft im Keller auf einen alten Boiler. Es ist angeblich eine Weltkriegsbombe, das Veedel wird geräumt. Am Ende ist es doch ein Boiler, Typenschild Pütz 1962. Neue Figur: der Entschärfer.
-3. **Kölsch us dem Hahn:** Leitungen im Brauhauskeller vertauscht, die ganze Straße hat Kölsch aus dem Hahn, das Brauhaus nur Wasser. Einziger Zufriedener dort: ein Düsseldorfer. Figur: Köbes, neu der Düsseldorfer.
-Nicht gewählte hier gelten danach als gestrichen, ebenso Heinzelmännchen und Rhein abgedreht.
+## EXTRA ohne Folgennummer: „Kölsch us dem Hahn“ (gewählt 29.12.2026)
+Termin: Dienstag, 29.12.2026, 15:00 Uhr. Wunsch des Nutzers: vor Folge 2 bis 4 veröffentlichen, deshalb **keine Nummer** auf Titelbild und in der Beschreibung. Folge 5 ist damit noch frei. Dateien in `extra_koelsch/`. Wegen der Eile ohne A/B-Auswahl.
+**Kernwitz:** Can vertauscht im Brauhauskeller zwei Leitungen, die ganze Straße hat Kölsch aus dem Hahn, das Brauhaus nur Wasser. Einziger Zufriedener dort: Pascal aus Düsseldorf („Endlich mal ein gutes Kölsch!“). Willi: „Kenn isch nit.“ Marlies: zurückbauen 100 Euro, so lassen 2000. Rauchen: Der Kölschstrahl trifft die Zigarette.
+
+Zusammen damit vorgeschlagen und nicht gewählt, also gestrichen: Die letzte Rechnung (Sarg), Dä Blindjänger. Ebenso gestrichen: Heinzelmännchen, Wer hat den Rhein abgedreht?
