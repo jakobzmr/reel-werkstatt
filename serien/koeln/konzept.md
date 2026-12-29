@@ -441,3 +441,8 @@ Anlass: Folge 1 auf Instagram nach einem Nachmittag 121 Aufrufe, 0 neue Follower
 5. **Kommentare:** jede Folge mit einer Frage, Antworten in der Rolle von Marlies.
 6. **Messen nach 48 Stunden:** Zusehdauer in Prozent, Weiterleitungen, neue Follower je 1.000 Aufrufe. Was hält, bekommt mehr davon.
 Umschnitt für schnelleren Anfang: `umschnitt.sh 3|4`.
+
+## Folge 5: vorgeschlagen am 29.12.2026 (Auswahl offen, nicht gewählte gelten danach als gestrichen)
+1. **Die Heizung spricht** (Empfehlung): Willis Stimme kommt aus dem Keller durch den Heizkörper, Frau Schmitz hält ihn für ihren verstorbenen Mann. Keine neue Stimme.
+2. **Die Badewanne:** Kunde fällt samt Wanne durch vier Etagen und findet unterwegs seine Frau beim Nachbarn. Zwei neue Stimmen.
+3. **Falsche Wand:** Das Team bricht mitten in einem Überfall durch die Tresorwand der Bank. Eine neue Stimme.
