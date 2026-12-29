@@ -381,3 +381,8 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 - https://deskoschdextra.de/
 
 Alle vier nur über Suchergebnisse gelesen, die Seiten selbst waren von hier nicht erreichbar.
+
+## FOLGE 4, Vorschläge (Wahl offen)
+1. **Die letzte Mark** (Empfehlung, passend zu Silvester): 31.12.2001, 40.000 Mark Schwarzgeld im stillgelegten Heizkörper. Panisch alles ausgeben bis Mitternacht. 00:01 Uhr: Die Bundesbank tauscht D-Mark unbefristet um. Marlies' Rechnung: gleiche Zahl, andere Währung.
+2. **Falscher Stock**: Bad in Rekordzeit rausgerissen, ein Stockwerk zu tief. Jede Katastrophe bekommt einen Artikel aus dem Kölschen Grundgesetz. Der Mieter weint vor Glück: Er wartet seit elf Jahren auf den Vermieter.
+3. **Mer kennt sich**: Eine Dichtung für 30 Cent fehlt. Kölner Klüngel, Tauschkette durch die halbe Stadt, am Ende steckt sie in Willis Hosentasche.
