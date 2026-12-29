@@ -6,14 +6,21 @@ Vor jedem neuen Drehbuch lesen, nach jedem Post ergänzen. Fertige Reels werden 
 | Reel | Länge | Stand | Aufrufe | Sehdauer im Schnitt | Ganz gesehen | Likes | Follower |
 |---|---|---|---|---|---|---|---|
 | Dixi-Klo | 65 s | nach rund 7,5 Std. | 402 | 16,0 s | 14,4 % | 12 | 0 |
+| Immer so gemacht | 74 oder 75 s | nach rund 1 Std. | 70 | 11,1 s | 1,7 % | ? | 0 |
 
 Rechnung: (16,0 - 0,144 x 65) / 0,856 = rund 8 s. So lange bleiben im Schnitt die, die nicht bis zum Ende schauen.
-Bisher nur ein Video, also ein Hinweis und kein Beweis.
+Bisher nur zwei Videos, das zweite erst eine Stunde alt: Hinweise, keine Beweise.
+
+## Was auffällt
+- "Immer so gemacht": laut TikTok springen die meisten bei 0:02 ab. Dort stehen drei kleine Figuren in der Totalen, und der Azubi fragt zögernd "Äh... Chef? Warum machen wir das so?" (0,1 bis 2,7 s).
+- "Dixi-Klo" wird viel öfter zu Ende gesehen. Vermutung: ein Ort, ein Problem, das immer dringender wird. Die Zeitreise fängt alle 8 Sekunden neu an, man kann jederzeit gehen.
 
 ## Prüfliste für den Einstieg
 - [ ] Sekunde 0: Figur groß im Bild und sofort laut, kein Schild, keine leere Kulisse
+- [ ] erster Satz ist ein Knaller, nie ein zögerndes "Äh..." und nie eine Totale
 - [ ] erster Lacher in den ersten 3 Sekunden
 - [ ] zweiter Lacher bis etwa Sekunde 6
 - [ ] in den ersten 10 Sekunden keine Pause und kein Standbild
+- [ ] eine offene Frage oder ein Problem zieht sich bis zum Schluss, keine lose Gag-Reihe
 - [ ] am Ende ein Grund zum Folgen
 - [ ] auf der Auswahlseite für Szene 1 drei verschiedene Einstiege
