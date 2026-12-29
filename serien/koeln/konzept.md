@@ -383,6 +383,7 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 Alle vier nur über Suchergebnisse gelesen, die Seiten selbst waren von hier nicht erreichbar.
 
 ## FOLGE 4, Vorschläge (Wahl offen)
-1. **Die letzte Mark** (Empfehlung, passend zu Silvester): 31.12.2001, 40.000 Mark Schwarzgeld im stillgelegten Heizkörper. Panisch alles ausgeben bis Mitternacht. 00:01 Uhr: Die Bundesbank tauscht D-Mark unbefristet um. Marlies' Rechnung: gleiche Zahl, andere Währung.
-2. **Falscher Stock**: Bad in Rekordzeit rausgerissen, ein Stockwerk zu tief. Jede Katastrophe bekommt einen Artikel aus dem Kölschen Grundgesetz. Der Mieter weint vor Glück: Er wartet seit elf Jahren auf den Vermieter.
-3. **Mer kennt sich**: Eine Dichtung für 30 Cent fehlt. Kölner Klüngel, Tauschkette durch die halbe Stadt, am Ende steckt sie in Willis Hosentasche.
+Gestrichen, nicht noch einmal vorschlagen: Die letzte Mark, Falsche Wohnung / Falscher Stock, Mer kennt sich, Römer im Keller, Ne halve Hahn, Kein Parkplatz.
+1. **Die Heinzelmännchen** (Empfehlung): Kölner Sage. Jeden Morgen ist die Baustelle schon fertig, perfekt gearbeitet. Kontrolle wegen Schwarzarbeit: „Wer hat hier gearbeitet?“ „De Heinzelmänncher.“ „Sind die angemeldet?“ Marlies kippt die Erbsensuppe um, sie sind beleidigt und arbeiten ab jetzt in Düsseldorf.
+2. **Wer hat den Rhein abgedreht?**: Wasser im Keller in Rodenkirchen. Dragan: „Šef. Das ist Rhein.“ Willi dreht trotzdem einen Hahn zu, der Rhein ist weg. Holland ruft an.
+3. **Loss et laufe!**: Stadion 2002, der FC trifft seit rund 1000 Minuten nicht (Saison 2001/02, vor Umsetzung nachprüfen, kein Wappen zeigen). Jedes Mal, wenn das Rohr platzt, fällt ein Tor.
