@@ -28,20 +28,20 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:-4px}
 #bar button{border-radius:12px}#cp{background:var(--or)}#code{flex:0 1 auto;font-weight:700;user-select:all;overflow-wrap:anywhere}
 @media(max-width:600px){section img{grid-row:1}section{grid-template-columns:84px minmax(0,1fr)}section>div:last-child{grid-column:1/-1}.v{grid-template-columns:52px minmax(0,1fr) 92px}.w{padding:8px 4px}#code{flex-basis:100%;text-align:center;font-size:15px}#bar button{flex:1}}
 </style></head><body>
-<header><h1>Wer spricht wen?</h1><p>Zwei neue Stimmen für Folge 4 „Loss et laufe!“, je drei zur Auswahl. Darunter steht deine fertige Besetzung. Anhören, wählen, unten den Code kopieren und mir in den Chat schicken.</p></header>
+<header><h1>Die Besetzung</h1><p>Alle Stimmen sind gewählt. Zum Anhören auf Play tippen.</p></header>
 <main id="m"></main>
 <div id="bar"><span id="code" aria-live="polite"></span><button id="alle">Besetzung abspielen</button><button id="cp">Code kopieren</button></div>
 <audio id="a" preload="none"></audio>
 <script>{
 const F=[
-["jupp","Jupp, 63, der Platzwart","Neu in Folge 4. Hat 80 Schlüssel und weint bei jedem Spiel.",[["Rheinisch","warm, mit rheinischem Klang"],["Rau und kantig","rollt das R, klingt nach Kreidewagen und Kälte"],["Tief und verspielt","kann von Flüstern bis Brüllen"]]],
-["sprecher","Der Stadionsprecher","Neu in Folge 4. Nur aus dem Lautsprecher zu hören.",[["Der Profi","klingt wie im echten Stadion"],["Der Radiomann","freundlich, dadurch lustiger beim Gegentor"],["Der Überdrehte","dreht beim Tor völlig durch"]]],
 ["willi","Willi, 61, der Chef","",[["Tief und rau","hoerproben/willi_14.mp3"]]],
 ["can","Can, 18, der Azubi","",[["Leicht gedrückt","hoerproben/can_11.mp3"]]],
 ["marlies","Marlies, 57, das Büro","",[["Kölsch von Willi, Klang von Marlies","hoerproben/marlies_8.mp3"]]],
 ["domschweizer","Der Domschweizer, 60, Folge 2","",[["Kirchengruft","hoerproben/domschweizer_3.mp3"]]],
 ["jansen","Herr Jansen, 62, Folge 3","",[["Nachrichtensprecher","hoerproben/jansen_2.mp3"]]],
 ["dragan","Dragan, 46, der Geselle","",[["Richtig dick","hoerproben/dragan_5.mp3"]]],
+["jupp","Jupp, 63, der Platzwart, Folge 4","",[["Rheinisch","hoerproben/jupp_1.mp3"]]],
+["sprecher","Der Stadionsprecher, Folge 4","",[["Der Profi","hoerproben/sprecher_1.mp3"]]],
 ["pascal","Pascal, 33, der verlorene Sohn","",[["Werbeprofi","hoerproben/pascal_1.mp3"]]],
 ["koebes","Der Köbes, 54, Kellner im Brauhaus","",[["Genervt","hoerproben/koebes_2.mp3"]]],
 ["pirat","Der Pirat, 38, ein Jeck in der Schlange","",[["Aufgedreht","hoerproben/pirat_2.mp3"]]],
@@ -61,4 +61,4 @@ $("m").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.classLis
 $("alle").onclick=()=>{if(nun=="alle"){Q=[];nun="";a.pause();mal();return}nun="alle";Q=F.map(f=>fest(f)?datei(f,0):W[f[0]]&&datei(f,W[f[0]])).filter(Boolean);weiter();mal()};
 ["play","pause","ended"].forEach(t=>a.addEventListener(t,knopf));a.addEventListener("ended",()=>{if(nun=="alle")weiter()});
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText("Stimmen: "+code());$("cp").textContent="Kopiert"}catch(e){getSelection().selectAllChildren($("code"));$("cp").textContent="Markiert, bitte kopieren"}setTimeout(()=>$("cp").textContent="Code kopieren",2000)};
-mal()}</script></body></html>
+mal();if(!code())$("cp").style.display="none"}</script></body></html>

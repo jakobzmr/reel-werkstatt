@@ -385,7 +385,7 @@ Alle vier nur über Suchergebnisse gelesen, die Seiten selbst waren von hier nic
 ## FOLGE 4, gewählt: „Loss et laufe!“ – Drehbuch, je Szene A und B
 Termin offen. **Kernwitz:** Der FC trifft seit 1034 Minuten nicht (Saison 2001/02, Tagesspiegel, Serie endete am 02.03.2002). Immer wenn das Rohr platzt, fällt ein Tor. Wird es dicht, treffen die anderen. „Loss et laufe!“ muss in beiden Fassungen von Szene 5 fallen. Kein Vereinswappen, kein Gegner mit Namen, keine echten Spieler, der Geißbock hat keinen Namen.
 
-Neue Figuren: **Jupp**, 63, Platzwart mit 80 Schlüsseln, weint bei jedem Spiel. Dazu der **Stadionsprecher** (nur aus dem Lautsprecher) und ein **Geißbock**.
+Neue Figuren: **Jupp**, 63, Platzwart mit 80 Schlüsseln, weint bei jedem Spiel. Stimme: Jupp 1. Dazu der **Stadionsprecher** (nur aus dem Lautsprecher, Stimme: Sprecher 1), ein **Geißbock** und der **Präsident** (stumm, treibt vorbei).
 
 **1. Der Anruf** (pov: Rohrbruch im Stadion, 2002)
 - A: Marlies: „Rohrbroch em Stadion? Spillt dä FC?“ / „Dann merkt et keiner.“
