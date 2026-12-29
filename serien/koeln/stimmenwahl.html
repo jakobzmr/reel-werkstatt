@@ -28,12 +28,14 @@ button:focus-visible{outline:4px solid var(--teal);outline-offset:-4px}
 #bar button{border-radius:12px}#cp{background:var(--or)}#code{flex:0 1 auto;font-weight:700;user-select:all;overflow-wrap:anywhere}
 @media(max-width:600px){section img{grid-row:1}section{grid-template-columns:84px minmax(0,1fr)}section>div:last-child{grid-column:1/-1}.v{grid-template-columns:52px minmax(0,1fr) 92px}.w{padding:8px 4px}#code{flex-basis:100%;text-align:center;font-size:15px}#bar button{flex:1}}
 </style></head><body>
-<header><h1>Die Besetzung</h1><p>Alle Stimmen sind gewählt. Zum Anhören auf Play tippen.</p></header>
+<header><h1>Wer spricht wen?</h1><p>Zwei neue Stimmen für Folge 5 „Die Badewanne“, je drei zur Auswahl. Anhören, wählen, Code kopieren und schicken.</p></header>
 <main id="m"></main>
 <div id="bar"><span id="code" aria-live="polite"></span><button id="alle">Besetzung abspielen</button><button id="cp">Code kopieren</button></div>
 <audio id="a" preload="none"></audio>
 <script>{
 const F=[
+["krause","Herr Krause, 55, der Mann in der Wanne","Neu in Folge 5. Fällt samt Badewanne durch vier Stockwerke und bleibt dabei höflich.",[["Zerstreut","Leicht verwirrt, liebenswert"],["Staubtrocken","Bleibt sachlich, egal was passiert"],["Gemütlich","Rau und gut gelaunt"]]],
+["helga","Helga, 52, seine Frau","Neu in Folge 5. Liegt zwei Stockwerke tiefer beim Nachbarn im Bett.",[["Lebhaft","Hell und schlagfertig"],["Tief","Selbstbewusst, leicht rau"],["Herzlich","Warm, schnell aufgeregt"]]],
 ["willi","Willi, 61, der Chef","",[["Tief und rau","hoerproben/willi_14.mp3"]]],
 ["can","Can, 18, der Azubi","",[["Leicht gedrückt","hoerproben/can_11.mp3"]]],
 ["marlies","Marlies, 57, das Büro","",[["Kölsch von Willi, Klang von Marlies","hoerproben/marlies_8.mp3"]]],

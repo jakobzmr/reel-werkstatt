@@ -442,7 +442,42 @@ Anlass: Folge 1 auf Instagram nach einem Nachmittag 121 Aufrufe, 0 neue Follower
 6. **Messen nach 48 Stunden:** Zusehdauer in Prozent, Weiterleitungen, neue Follower je 1.000 Aufrufe. Was hält, bekommt mehr davon.
 Umschnitt für schnelleren Anfang: `umschnitt.sh 3|4`.
 
-## Folge 5: vorgeschlagen am 29.12.2026 (Auswahl offen, nicht gewählte gelten danach als gestrichen)
+## Folge 5: vorgeschlagen am 29.12.2026 (gewählt: 2; Ideen 1 und 3 sind gestrichen, nicht noch einmal vorschlagen)
 1. **Die Heizung spricht** (Empfehlung): Willis Stimme kommt aus dem Keller durch den Heizkörper, Frau Schmitz hält ihn für ihren verstorbenen Mann. Keine neue Stimme.
 2. **Die Badewanne:** Kunde fällt samt Wanne durch vier Etagen und findet unterwegs seine Frau beim Nachbarn. Zwei neue Stimmen.
 3. **Falsche Wand:** Das Team bricht mitten in einem Überfall durch die Tresorwand der Bank. Eine neue Stimme.
+
+## FOLGE 5, gewählt: „Die Badewanne“ – Drehbuch, je Szene A und B
+Termin-Vorschlag: Sonntag, 03.01.2027, 18:00 Uhr (noch nicht bestätigt). Ziel: höchstens 45 Sekunden. **Kernwitz:** Ein Mann fällt samt Badewanne durch vier Stockwerke und platzt in jede Wohnung im falschen Moment. Can hat im Keller die tragende Säule entfernt. Ton: Willi und Marlies Kölsch, alle anderen Hochdeutsch, Untertitel Hochdeutsch.
+
+Neue Figuren: **Herr Krause** (Manfred), 55, höflicher Beamter, bis zur Brust im Schaum, mit Badehaube. **Helga**, 52, seine Frau, hochgezogene Bettdecke. Dazu ihr **Nachbar** (stumm, nur Augen über der Decke). Wieder dabei: Frau Schmitz, Dr. Lindlar.
+
+**1. Vierter in den dritten Stock** (Wanne kracht in Sekunde 1 durch die Decke auf den gedeckten Tisch von Frau Schmitz)
+- A: Krause: „Guten Appetit.“ / Frau Schmitz: „Setzen Sie sich doch.“
+- B: Frau Schmitz: „Herr Krause! Sie tropfen in die Suppe!“ / Krause: „Ist noch warm.“ KRACH.
+
+**2. Im Keller**
+- A: Can: „Schef, die Säule stand im Weg.“ / Willi: „Wat för en Säul?“
+- B: Can: „Schef, was heißt eigentlich TRAGEND?“ / Willi: „Woröm?“
+
+**3. Zweiter Stock**
+- A: Krause: „Helga?! Du bist doch beim Yoga!“ / Helga: „Und du bist doch in der Wanne!“ / Krause: „Bin ich ja!“ KRACH.
+- B: Helga: „Manfred! Es ist nicht, wonach es aussieht!“ / Krause: „Das ist MEIN Bademantel!“ KRACH.
+
+**4. Erster Stock, Praxis Dr. Lindlar**
+- A: Lindlar: „Haben Sie einen Termin?“ / Krause: „Ich hab’s am Rücken.“ KRACH.
+- B: Lindlar: „Sind Sie privat versichert?“ / Krause: „Gesetzlich.“ KRACH.
+
+**5. Eesch ens ein rauche** (Wanne landet im Keller, die Welle löscht alles)
+- A: Willi: „Eesch ens ein rauche.“ / Dragan: „Šef. Nicht da stehen.“ PLATSCH.
+- B: Willi: „Eesch ens ein rauche.“ / Dragan zählt: „Drei. Zwei. Eins.“ PLATSCH.
+
+**6. Unten**
+- A: Krause: „Der Abfluss ist immer noch verstopft.“ / Dragan zeigt auf das Loch in der Wanne: „Jetzt läuft.“
+- B: Willi: „Un? Es et Wasser wärm?“ / Krause: „Jetzt ist es kalt.“
+
+**7. Die Rechnung**
+- A: Marlies: „Wann eravdrage, vier Stock: vierhundert Euro.“ / Krause: „Und Helga?“ / Marlies: „Die blieht ovve.“
+- B: Marlies: „Wann erav: vierhundert. Widder erop: veerdausend.“ / Helga von ganz oben: „Manfred? Bringst du noch Milch mit?“
+
+Stimmen zur Auswahl (ElevenLabs): Krause 1 `BjsDKUXtLmAu98RSzqH0`, 2 `ndyktyz9kUWVz5ifOP2H`, 3 `YgfD7xnpDbkAqDwKKlOz`; Helga 1 `yHQd1usTgoD98O28CwNA`, 2 `4iNvKTplcvykAhCiMnqz`, 3 `f46eMKDCAFikzwQKNKsK`.
