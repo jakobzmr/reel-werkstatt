@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Einstieg Halt mal kurz</title>
+<meta name="claude:search" content="Auswahlseite für das Reel Halt mal kurz der Polnischen Baustelle: zwei Varianten pro Szene ansehen, die eigene Fassung am Stück abspielen und den Auswahlcode kopieren.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffdf9f,#2a1c12);--ink:light-dark(#22191a,#fff1d6);--card:light-dark(#fff6e2,#3b291b);--or:#ff7a1c;--teal:light-dark(#0f6f6c,#6fd3cd);--line:#22191a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+header{background:var(--or);color:#22191a;padding:22px max(16px,5vw) 18px;border-bottom:12px solid #f5f2d0}
+h1{font:400 clamp(38px,8vw,56px)/1 Bangers,Impact,sans-serif;margin:0 0 8px;letter-spacing:.02em}
+header p{margin:0;max-width:56ch}
+main{max-width:1240px;margin:auto;padding:20px max(16px,3vw);display:grid;gap:28px}
+.play{justify-self:center;width:min(100%,380px)}
+.play video{width:100%;aspect-ratio:9/16;background:#22191a;border:5px solid var(--line);border-radius:22px;display:block}
+#now{text-align:center;font-weight:700;margin:8px 0 0}
+section h2{font:400 28px/1.1 Bangers,Impact,sans-serif;letter-spacing:.02em;margin:0 0 10px}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}
+.v{background:var(--card);border:4px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.v.on{border-color:var(--or);box-shadow:0 0 0 4px var(--or)}
+.v video{width:100%;aspect-ratio:9/16;display:block;background:#22191a;cursor:pointer}
+.v p{margin:0;padding:8px 10px;font-size:15px;line-height:1.3;flex:1}
+button{font:800 17px/1.1 "Baloo 2",system-ui,sans-serif;min-height:48px;border:0;cursor:pointer;color:#22191a;background:#f5f2d0;padding:8px 14px}
+.v button{border-top:4px solid var(--line);width:100%;padding:8px 4px}.v.on button{background:var(--or)}
+button:focus-visible,video:focus-visible{outline:4px solid var(--teal);outline-offset:-4px}
+#bar{position:fixed;inset:auto 0 0;background:#22191a;color:#fff1d6;padding:12px max(12px,3vw) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:5}
+#bar button{border-radius:12px}#go{background:var(--or)}
+#code{font-weight:800;font-size:16px;user-select:all;-webkit-user-select:all}
+@media(min-width:900px){main{grid-template-columns:380px 1fr;align-items:start}.play{position:sticky;top:16px}.play video{max-height:calc(100vh - 170px);width:auto;margin:auto;max-width:100%}.row{max-width:760px}}
+</style></head><body>
+<header><h1>Halt mal kurz: neuer Einstieg</h1><p>Nur der Anfang wird neu, der Rest bleibt fast gleich. Wähle einen der drei Einstiege. Die Bilder stehen hier noch still. Dann den Code kopieren und in den Chat schicken. Das ganze Reel dauert danach 67 bis 73 Sekunden.</p></header>
+<main><div class="play"><video id="full" playsinline controls preload="none"></video><p id="now">Dein gewählter Einstieg</p></div><div id="list" style="display:grid;gap:30px"></div></main>
+<div id="bar"><button id="go">Meine Wahl ansehen</button><button id="copy">Code kopieren</button><span id="code"></span></div>
+<script>{
+const SC=[["Der neue Einstieg", ["Blick voraus: Marek hält mit grauem Bart. „Kurwa, Chef! Zwanzig Jahre!“ „Ich hab doch gesagt: KURZ!“ Dann 20 Jahre zurück: „Marek! Halt mal kurz!“ „Kurwa, Chef! Wie kurz?“ „Zwei Minuten!“", "So schnell wie möglich: „Marek! Halt mal kurz!“ „Kurwa, Chef! Wie kurz?“ „Zwei Minuten!“", "Es geht ums Ganze: „Marek! Halt fest! Sonst ist das HAUS weg!“ „Kurwa! Wie lange?“ „Zwei Minuten! Ich hol nur schnell Kaffee!“"]]];
+const FEST=0;
+const L="ABC",$=i=>document.getElementById(i),KEY="halt2";let P=SC.map(()=>0);
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.length==SC.length)P=o.map((v,i)=>SC[i][1][v]?v:0)}catch(e){}
+const h=window.claude?.hot;h?.snapshot?.(()=>({P}));if(h?.data?.P)P=h.data.P;
+$("list").innerHTML=SC.map(([t,v],i)=>i<FEST?"":`<section><h2>${t}</h2><div class="row" style="--n:${v.length}">${v.map((d,j)=>`<div class="v" id="v${i}${j}"><video src="${i+1}${L[j]}.mp4" poster="${i+1}${L[j]}.jpg" preload="none" playsinline tabindex="0" aria-label="${t}, Variante ${L[j]} abspielen"></video><p>${d}</p><button data-i="${i}" data-j="${j}"></button></div>`).join("")}</div></section>`).join("");
+const code=()=>P.map((v,i)=>i+1+L[v]).slice(FEST).join(" ");
+function paint(){SC.forEach(([,v],i)=>i>=FEST&&v.forEach((_,j)=>{const e=$("v"+i+j),on=P[i]==j;e.classList.toggle("on",on);const b=e.querySelector("button");b.textContent=on?`${L[j]} gewählt`:`${L[j]} nehmen`;b.setAttribute("aria-pressed",on)}));$("code").textContent=code();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+const full=$("full");let at=-1;
+const load=k=>{at=k;full.src=k+1+L[P[k]]+".mp4";full.poster=k+1+L[P[k]]+".jpg";$("now").textContent=`Szene ${k+1} von ${SC.length}, Variante ${L[P[k]]}`};
+const quiet=x=>document.querySelectorAll("video").forEach(v=>v!==x&&v.pause());
+full.addEventListener("ended",()=>{if(at<SC.length-1){load(at+1);full.play().catch(()=>{})}else{load(0);$("now").textContent="Gefällt er dir? Dann Code kopieren."}});
+full.addEventListener("play",()=>quiet(full));
+$("go").onclick=()=>{quiet();load(0);full.play().catch(()=>{});full.scrollIntoView({block:"center"})};
+$("list").addEventListener("click",e=>{const b=e.target.closest("button"),v=e.target.closest("video");if(b){P[+b.dataset.i]=+b.dataset.j;paint();if(full.paused){load(0);$("now").textContent="Dein gewählter Einstieg"}}else if(v)tog(v)});
+$("list").addEventListener("keydown",e=>{if(e.target.tagName=="VIDEO"&&(e.key==" "||e.key=="Enter")){e.preventDefault();tog(e.target)}});
+const tog=v=>{if(v.paused){quiet(v);v.play().catch(()=>{})}else v.pause()};
+$("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText("Meine Auswahl: "+code());b.textContent="Kopiert"}catch(e){b.textContent="Code rechts markieren"}setTimeout(()=>b.textContent="Code kopieren",2500)};
+paint();load(0);$("now").textContent="Dein gewählter Einstieg";
+}</script></body></html>

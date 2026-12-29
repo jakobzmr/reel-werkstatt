@@ -1,0 +1,2 @@
+cd "$(dirname "$0")"; . ./env.sh; until grep -q ENDE fertig11.log 2>/dev/null; do sleep 2; done
+$PY final11.py fin11 1A 2B 3A 4A 5A 6A 7A 8B 9A 10A && (cd fin11 && $PY ../music.py) && $CPY comp9.py fin11 fin11/720.mp4 fin11/cover.jpg && ffmpeg -v error -y -i fin11/720.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset veryfast -crf 23 -maxrate 3000k -bufsize 6000k -threads 4 -pix_fmt yuv420p -c:a copy -metadata title="Halt mal kurz" -metadata comment="KI-generiert" -movflags +faststart fin11/ende.mp4; ls -la fin11/ende.mp4; echo FERTIG

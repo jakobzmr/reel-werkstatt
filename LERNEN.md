@@ -1,6 +1,6 @@
 # Aus den Zahlen lernen
 
-Vor jedem neuen Drehbuch lesen, nach jedem Post ergänzen. Fertige Reels werden nicht umgebaut.
+Vor jedem neuen Drehbuch lesen, nach jedem Post ergänzen. Gepostete Reels werden nicht umgebaut.
 
 ## Zahlen
 | Reel | Länge | Stand | Aufrufe | Sehdauer im Schnitt | Ganz gesehen | Likes | Follower |
@@ -10,6 +10,8 @@ Vor jedem neuen Drehbuch lesen, nach jedem Post ergänzen. Fertige Reels werden 
 
 Rechnung: (16,0 - 0,144 x 65) / 0,856 = rund 8 s. So lange bleiben im Schnitt die, die nicht bis zum Ende schauen.
 Bisher nur zwei Videos, das zweite erst eine Stunde alt: Hinweise, keine Beweise.
+
+Halt mal kurz (73 s): noch vor dem Posten auf den neuen Einstieg umgebaut (Blick voraus: grauer Bart, "Zwanzig Jahre!", dann zurück). Vergleichen, ob weniger Leute bei Sekunde 2 gehen.
 
 ## Was auffällt
 - "Immer so gemacht": laut TikTok springen die meisten bei 0:02 ab. Dort stehen drei kleine Figuren in der Totalen, und der Azubi fragt zögernd "Äh... Chef? Warum machen wir das so?" (0,1 bis 2,7 s).
