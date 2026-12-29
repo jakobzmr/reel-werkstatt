@@ -1,6 +1,7 @@
 __pycache__/
 *.wav
 *.mp4
+!serien/koeln/folge[0-9]/folge[0-9].mp4
 *.gguf
 *.safetensors
 modelle/
