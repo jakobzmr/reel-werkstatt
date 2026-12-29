@@ -20,7 +20,7 @@ def haare(h):
     """Lange glatte Haare mit Mittelscheitel: Schale um den Kopf, vorn offen."""
     w=h["w"]; t=h["top"]; cy=.085; N=12
     # Hoehe, Halbbreite, Halbtiefe, Oeffnung vorn (Grad je Seite, 0 = zu)
-    L=[(t*1.10,.012,.02,0),(t*1.07,w*.50,.085,6),(t*.93,w*.86,.165,28),(t*.68,w*1.05,.215,50),(t*.35,w*1.12,.245,62),(0,w*1.13,.240,66),(-t*.5,w*1.13,.205,66),(-t*1.0,w*1.16,.150,72),(-t*1.6,w*1.24,.135,68),(-t*2.2,w*1.27,.120,66),(-t*2.85,w*1.18,.105,66)]
+    L=[(t*1.09,.012,.02,0),(t*1.06,w*.50,.085,6),(t*.93,w*.86,.175,28),(t*.68,w*1.04,.225,48),(t*.35,w*1.10,.262,56),(0,w*1.11,.258,60),(-t*.5,w*1.10,.215,62),(-t*1.0,w*1.04,.155,72),(-t*1.6,w*1.02,.125,76),(-t*2.2,w*.92,.110,78),(-t*2.6,w*.70,.100,80)]
     v=[];f=[];uv=[]
     for j,(z,a,b,o) in enumerate(L):
         for i in range(N+1):
@@ -32,7 +32,7 @@ def haare(h):
     for l in me.loops: u.data[l.index].uv=uv[l.vertex_index]
     o=obj(me,h,mat("haarX"),smooth=False); s=o.modifiers.new("s","SOLIDIFY"); s.thickness=.022; s.offset=1
     for q in(-1,1):   # vordere Straehnen flach ueber Schulter und Brust
-        Z=[(t*.30,1.08,.030,.014),(-t*.25,1.06,.005,.030),(-t*.95,1.06,-.020,.042),(-t*1.55,1.00,-.085,.050),(-t*2.2,.86,-.105,.048),(-t*2.9,.80,-.095,.026)]; v=[]; uv=[]
+        Z=[(t*.30,.99,.035,.012),(-t*.20,1.01,.015,.022),(-t*.70,1.02,-.010,.036),(-t*1.15,1.00,-.050,.044),(-t*1.65,.95,-.084,.040),(-t*2.2,.88,-.090,.016)]; v=[]; uv=[]
         for z,x,y,b in Z: v+=[(q*w*x-b,y+(.025 if q>0 else .045) if q<0 else y,z),(q*w*x+b,y if q<0 else y+.045,z)]; uv+=[(0,z*2),(.7,z*2)]
         me=bpy.data.meshes.new("str"); me.from_pydata(v,[],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(5)]); u=me.uv_layers.new()
         for l in me.loops: u.data[l.index].uv=uv[l.vertex_index]
@@ -51,24 +51,25 @@ HAENGEN=[((-.235,.0,.20),(-.225,-.06,-.03),{}),((.235,.0,.20),(.225,-.06,-.03),{
 def freundin(loc=(0,0),rz=0,arms=HAENGEN,hrot=(0,0,0),blink=0,jaw=0,lean=0,bob=0,anger=0,helm=None,beine=None):
     r=empty(None,(loc[0],loc[1],0),rz); r.scale=(.90,)*3; b=empty(r,(0,0,.90+bob)); b.rotation_euler=(lean,0,0); hm=mat("handX"); ho=mat("hoseX",1.5)
     w=.175; f=-w*.70
-    rlathe(b,[(w*.90,.02),(w*.80,.12),(w*.84,.20),(w*1.00,.31),(w*1.00,.40),(w*.80,.475),(w*.42,.52),(.052,.54)],mat("spitzeX",(3,1.5)),1.0,.70,n=12)
+    rlathe(b,[(w*.90,.02),(w*.80,.12),(w*.86,.20),(w*1.00,.31),(w*1.00,.40),(w*.84,.468),(w*.62,.492)],mat("spitzeR",(3,1.5)),1.0,.70,n=12); rlathe(b,[(w*.64,.485),(w*.40,.520),(.050,.54)],mat("handX"),1.0,.72,n=12)
+    me=bpy.data.meshes.new("aus"); me.from_pydata([(-.058,-.098,.478),(.058,-.098,.478),(.040,-.126,.425),(0,-.128,.375),(-.040,-.126,.425)],[],[(0,4,3,2,1)]); me.uv_layers.new(); obj(me,b,mat("handX"),smooth=False)
+    for q in(-1,1): box(b,(q*.020,-.134,.368),(.032,.012,.020),mat("schleifeR"),(0,q*.35,0)); box(b,(q*.010,-.133,.340),(.009,.008,.044),mat("schleifeR"),(0,-q*.25,0))
+    box(b,(0,-.138,.368),(.012,.014,.014),mat("schleifeR"))
     rlathe(b,[(w*1.02,-.09),(w*1.02,-.02),(w*.92,.055)],ho,1.0,.74,n=12); rlathe(b,[(w*.95,.025),(w*.93,.055)],mat("dark"),1.0,.76,n=12); box(b,(0,-w*.72,.040),(.034,.016,.026),mat("gold"))
-    rlathe(b,[(.056,.52),(.052,.59)],mat("spitzeX",(2,.4)),n=10); rlathe(b,[(.049,.57),(.046,.70)],mat("neck_freundin"),n=10)
-    for i in range(1,14):   # zwei feine Goldketten
-        a=pi*(1.0+i/14); s=sin(pi*i/14); box(b,(.070*cos(a),-.052-.040*s,.545-.050*s),(.013,.007,.008),mat("gold")); box(b,(.082*cos(a),-.054-.066*s,.535-.100*s),(.014,.007,.008),mat("gold"))
-    box(b,(0,-.124,.432),(.052,.010,.013),mat("gold")); rlathe(b,[(.010,-.004),(.010,.004)],mat("gold"),n=8,loc=(0,-.098,.488),rot=(pi/2,0,0))
+    rlathe(b,[(.052,.51),(.047,.70)],mat("neck_freundin"),n=10)
+    for i in range(1,14): a=pi*(1.0+i/14); s=sin(pi*i/14); box(b,(.066*cos(a),-.045-.052*s,.540-.058*s),(.013,.007,.007),mat("gold"))
+    rlathe(b,[(.010,-.004),(.010,.004)],mat("gold"),n=8,loc=(0,-.104,.474),rot=(pi/2,0,0))
     for q in(-1,1):
         bk=(beine or {}).get(q); hip=(q*w*.50,0,.86); kn,an=bk or ((q*w*.54,-.025,.47),(q*w*.54,0,.10)); limb(r,hip,kn,.098,.074,ho); limb(r,(kn[0],kn[1],kn[2]+.02),an,.076,.066,ho)
-        box(r,(an[0],an[1]-.045,an[2]-.055),(.075,.20,.06),mat("weissX")); box(r,(an[0],an[1]-.045,an[2]-.085),(.082,.215,.026),mat("white"))
-        sh=(q*w*1.0,0,.435); el,ha,op=arms[0 if q<0 else 1]; limb(b,sh,el,.056,.046,hm); limb(b,el,ha,.046,.036,hm); D=Vector(op["dir"]) if op.get("dir") else Vector(ha)-Vector(el)
+        box(r,(an[0],an[1]-.045,an[2]-.055),(.075,.20,.06),mat("boot")); box(r,(an[0],an[1]-.045,an[2]-.085),(.082,.215,.026),mat("dark")); limb(r,(an[0],an[1],an[2]-.03),(an[0]*.5+kn[0]*.5,an[1]*.5+kn[1]*.5,an[2]*.4+kn[2]*.6),.064,.078,mat("boot"))
+        sh=(q*w*1.0,0,.435); el,ha,op=arms[0 if q<0 else 1]; ae=mat("spitzeA",(1.5,1.5)); limb(b,sh,el,.060,.050,ae); hv=Vector(el).lerp(Vector(ha),.86); limb(b,el,hv,.048,.066,ae); limb(b,hv,ha,.034,.032,hm); D=Vector(op["dir"]) if op.get("dir") else Vector(ha)-Vector(el)
         fhand(b,ha,D,hm,op.get("point",False),-q,ringe=q>0)
         if q<0:
             c=Vector(ha)-(Vector(ha)-Vector(el)).normalized()*.035; u=empty(b,c); u.rotation_mode="QUATERNION"; u.rotation_quaternion=(Vector(ha)-Vector(el)).to_track_quat("Z","Y"); rlathe(u,[(.036,-.008),(.036,.008)],mat("gold"),n=10); rlathe(u,[(.020,-.006),(.020,.006)],mat("gold"),n=10,loc=(0,-.038,0),rot=(pi/2,0,0)); rlathe(u,[(.015,-.008),(.015,.008)],mat("weissX"),n=10,loc=(0,-.040,0),rot=(pi/2,0,0))
-    h=head(b,"freundin",hw=.232,loc=(0,-.045,.80),rot=hrot,blink=blink,jaw=jaw,anger=anger); haare(h); n=h.data.vertices[327].co; rlathe(h,[(.0085,-.002),(.0085,.002)],mat("gold",1,.3),n=8,loc=(n.x-.002,n.y-.007,n.z+.004),rot=(0,pi/2,.35),cap=False)
-    for q in(-1,1):   # lange Glitzerohrringe
-        x=q*h["w"]*1.02; z=-.035
-        for i in range(5): box(h,(x,-.005,z-.019*i),(.010,.010,.012),mat("glitzer",1,.35),(0,pi/4,0))
-        rlathe(h,[(.003,.020),(.012,0),(.004,-.012)],mat("glitzer",1,.35),n=6,loc=(x,-.005,z-.118)); box(h,(x,-.005,z+.012),(.012,.012,.010),mat("gold"))
+    h=head(b,"freundin",hw=.248,loc=(0,-.045,.768),rot=hrot,blink=blink,jaw=jaw,anger=anger); haare(h); n=h.data.vertices[327].co; rlathe(h,[(.0085,-.002),(.0085,.002)],mat("gold",1,.3),n=8,loc=(n.x-.002,n.y-.007,n.z+.004),rot=(0,pi/2,.35),cap=False)
+    for q in(-1,1):   # goldene Creolen
+        x=q*h["w"]*1.03
+        for i in range(10): a=2*pi*i/10; box(h,(x+q*(.004+.017*cos(a)),-.034-.010*cos(a),-.066+.024*sin(a)),(.0145,.008,.0085),mat("gold",1,.25),(0,-a*q-pi/2,0))
     return r,b,h
 if __name__=="__main__":
     OUT,S=sys.argv[1:3]
@@ -77,8 +78,8 @@ if __name__=="__main__":
     for l,e,c in(((-1.4,-2.6,2.6),85,(1,.94,.86)),((1.6,-1.8,2.2),38,(.86,.93,1))):
         a=bpy.data.lights.new("a","AREA"); a.energy=e; a.size=1.1; a.color=c; o=bpy.data.objects.new("a",a); COL.objects.link(o); o.location=l; o.rotation_euler=(Vector((0,0,1.1))-Vector(l)).to_track_quat("-Z","Y").to_euler()
     huefte=((-.30,-.04,.24),(-.17,-.10,.06),{"dir":(.8,-.3,-.4)}); zeig=((.27,-.13,.25),(.21,-.29,.44),{"point":1,"dir":(-.05,-.15,1)})
-    if S=="front": freundin(arms=[huefte,zeig],rz=.12,hrot=(0,0,-.08)); cam((.05,-3.1,1.12),(0,0,.86),36)
-    if S=="nah": freundin(arms=[huefte,zeig],rz=.05,hrot=(0,.06,-.05),jaw=.022); cam((.06,-1.75,1.34),(0,-.05,1.31),38)
+    if S=="front": freundin(arms=[huefte,zeig],rz=.12,hrot=(0,.09,-.10)); cam((.05,-3.1,1.12),(0,0,.86),36)
+    if S=="nah": freundin(arms=[huefte,zeig],rz=.05,hrot=(0,.09,-.05),jaw=.016); cam((.06,-1.75,1.34),(0,-.05,1.31),38)
     if S=="seite": freundin(rz=.85); cam((.0,-2.6,1.2),(0,0,1.05),40)
     if S=="hinten": freundin(rz=2.7); cam((.0,-2.6,1.2),(0,0,1.05),40)
     SC.render.engine="CYCLES"; c=SC.cycles; c.samples=SPP; c.use_denoising=True; c.max_bounces=2; SC.render.resolution_x=W; SC.render.resolution_y=H; SC.view_settings.view_transform="Standard"; SC.render.threads_mode="FIXED"; SC.render.threads=int(os.environ.get("TH",2))
