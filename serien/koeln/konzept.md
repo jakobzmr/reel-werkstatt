@@ -427,3 +427,13 @@ Termin: Dienstag, 29.12.2026, 15:00 Uhr (Metricool-Beitrag 492058673, eingeplant
 **Kernwitz:** Can vertauscht im Brauhauskeller zwei Leitungen, die ganze Straße hat Kölsch aus dem Hahn, das Brauhaus nur Wasser. Einziger Zufriedener dort: Pascal aus Düsseldorf („Endlich mal ein gutes Kölsch!“). Willi: „Kenn isch nit.“ Marlies: zurückbauen 100 Euro, so lassen 2000. Rauchen: Der Kölschstrahl trifft die Zigarette.
 
 Zusammen damit vorgeschlagen und nicht gewählt, also gestrichen: Die letzte Rechnung (Sarg), Dä Blindjänger. Ebenso gestrichen: Heinzelmännchen, Wer hat den Rhein abgedreht?
+
+## Strategie: Zuschauer werden Follower (29.12.2026, Vorschlag)
+Anlass: Folge 1 auf Instagram nach einem Nachmittag 121 Aufrufe, 0 neue Follower, 7 von 77 Sekunden Zusehdauer.
+1. **Zielgruppe zuerst eng:** Handwerker (SHK) und Leute aus Köln und Umgebung.
+2. **Folgen:** höchstens 45 s, verrücktes Bild in Sekunde 1, erster Lacher vor Sekunde 5, ein Satz zum Weiterschicken.
+3. **Grund zum Folgen:** offene Fäden über mehrere Folgen (Pascal in Düsseldorf, Willis nie brennende Zigarette) und Zuschauerfälle: Kommentar wird Folge.
+4. **Rhythmus:** 3 Folgen pro Woche an festen Tagen, dazwischen kurze Schnipsel (8 bis 15 s) aus fertigen Folgen. Nie zwei Folgen an einem Tag.
+5. **Kommentare:** jede Folge mit einer Frage, Antworten in der Rolle von Marlies.
+6. **Messen nach 48 Stunden:** Zusehdauer in Prozent, Weiterleitungen, neue Follower je 1.000 Aufrufe. Was hält, bekommt mehr davon.
+Umschnitt für schnelleren Anfang: `umschnitt.sh 3|4`.
