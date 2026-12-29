@@ -430,7 +430,11 @@ Zusammen damit vorgeschlagen und nicht gewählt, also gestrichen: Die letzte Rec
 
 ## Strategie: Zuschauer werden Follower (29.12.2026, Vorschlag)
 Anlass: Folge 1 auf Instagram nach einem Nachmittag 121 Aufrufe, 0 neue Follower, 7 von 77 Sekunden Zusehdauer.
-1. **Zielgruppe zuerst eng:** Handwerker (SHK) und Leute aus Köln und Umgebung.
+1. **Für alle verständlich (Vorgabe des Nutzers, 29.12.2026):** Auch Nicht-Kölner und Nicht-Handwerker müssen es verstehen und lustig finden. Köln und Handwerk sind die Kulisse, nicht die Voraussetzung.
+   - Ton Kölsch, Untertitel Hochdeutsch. Ausnahme: „Eesch ens ein rauche.“ bleibt stehen, mit Übersetzung dahinter.
+   - Der Hauptwitz beruht auf etwas, das jeder kennt: Handwerkerrechnung, Notdienst, Chef und Azubi, peinliche Kunden, Familie.
+   - Köln-Wissen und Fachwissen nur als Zugabe oder im Bild erklärt. Probe vor jeder Folge: Versteht es jemand aus München, der noch nie ein Rohr in der Hand hatte?
+   - Beschreibung und Titelbild so, dass man sie ohne Kölsch versteht.
 2. **Folgen:** höchstens 45 s, verrücktes Bild in Sekunde 1, erster Lacher vor Sekunde 5, ein Satz zum Weiterschicken.
 3. **Grund zum Folgen:** offene Fäden über mehrere Folgen (Pascal in Düsseldorf, Willis nie brennende Zigarette) und Zuschauerfälle: Kommentar wird Folge.
 4. **Rhythmus:** 3 Folgen pro Woche an festen Tagen, dazwischen kurze Schnipsel (8 bis 15 s) aus fertigen Folgen. Nie zwei Folgen an einem Tag.
