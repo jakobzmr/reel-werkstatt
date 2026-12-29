@@ -382,8 +382,42 @@ Fachlich: Der Heizungsnotschalter sitzt oft außen am Heizungskeller, sieht aus 
 
 Alle vier nur über Suchergebnisse gelesen, die Seiten selbst waren von hier nicht erreichbar.
 
-## FOLGE 4, Vorschläge (Wahl offen)
-Gestrichen, nicht noch einmal vorschlagen: Die letzte Mark, Falsche Wohnung / Falscher Stock, Mer kennt sich, Römer im Keller, Ne halve Hahn, Kein Parkplatz.
-1. **Die Heinzelmännchen** (Empfehlung): Kölner Sage. Jeden Morgen ist die Baustelle schon fertig, perfekt gearbeitet. Kontrolle wegen Schwarzarbeit: „Wer hat hier gearbeitet?“ „De Heinzelmänncher.“ „Sind die angemeldet?“ Marlies kippt die Erbsensuppe um, sie sind beleidigt und arbeiten ab jetzt in Düsseldorf.
-2. **Wer hat den Rhein abgedreht?**: Wasser im Keller in Rodenkirchen. Dragan: „Šef. Das ist Rhein.“ Willi dreht trotzdem einen Hahn zu, der Rhein ist weg. Holland ruft an.
-3. **Loss et laufe!**: Stadion 2002, der FC trifft seit rund 1000 Minuten nicht (Saison 2001/02, vor Umsetzung nachprüfen, kein Wappen zeigen). Jedes Mal, wenn das Rohr platzt, fällt ein Tor.
+## FOLGE 4, gewählt: „Loss et laufe!“ – Drehbuch, je Szene A und B
+Termin offen. **Kernwitz:** Der FC trifft seit 1034 Minuten nicht (Saison 2001/02, Tagesspiegel, Serie endete am 02.03.2002). Immer wenn das Rohr platzt, fällt ein Tor. Wird es dicht, treffen die anderen. „Loss et laufe!“ muss in beiden Fassungen von Szene 5 fallen. Kein Vereinswappen, kein Gegner mit Namen, keine echten Spieler, der Geißbock hat keinen Namen.
+
+Neue Figuren: **Jupp**, 63, Platzwart mit 80 Schlüsseln, weint bei jedem Spiel. Dazu der **Stadionsprecher** (nur aus dem Lautsprecher) und ein **Geißbock**.
+
+**1. Der Anruf** (pov: Rohrbruch im Stadion, 2002)
+- A: Marlies: „Rohrbroch em Stadion? Spillt dä FC?“ / „Dann merkt et keiner.“
+- B: Marlies: „WILLI! Em Stadion es alles am Engk!“ / Willi: „Dat weiß isch. Un et Rohr?“
+
+**2. In den Katakomben**
+- A: Jupp: „Tausendvierundreißisch Minutte ohne Tor!“ / Dragan: „Šef. Mein Cousin baut schneller Haus.“
+- B: Can: „Schef, wie steht’s?“ / Jupp: „Wie immer.“ / Willi: „Un et Rohr?“ / Jupp: „Dat läuf. Als einzijes.“
+
+**3. Es knallt** (Rohr platzt, oben brüllen 50.000) Sprecher: „TOOOR für den FC!“
+- A: Willi: „Drajan! Wat häs do jemaat?!“ / Dragan: „Kaputt gemacht, Šef.“ / Jupp: „NOCH ENS!“
+- B: Can: „Schef, isch hab nur Rohr abgerissen!“ / Willi: „Jung… rieß noch eins av.“
+
+**4. Eesch ens ein rauche** (der Geißbock frisst Willi die Zigarette aus dem Mund)
+- A: Willi: „Eesch ens ein rauche.“ / Can: „Schef, die Ziege hat Ihre Kippe!“ / Jupp: „Dat es unse beste Mann.“
+- B: Willi: „Eesch ens ein rauche.“ / Jupp: „Rauche? Bei däm Spill trinke mer!“ / Der Geißbock kaut.
+
+**5. Dicht**
+- A: Dragan: „Fertig. Dicht, Šef.“ / Sprecher: „Tor für die Gäste.“ / Willi: „Maach et widder op! LOSS ET LAUFE!“
+- B: Dragan: „Jetzt ist dicht.“ / Sprecher: „Und Elfmeter für die Gäste.“ / Willi: „Drajan! Alles op! LOSS ET LAUFE!“
+
+**6. Land unter**
+- A: Jupp: „De Ihrejäss stonn bes zom Buch em Wasser!“ / Willi: „Do jeiht noch jet.“
+- B: Can: „Schef, der Präsident schwimmt vorbei!“ / Willi: „Endlisch bewäsch sich einer.“
+
+**7. Letzte Minute** Sprecher: „Letzte Minute!“
+- A: Dragan: „Šef. Neunzehn Jahre ich mache Rohre ganz. Heute nicht.“ KLONK. Fontäne. „TOOOR!“
+- B: Can: „Schef, das ist der Haupthahn vom ganzen Viertel!“ / Willi: „FÖR KÖLLE!“ Fontäne. „TOOOR!“
+
+**8. Die Rechnung**
+- A: Marlies: „Stadion unger Wasser: aachdausend.“ / Jupp: „Dat es bellijer als ene Stürmer.“
+- B: Marlies: „Düsseldorf will och ene Rohrbroch.“ / Willi: „Do maache mer et janz.“
+
+Gestrichene Ideen, nicht noch einmal vorschlagen: Die letzte Mark, Falsche Wohnung / Falscher Stock, Mer kennt sich, Römer im Keller, Ne halve Hahn, Kein Parkplatz.
+Offen, einmal vorgeschlagen: Die Heinzelmännchen, Wer hat den Rhein abgedreht?
