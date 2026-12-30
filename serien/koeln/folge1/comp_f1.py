@@ -13,13 +13,17 @@ def put(im,s,y,z,ang=0,x=W/2,fill=(255,255,255)):
     l=Image.new("RGBA",(W,300),(0,0,0,0)); ImageDraw.Draw(l).text((W/2,150),s,font=f,fill=fill,stroke_width=max(5,z//8),stroke_fill=(0,0,0),anchor="mm"); l=l.rotate(ang,resample=0); im.paste(l,(int(x-W/2),int(y-150)),l)
 p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","12","-i","-","-i",d+"/mix.wav","-r","24","-c:v","libx264","-preset","medium","-crf","22","-pix_fmt","yuv420p","-c:a","aac","-b:a","160k","-af","loudnorm=I=-14:TP=-1.2","-ar","48000","-t",str(T["dur"]),"-movflags","+faststart",o],stdin=subprocess.PIPE)
 def pov(im,s):   # Jahreszahl als eigenes Pixelschild, weil die 2 der Pixelschrift wie eine 8 aussieht
-    if not s.startswith("2002|"): return put(im,s,150,46)
-    f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",15); l=Image.new("L",(40,15),0); ImageDraw.Draw(l).text((20,7),"2002",font=f,fill=255,anchor="mm"); l=l.point(lambda v:255 if v>110 else 0).resize((240,90),0)
+    if not (s[:4].isdigit() and s[4:5]=="|"): return put(im,s,150,46)
+    f=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",15); l=Image.new("L",(40,15),0); ImageDraw.Draw(l).text((20,7),s[:4],font=f,fill=255,anchor="mm"); l=l.point(lambda v:255 if v>110 else 0).resize((240,90),0)
     ImageDraw.Draw(im).rounded_rectangle((40,36,W-40,276),22,fill=(24,18,30),outline=(255,122,28),width=6)
     ImageDraw.Draw(im).rounded_rectangle((W//2-135,52,W//2+135,150),14,fill=(255,122,28),outline=(0,0,0),width=6); im.paste((255,255,255),(W//2-120,56),l); put(im,s[5:],210,42)
 best=None
 for i,q in enumerate(F):
     t=i/12; im=Image.open(q).convert("RGB").resize((W,H),Image.LANCZOS)
+    if any(a_<=t<b_ for a_,b_ in T.get("sepia",[])): g_=im.convert("L"); im=Image.blend(im,Image.merge("RGB",[g_.point(lambda v,f_=f_:int(min(255,v*f_+c_))) for f_,c_ in((1.04,16),(.90,8),(.68,0))]),.62)
+    for a_ in T.get("blitz",[]):   # weisser Blitz beim Zeitsprung, Mitte bei a_
+        w_=1-abs(t-a_)/(.12 if t<a_ else .42)
+        if w_>0: im=Image.blend(im,Image.new("RGB",im.size,(255,252,240)),min(1,w_*1.15))
     sh=next((q for q in T["shots"] if q[0]<=t+1e-6<q[1]),T["shots"][-1])
     for a_,b_,s_ in T["pov"]:
         if a_<=t<b_: pov(im,s_)

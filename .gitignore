@@ -7,3 +7,4 @@ __pycache__/
 *.safetensors
 modelle/
 !serien/koeln/extra_koelsch/bier_aus_dem_hahn_instagram.mp4
+!serien/koeln/extra_silvester/silvester.mp4
