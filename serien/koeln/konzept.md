@@ -494,3 +494,4 @@ Auswahl Folge 5: 1A 2A 3B 4A 5B 6A 7A (40 s).
 Gewählt am 30.12.2026: 3, „Silvester 1999“ (Extra ohne Folgennummer, `extra_silvester/`, 35 s, eine Fassung ohne Szenenwahl). Ideen 1 und 2 sind gestrichen, nicht noch einmal vorschlagen.
 Ablauf: Marlies' Computer kann das Jahr 2000 nicht, Dragan zählt herunter, BUMM, das ganze Büro steht im Jahr 1900 (Kaiserbart, Schreibmaschine, Pferd als Firmenwagen, Frau Schmitz: Toilette kaputt). Willi will neben der Gaslampe rauchen, BUMM, zurück im Jahr 2000. Bart und Pferd bleiben.
 Folge 5 ist auf TikTok eingeplant: So 03.01.2027, 18:00 Uhr.
+Silvester-Spezial: freigegeben und auf TikTok eingeplant für Do 31.12.2026, 16:00 Uhr.
