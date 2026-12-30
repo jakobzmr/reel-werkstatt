@@ -485,3 +485,8 @@ Stimmen zur Auswahl (ElevenLabs): Krause 1 `BjsDKUXtLmAu98RSzqH0`, 2 `ndyktyz9kU
 Gewählt: Herr Krause 1, Helga 1. Kürzel im Schnitt: K = Krause, H = Helga, L = Lindlar, O = Frau Schmitz. Umsetzung: `folge5/` (Haus als Puppenhaus mit fünf Stockwerken), Auswahlseite: https://claude.ai/artifact/E6GUEEcewHD1EMSmjxt6t3
 
 Auswahl Folge 5: 1A 2A 3B 4A 5B 6A 7A (40 s).
+
+## Sonderfolge Silvester (für Do 31.12.2026): vorgeschlagen am 30.12.2026, Wahl offen, nicht gewählte danach streichen
+1. **Der Countdown** (Empfehlung): Dragan zählt im Keller den Druck am Kessel herunter, die Party oben hält das für den Countdown und zählt mit. Um Mitternacht hebt das Haus ab.
+2. **Essen für eine Person**: Frau Schmitz feiert mit vier Gästen, die nicht da sind. Willi muss für jeden mittrinken und danach die Heizung reparieren.
+3. **Silvester 1999**: Marlies' Computer springt um Mitternacht auf 1900, und das ganze Büro mit ihm.
