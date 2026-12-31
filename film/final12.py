@@ -7,8 +7,8 @@ for v in V:
     for i,p in enumerate(F): os.symlink(os.path.abspath(p),f"{O}/f/f{n+i:04d}.png")
     for k in("drill","snore","shots","lines","txt"): D[k]+=[[x[0]+o,x[1]+o]+x[2:] for x in T[k]]
     D["sfx"]+=[[a,t+o] for a,t in T["sfx"]]
-    if T.get("povs"): D.setdefault("povs",[]).extend([x[0]+o,min(x[1],len(F)/12)+o,x[2]] for x in T["povs"])
-    elif T["pov"]: D.setdefault("povs",[]).append([T["pov"][0]+o,min(T["pov"][1],len(F)/12)+o,T["pov"][2]])
+    if T.get("povs"): D.setdefault("povs",[]).extend([x[0]+o,min(x[1],len(F)/12)+o-.02,x[2]] for x in T["povs"])
+    elif T["pov"]: D.setdefault("povs",[]).append([T["pov"][0]+o,min(T["pov"][1],len(F)/12)+o-.02,T["pov"][2]])
     x=sf.read(f"{WD}/{v}/vo.wav")[0]; L=len(F)*SR//12; vo.append(np.pad(x,(0,max(0,L-len(x))))[:L]); n+=len(F); sc.append((v,round(o,2)))
 d=n/12; D["dur"]=d; s=dict(sc); g=[t for v,t in sc]
 b=next(q[0] for q in D["shots"] if q[3].get("boom") is not None); D["mus"]=[["g",0,b,1,.5],["g",b+1.2,d,1,.5]]   # Stille beim Knall

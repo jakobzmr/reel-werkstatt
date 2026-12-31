@@ -13,6 +13,8 @@ Bisher nur zwei Videos, das zweite erst eine Stunde alt: Hinweise, keine Beweise
 
 Halt mal kurz (73 s): noch vor dem Posten auf den neuen Einstieg umgebaut (Blick voraus: grauer Bart, "Zwanzig Jahre!", dann zurück). Vergleichen, ob weniger Leute bei Sekunde 2 gehen.
 
+Dieses Jahr noch fertig (43 s, Silvester): erstes kürzeres Reel. Einstieg 1B: Kundin groß und laut, ein Problem mit laufender Uhr, am Ende "Folgen!". Vergleichen, ob Sehdauer und Ganz-gesehen steigen.
+
 ## Was auffällt
 - "Immer so gemacht": laut TikTok springen die meisten bei 0:02 ab. Dort stehen drei kleine Figuren in der Totalen, und der Azubi fragt zögernd "Äh... Chef? Warum machen wir das so?" (0,1 bis 2,7 s).
 - "Dixi-Klo" wird viel öfter zu Ende gesehen. Vermutung: ein Ort, ein Problem, das immer dringender wird. Die Zeitreise fängt alle 8 Sekunden neu an, man kann jederzeit gehen.
