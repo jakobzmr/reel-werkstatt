@@ -43,7 +43,7 @@ def eur(n=1,d=-.35):   # Muenze faellt, Zaehler springt
 if N>1: topf(f"Kurwa-Kasse: {E_} Euro")
 else: topf("Jedes „Kurwa“ = 1 Euro")
 if V=="1A": fx("bonk",.0); m(1,rot=1,zoom=1,daumen=1,pre=.0); eur(); k(1,yell=1); m(2); eur(); k(16,yell=1,post=.15)
-if V=="1B": k(0,yell=1,pre=.0); m(6,post=.1); eur(1,-.3); k(1,yell=1); k(2,an=.2,post=.15)
+if V=="1B": fx("slam",.0); k(0,yell=1,pre=.14); m(6,post=.1); eur(1,-.3); k(1,yell=1); k(2,an=.2,post=.15)
 if V=="1C": k(3,yell=1,pre=.0); eur(); z(0,gz=1); k(4,an=.9,post=.2)
 if V=="2A": fx("slam",.22); fx("bonk",.24); cu("fuss",.9); fx("crack",.2); cu("mg",1.3,rot=1,zoom=.5); m(3,rot=1); eur(); k(5,yell=1,post=.2)
 if V=="2B": z(1,gz=1); k(6,yell=1); m(4); eur(); fx("cash",-.1); cu("kasse",1.1,muenze=5,wackel=1)

@@ -16,6 +16,8 @@ Halt mal kurz (73 s): noch vor dem Posten auf den neuen Einstieg umgebaut (Blick
 
 Dieses Jahr noch fertig (43 s, Silvester): erstes kürzeres Reel. Einstieg 1B: Kundin groß und laut, ein Problem mit laufender Uhr, am Ende "Folgen!". Vergleichen, ob Sehdauer und Ganz-gesehen steigen.
 
+Die Kurwa-Kasse (41 s, 1. Januar): Schlag im ersten Bild, Regel steht sofort als Text da, Zähler läuft mit. Vergleichen, ob weniger Leute bei 0:01 gehen.
+
 ## Was auffällt
 - "Immer so gemacht": laut TikTok springen die meisten bei 0:02 ab. Dort stehen drei kleine Figuren in der Totalen, und der Azubi fragt zögernd "Äh... Chef? Warum machen wir das so?" (0,1 bis 2,7 s).
 - "Dixi-Klo" wird viel öfter zu Ende gesehen. Vermutung: ein Ort, ein Problem, das immer dringender wird. Die Zeitreise fängt alle 8 Sekunden neu an, man kann jederzeit gehen.
@@ -32,3 +34,4 @@ Dieses Jahr noch fertig (43 s, Silvester): erstes kürzeres Reel. Einstieg 1B: K
 - [ ] eine offene Frage oder ein Problem zieht sich bis zum Schluss, keine lose Gag-Reihe
 - [ ] am Ende ein Grund zum Folgen
 - [ ] auf der Auswahlseite für Szene 1 drei verschiedene Einstiege
+- [ ] vor dem Render mit film/erster_satz_pruefen.py nachsehen, ob das erste Wort vollständig zu hören ist
