@@ -7,6 +7,7 @@ T=$($PY - $v <<'P'
 import json,sys
 T=json.load(open(f"w13/{sys.argv[1]}/timing.json")); o=[]
 for a,b,s,k in T["shots"]:
+    if s=="fuss": o.append(a+.33); continue
     c=[i/12 for i in range(int(a*12)+1,int(b*12)) if b-a>.4]; o.append(max(c,key=lambda t:T["env"][min(len(T["env"])-1,int(t*12+.5))]*(a+.2<t<b-.1)) if c and k.get("krach") is None and not k.get("kran") and s!="spalt" else a+(b-a)*(.35 if k.get("krach") is None else .93))
 print(*[f"{x:.2f}" for x in o]); json.dump(o,open(f"w13/{sys.argv[1]}/still.json","w"))
 P

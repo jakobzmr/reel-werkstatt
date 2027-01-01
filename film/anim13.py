@@ -356,6 +356,9 @@ def frame(t):
         if k.get("kabel"):
             for i_,m_ in enumerate(["red","blau","gold","gruen","white"]):
                 for q_ in(-1,1): p0=Vector((q_*.215,-.30,.19)); p1=p0+Vector((q_*(.02+.035*i_),-.05,.10-.03*abs(i_-2))); p2=p1+Vector((q_*.05,-.02,-.18-.05*i_)); limb(m[1],p0,p1,.013,.013,mat(m_,1,.2)); limb(m[1],p1,p2,.013,.013,mat(m_,1,.2)); lathe(m[1],[(.004,-.014),(.011,0),(.004,.014)],mat("gold",1,1),n=6,loc=p1)
+        if k.get("daumen"):   # Hammer rechts, dicker roter Daumen links
+            h0=Vector((-.22,-.30,.14)); h1=h0+Vector((.02,-.06,.32)); limb(m[1],h0,h1,.016,.018,mat("oak")); box(m[1],h1,(.18,.065,.07),mat("chrom"))
+            d_=.050+.008*sin(t*16); lathe(m[1],[(.02,-.06),(d_,0),(d_*.95,.06),(.012,.11)],mat("red",1,.5),n=9,loc=(.20,-.34,.26))
         if k.get("rohr"): P_=[Vector(x_) for x_ in((-.44,-.34,.10),(-.22,-.34,.17),(-.05,-.35,.40),(.06,-.35,.40),(.22,-.34,.17),(.44,-.34,.10))]; [limb(m[1],P_[i_],P_[i_+1],.032,.032,mat("chrom")) for i_ in range(5)]; [lathe(m[1],[(.033,-.02),(.033,.02)],mat("orange"),n=8,loc=q_) for q_ in P_[1:5]]
         return m
     def M0(x,y,rz,hz=0): return mk(x,y,rz,k.get("g",0),hrot=(.03+.06*tk,.05*tk,hz+(.14*sin(u*7) if k.get("nein") else .08*n1)),jaw=j("M",.030),blink=bl*(not k.get("rot")),anger=min(1,.3+u)*k.get("rot",0))

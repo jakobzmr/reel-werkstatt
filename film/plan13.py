@@ -36,13 +36,13 @@ def m(i,s="mg",**q): say("M",f"m{i}",s,**{**B0,**q})
 def z(i,s="zg",**q): say("Z",f"z{i}",s,**{**B0,**q})
 def f(i,s="fg",**q): say("F",f"f{i}",s,**{**B0,**q})
 def fx(n,d=0): D["sfx"].append([n,t+d])
-E_=dict({1:0,2:41,3:64,4:88,5:599})[N]; PV=[]
+E_=dict({1:0,2:41,3:50,4:88,5:599})[N]; PV=[]
 def topf(s): PV.append([t,s])
 def eur(n=1,d=-.35):   # Muenze faellt, Zaehler springt
     global E_; E_+=n; fx("pling",d); PV.append([t+d,f"Kurwa-Kasse: {E_} Euro"])
 if N>1: topf(f"Kurwa-Kasse: {E_} Euro")
 else: topf("Jedes „Kurwa“ = 1 Euro")
-if V=="1A": fx("bonk",.0); m(1,rot=1,zoom=1,pre=.0); eur(); k(1,yell=1); m(2); eur(); k(16,yell=1,post=.15)
+if V=="1A": fx("bonk",.0); m(1,rot=1,zoom=1,daumen=1,pre=.0); eur(); k(1,yell=1); m(2); eur(); k(16,yell=1,post=.15)
 if V=="1B": k(0,yell=1,pre=.0); m(6,post=.1); eur(1,-.3); k(1,yell=1); k(2,an=.2,post=.15)
 if V=="1C": k(3,yell=1,pre=.0); eur(); z(0,gz=1); k(4,an=.9,post=.2)
 if V=="2A": fx("slam",.22); fx("bonk",.24); cu("fuss",.9); fx("crack",.2); cu("mg",1.3,rot=1,zoom=.5); m(3,rot=1); eur(); k(5,yell=1,post=.2)
