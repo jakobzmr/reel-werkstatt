@@ -1,0 +1,164 @@
+# umwelt.py : dichte Umgebungen und Requisiten. Jeder Ort hat Vordergrund, Mitte, Hintergrund und Leben.
+# Orte: strasse(X), kabine(X), innen(X). Wird in anim14.py per exec geladen.
+def ding(par=None,loc=(0,0,0),rz=0,sc=1): e=empty(par,loc,rz); e.scale=(sc,)*3; return e
+def alpha(tex):   # Textur mit Durchsicht (Gitter)
+    m=mat(tex,(3,2)); N=m.node_tree.nodes; i=next(q for q in N if q.type=="TEX_IMAGE"); m.node_tree.links.new(i.outputs[1],N["Principled BSDF"].inputs["Alpha"]); return m
+def prisma(par,loc,sz,m,giebel,rot=0):   # Satteldach, First laengs X
+    x,y,z=sz[0]/2,sz[1]/2,sz[2]; e=ding(par,loc,rot); w=(y*y+z*z)**.5; a=math_atan(z,y)
+    for q in(-1,1): box(e,(0,q*y/2,z/2),(sz[0]+.3,w+.25,.08),m,(-q*a if q>0 else a,0,0),us=1.6)
+    me=bpy.data.meshes.new("g"); me.from_pydata([(-x,-y,0),(-x,y,0),(-x,0,z),(x,-y,0),(x,y,0),(x,0,z)],[],[(0,2,1),(3,4,5)]); u=me.uv_layers.new(); [setattr(u.data[i],"uv",c) for i,c in enumerate([(0,.9),(.5,1),(1,.9)]*2)]; obj(me,e,giebel,smooth=False)
+from math import atan2 as math_atan
+def rohr(par,p,r,m): [limb(par,p[i],p[i+1],r,r,m) for i in range(len(p)-1)]
+def huetchen(x,y,rz=0,um=False,s=1):
+    e=ding(None,(x,y,.10 if um else 0),rz,s); e.rotation_euler=(1.5 if um else 0,0,rz); box(e,(0,0,.015),(.34,.34,.03),mat("dark")); 
+    for a,b,c,d_,m_ in((.135,0,.108,.13,"orange"),(.108,.13,.088,.22,"white"),(.088,.22,.062,.33,"orange"),(.062,.33,.048,.40,"white"),(.048,.40,.02,.48,"orange")): lathe(e,[(a,b+.03),(c,d_+.03)],mat(m_),n=8)
+def becher(x,y,z,um=0,s=1,par=None,m_="white"): e=ding(par,(x,y,z),.4,s); e.rotation_euler=(um,0,.4); lathe(e,[(.032,0),(.044,.11)],mat(m_),n=8); lathe(e,[(.040,.035),(.0435,.085)],mat("blau"),n=8); lathe(e,[(.046,.108),(.046,.118),(.03,.125)],mat("dark"),n=8)
+def flasche(x,y,z,um=0,m_="leder",par=None,rz=0): e=ding(par,(x,y,z),rz); e.rotation_euler=(um,0,rz); lathe(e,[(.032,0),(.032,.14),(.013,.19),(.013,.24)],mat(m_),n=8); lathe(e,[(.033,.05),(.033,.11)],mat("gold"),n=8); lathe(e,[(.015,.235),(.015,.25)],mat("red"),n=6)
+def kasten(x,y,z,rz=0,par=None):
+    e=ding(par,(x,y,z),rz); box(e,(0,0,.14),(.40,.30,.28),mat("gruen")); box(e,(0,-.152,.17),(.26,.006,.10),mat("white")); [flasche(-.14+.093*i,-.09+.09*j,.06,par=e) for i in range(4) for j in range(3) if (i,j)!=(2,0)]
+def eimer(x,y,m_="dark",inh="estr",s=1,z=0): e=ding(None,(x,y,z),0,s); lathe(e,[(.12,0),(.155,.28),(.165,.29)],mat(m_),n=8); lathe(e,[(.145,.25),(.15,.262)],mat(inh),n=8); rohr(e,[(-.16,0,.28),(-.13,-.10,.20),(0,-.17,.16),(.13,-.10,.20),(.16,0,.28)],.007,mat("chrom"))
+def schaufel(x,y,z,rx=0,ry=0,rz=0): e=ding(None,(x,y,z)); e.rotation_euler=(rx,ry,rz); limb(e,(0,0,.22),(0,0,1.25),.018,.018,mat("oak")); box(e,(0,0,1.27),(.14,.03,.03),mat("oak")); box(e,(0,0,.10),(.24,.02,.28),mat("chrom"))
+def palette(x,y,z=0,rz=0,w=1.1,t=.8):
+    e=ding(None,(x,y,z),rz); q=mat("oak",1)
+    [box(e,(-w/2+.05+i*(w-.1)/2,0,.05),(.09,t,.08),q,us=.5) for i in range(3)]; [box(e,(0,-t/2+.06+i*(t-.12)/4,.11),(w,.11,.022),q,us=.5) for i in range(5)]; return e
+def karre(x,y,rz=0,inh="sand"):
+    e=ding(None,(x,y,0),rz); lathe(e,[(.20,.32),(.36,.56),(.38,.57)],mat("gruen"),1.25,.85,n=8); lathe(e,[(.33,.52),(.20,.66),(.04,.72)],mat(inh),1.2,.8,n=8); lathe(e,[(.07,-.05),(.19,-.045),(.19,.045),(.07,.05)],mat("dark"),n=10,loc=(.52,0,.19),rot=(pi/2,0,0))
+    for q in(-1,1): rohr(e,[(.52,q*.07,.19),(.30,q*.18,.36),(-.35,q*.24,.42),(-.85,q*.27,.56)],.018,mat("chrom")); limb(e,(-.28,q*.22,.40),(-.34,q*.24,.02),.016,.016,mat("chrom")); limb(e,(-.80,q*.27,.55),(-.95,q*.27,.585),.024,.024,mat("red"))
+def mischer(x,y,rz=0):
+    e=ding(None,(x,y,0),rz); [limb(e,(q*.30,-.25,0),(q*.12,0,.75),.022,.022,mat("blau")) for q in(-1,1)]; [limb(e,(q*.30,.28,0),(q*.12,0,.75),.022,.022,mat("blau")) for q in(-1,1)]; t_=ding(e,(0,-.05,.86)); t_.rotation_euler=(.75,0,0); lathe(t_,[(.16,-.30),(.33,-.12),(.35,.05),(.20,.34),(.21,.36)],mat("orange"),n=10); lathe(t_,[(.355,-.03),(.355,.02)],mat("dark"),n=10); lathe(t_,[(.17,.345),(.17,.352)],mat("estr"),n=8); box(e,(.42,.05,.72),(.20,.24,.26),mat("blau")); box(e,(.525,.05,.76),(.01,.07,.05),mat("red",1,.6)); limb(e,(-.45,0,.85),(-.45,0,.86),.17,.17,mat("red")); limb(e,(-.45,0,.855),(-.12,0,.855),.018,.018,mat("chrom"))
+def dixi(x,y,rz=0):
+    e=ding(None,(x,y,0),rz); b=mat("blau",1); box(e,(0,0,1.08),(1.05,1.05,2.1),b); box(e,(0,-.53,1.04),(.80,.03,1.84),mat("tuerkis")); [box(e,(q*.5,-.52,1.08),(.06,.06,2.12),mat("white")) for q in(-1,1)]; box(e,(0,0,2.16),(1.14,1.14,.08),mat("white")); box(e,(.05,0,2.25),(.5,.5,.12),mat("white")); box(e,(.0,-.55,1.55),(.34,.012,.20),mat("besetzt")); box(e,(.31,-.56,1.10),(.05,.04,.14),mat("red",1,.5)); limb(e,(.42,.42,2.1),(.42,.42,2.6),.045,.045,mat("dark")); [box(e,(0,-.552,.42+.07*i),(.42,.012,.025),b) for i in range(4)]
+def warnbake(x,y,rz=0,licht=True):
+    e=ding(None,(x,y,0),rz); box(e,(0,0,.05),(.42,.28,.10),mat("dark")); box(e,(0,0,.62),(.24,.03,.95),mat("white")); [box(e,(0,-.018,.27+.19*i),(.24,.006,.095),mat("red"),(0,.0,0)) for i in range(5)]
+    if licht: lathe(e,[(.05,0),(.085,.02),(.085,.13),(.04,.17)],mat("gold",1,1.6),n=8,loc=(0,0,1.10)); box(e,(0,0,1.095),(.16,.08,.03),mat("dark"))
+def laterne(x,y,rz=0): e=ding(None,(x,y,0),rz); lathe(e,[(.09,0),(.08,.7),(.05,.75),(.045,4.1)],mat("gruen"),n=8); rohr(e,[(0,0,4.1),(.25,0,4.35),(.7,0,4.4)],.035,mat("gruen")); box(e,(.85,0,4.38),(.5,.2,.10),mat("grey")); box(e,(.85,0,4.325),(.42,.15,.02),mat("white",1,1.2))
+def baum(x,y,h=3.2,sd=1,z=0):
+    R_=random.Random(sd); m=mat("leder",2)
+    def ast(p,d,l,r_,n):
+        q=(p[0]+d[0]*l,p[1]+d[1]*l,p[2]+d[2]*l); limb(None,p,q,r_,r_*.62,m)
+        if n: [ast(q,Vector((d[0]+R_.uniform(-.75,.75),d[1]+R_.uniform(-.4,.4),d[2]+R_.uniform(-.25,.35))).normalized(),l*R_.uniform(.58,.78),r_*.6,n-1) for _ in range(3)]
+    ast((x,y,z),Vector((.03,0,1)),h*.36,.10,3)
+def muelltonne(x,y,m_,rz=0,auf=0): e=ding(None,(x,y,0),rz); box(e,(0,0,.52),(.48,.52,.92),mat("dark")); box(e,(0,-.01,1.0),(.54,.60,.07),mat(m_),(auf,0,0)); [lathe(e,[(.10,-.03),(.10,.03)],mat("dark"),n=8,loc=(q*.22,.24,.10),rot=(0,pi/2,0)) for q in(-1,1)]; box(e,(0,-.264,.70),(.20,.005,.14),mat("white"))
+def container(x,y,rz=0):
+    e=ding(None,(x,y,0),rz); g=mat("gold"); box(e,(0,0,.10),(2.1,1.3,.06),g); [box(e,(0,q*.68,.52),(2.5,.05,.85),g,us=1) for q in(-1,1)]; [box(e,(q*1.2,0,.55),(.05,1.34,.80),g,(0,q*.32,0)) for q in(-1,1)]; [box(e,(-1.0+.4*i,-.72,.52),(.06,.05,.85),mat("yel")) for i in range(6)]; box(e,(0,-.755,.58),(1.1,.01,.30),mat("d_eltern",1,.2)) if 0 else None
+    R_=random.Random(3)
+    for i in range(26): box(e,(R_.uniform(-.95,.95),R_.uniform(-.5,.5),.85+R_.uniform(0,.28)),(R_.uniform(.1,.5),R_.uniform(.08,.2),R_.uniform(.05,.14)),mat(R_.choice(["ziegel","oak","ply","grey","white","tuerkis","karton"])),(R_.uniform(-.6,.6),R_.uniform(-.6,.6),R_.uniform(0,3)))
+    lathe(e,[(.10,0),(.19,.10),(.20,.22),(.17,.24)],mat("white"),.8,1,n=8,loc=(-.45,-.2,1.08),rot=(.35,.3,0)); box(e,(-.45,.04,1.38),(.34,.14,.30),mat("white"),(.35,.3,0))   # Kloschuessel
+    rohr(e,[(.5,0,.9),(.75,-.1,1.5),(.95,-.1,1.45)],.03,mat("chrom"))
+def geruest(x,y,w,et,t=.8):
+    n=int(w/1.5)+1; s=mat("chrom")
+    for i in range(n):
+        X_=x+i*w/(n-1)
+        for q in(0,t): limb(None,(X_,y+q,0),(X_,y+q,et*1.9+1.0),.028,.028,s); box(None,(X_,y+q,.02),(.2,.2,.04),mat("oak"))
+        for e_ in range(et): limb(None,(X_,y,1.9+1.9*e_),(X_,y+t,1.9+1.9*e_),.022,.022,s)
+    for e_ in range(et):
+        z=1.9+1.9*e_; [box(None,(x+w/2,y+.13+.26*i,z+.04),(w+.3,.24,.05),mat("oak",1),us=.8) for i in range(3)]; [limb(None,(x,y,z+h_),(x+w,y,z+h_),.022,.022,s) for h_ in(.5,1.0)]; box(None,(x+w/2,y-.02,z+.13),(w,.03,.16),mat("gold"),us=.6); limb(None,(x,y,z-1.7),(x+w/(n-1),y,z),.018,.018,s)
+def bauzaun(x,y,n,rz=0,pl=(),lam=None):
+    e=ding(None,(x,y,0),rz); s=mat("chrom"); g=alpha("d_gitter")
+    for i in range(n):
+        x0=i*1.75; rohr(e,[(x0,0,.15),(x0,0,1.75),(x0+1.68,0,1.75),(x0+1.68,0,.15),(x0,0,.15)],.02,s); box(e,(x0+.84,0,.95),(1.66,.002,1.58),g)
+        box(e,(x0-.02,0,.06),(.24,.62,.12),mat("d_beton",1),us=.6)
+        if i in pl: box(e,(x0+.84,-.03,1.12),(1.56,.01,.62),mat("d_plane",1,.18))
+def transporter(x,y,rz=0,s=1,offen=True):   # Front nach -x
+    e=ding(None,(x,y,0),rz,s); w=mat("white"); L_=3.0; B=1.45
+    box(e,(.35,0,1.02),(2.3,B,1.42),w); box(e,(.35,-B/2-.006,1.02),(2.3,.012,1.40),mat("d_busseite",1,.10)); box(e,(.35,B/2+.006,1.02),(2.3,.012,1.40),mat("d_busseite",1,.1)); box(e,(1.508,0,1.02),(.012,B,1.40),mat("d_busheck",1,.10))
+    box(e,(-1.20,0,.66),(.86,B,.70),w); box(e,(-1.02,0,1.34),(.78,B*.94,.72),w); box(e,(-1.42,0,1.30),(.03,B*.88,.66),mat("win"),(0,.42,0)); [box(e,(-.98,q*(B*.47+.008),1.38),(.56,.014,.46),mat("win")) for q in(-1,1)]; box(e,(-1.645,0,.64),(.03,.80,.22),mat("dark")); box(e,(-1.66,0,.40),(.10,B,.20),mat("dark")); [box(e,(-1.645,q*.56,.72),(.04,.24,.20),mat("gold",1,1.0)) for q in(-1,1)]; [box(e,(-1.33,q*(B/2+.12),1.24),(.08,.16,.26),mat("dark")) for q in(-1,1)]; box(e,(1.55,0,.33),(.08,B,.14),mat("dark")); box(e,(-.05,-B/2-.012,.30),(2.0,.02,.08),mat("dark"))
+    for X_ in(-1.05,.95):
+        for q in(-1,1): lathe(e,[(.12,-.10),(.30,-.095),(.30,.095),(.12,.10)],mat("dark"),n=12,loc=(X_,q*(B/2-.06),.30),rot=(pi/2,0,0)); lathe(e,[(.16,-.11),(.16,.11)],mat("grey"),n=8,loc=(X_,q*(B/2-.06),.30),rot=(pi/2,0,0)); lathe(e,[(.05,-.12),(.05,.12)],mat("chrom"),n=6,loc=(X_,q*(B/2-.06),.30),rot=(pi/2,0,0)); box(e,(X_,q*(B/2+.002),.52),(.70,.02,.26),mat("dark"))
+    for X_ in(-.5,.35,1.2): limb(e,(X_,-.68,1.82),(X_,.68,1.82),.02,.02,mat("dark")); [limb(e,(X_,q*.66,1.72),(X_,q*.66,1.84),.02,.02,mat("dark")) for q in(-1,1)]
+    for q in(-.50,-.18): limb(e,(-1.1,q,1.88),(1.55,q,1.88),.022,.022,mat("oak"))
+    for i in range(9): limb(e,(-1.0+.3*i,-.50,1.88),(-1.0+.3*i,-.18,1.88),.014,.014,mat("oak"))
+    [limb(e,(-.9,.10+.10*i,1.89),(1.75+.1*(i%2),.10+.10*i,1.89),.045,.045,mat(["orange","grey","orange","chrom"][i])) for i in range(4)]; box(e,(1.80,.15,1.80),(.02,.10,.16),mat("red",1,.5)); lathe(e,[(.05,0),(.085,.02),(.07,.13),(.03,.15)],mat("orange",1,1.2),n=8,loc=(-.95,0,1.72)); return e
+def nachbarin(x,y,z):   # lehnt mit Kissen im Fenster und schaut zu
+    e=ding(None,(x,y,z),0,1.35); box(e,(0,0,0),(.62,.20,.10),mat("red")); lathe(e,[(.20,.02),(.22,.18),(.12,.34)],mat("lila"),1,.6,n=8,loc=(0,.06,0)); lathe(e,[(.05,.33),(.11,.40),(.115,.50),(.07,.58)],mat("haut"),n=8,loc=(0,.02,0)); lathe(e,[(.12,.47),(.145,.55),(.10,.66),(.03,.69)],mat("white"),n=8,loc=(0,.05,0)); [limb(e,(q*.20,.03,.20),(q*.08,-.14,.07),.05,.04,mat("lila")) for q in(-1,1)]; [box(e,(q*.04,-.09,.50),(.06,.02,.05),mat("dark")) for q in(-1,1)]
+def katze(x,y,z,rz=0,m_="dark"):
+    e=ding(None,(x,y,z),rz); lathe(e,[(.07,0),(.085,.08),(.05,.20)],mat(m_),.9,1.2,n=8); lathe(e,[(.03,0),(.062,.04),(.055,.09),(.02,.12)],mat(m_),n=8,loc=(0,-.04,.19)); [lathe(e,[(.018,0),(.002,.05)],mat(m_),n=4,loc=(q*.035,-.04,.29)) for q in(-1,1)]; [box(e,(q*.022,-.10,.25),(.014,.008,.012),mat("gold",1,2)) for q in(-1,1)]; rohr(e,[(0,.08,.02),(.10,.14,.02),(.18,.10,.05)],.016,mat(m_))
+def saecke(x,y,n,z=0,rz=0): [box(None,(x+.02*(i%2),y,z+.07+.13*i),(.62,.42,.13),mat("d_sack"),(0,.02*(-1)**i,rz+.06*(-1)**i)) for i in range(n)]
+def steine(x,y,z,nx,ny,nz): [box(None,(x+.25*i+r_.uniform(-.008,.008),y+.13*j,z+.045+.085*k_),(.235,.115,.075),mat("ziegel",1),us=.35) for r_ in[random.Random(5)] for i in range(nx) for j in range(ny) for k_ in range(nz) if not(k_==nz-1 and r_.random()<.45)]
+def streu(X,Y0,Y1,B,n,was,sd=1):   # Kleinkram auf dem Boden
+    R_=random.Random(sd)
+    for i in range(n):
+        x,y=X+R_.uniform(-B,B),R_.uniform(Y0,Y1); w=R_.choice(was); a=R_.uniform(0,3)
+        if w=="stein": lathe(None,[(.04,0),(.045,.025),(.02,.05)],mat("stein"),n=6,loc=(x,y,0),rot=(0,0,a))
+        elif w=="blatt": box(None,(x,y,.006),(.07,.045,.004),mat(R_.choice(["orange","leder","gold"])),(0,0,a))
+        elif w=="kippe": limb(None,(x,y,.012),(x+.05*cos(a),y+.05*sin(a),.012),.007,.007,mat("white"))
+        elif w=="nagel": limb(None,(x,y,.008),(x+.07*cos(a),y+.07*sin(a),.008),.004,.004,mat("chrom"))
+        elif w=="brett": box(None,(x,y,.015),(.40,.08,.025),mat("oak",1),(0,0,a),us=.5)
+        elif w=="schnee": lathe(None,[(.16,0),(.12,.03),(.03,.045)],mat("white"),1.4,1,n=7,loc=(x,y,0),rot=(0,0,a))
+        elif w=="zettel": box(None,(x,y,.008),(.14,.10,.004),mat("zeitung"),(0,0,a))
+def hausreihe(x,y,w,h,tex,rz=0,t=3.2,dach=1.5,knt=True):
+    e=ding(None,(x,y,0),rz); box(e,(0,0,h/2),(w,t,h),mat(tex,1)); prisma(e,(0,0,h),(w,t,dach),mat("d_dach",1),mat("d_putz")); box(e,(w*.28,-.2,h+dach*.95),(.34,.34,.8),mat("ziegel",1),us=.5); box(e,(0,-t/2-.12,h-.02),(w+.3,.12,.10),mat("grey")); box(e,(-w*.2,-t*.27,h+dach*.52),(.5,.05,.55),mat("win"),(-.75,0,0)); limb(e,(-w*.35,0,h+dach),(-w*.35,0,h+dach+.9),.015,.015,mat("dark")); [limb(e,(-w*.35-.25,0,h+dach+.5+.15*i),(-w*.35+.25,0,h+dach+.5+.15*i),.01,.01,mat("dark")) for i in range(3)]; return e
+def strasse(X):
+    box(None,(X,-3.0,-.06),(16,9.0,.1),mat("d_asphalt",1),us=2.4); box(None,(X,2.2,-.02),(16,1.7,.14),mat("d_gehweg",1),us=1.3); box(None,(X,1.36,.0),(16,.14,.20),mat("d_beton",1),us=1); box(None,(X,7,-.05),(16,8,.1),mat("d_matsch",1),us=3)
+    box(None,(X,22,5.6),(34,.1,15.5),mat("d_himmel",1,.85)); [box(None,(X-7+1.5*i,-2.6,-.006),(.8,.10,.006),mat("white")) for i in range(10)]
+    lathe(None,[(.30,0),(.30,.008)],mat("dark"),n=12,loc=(X+.95,-1.6,-.008)); [box(None,(X+.95,-1.72+.08*i,.002),(.36,.02,.004),mat("grey")) for i in range(4)]
+    for px,py,sx,sy in((-1.1,-2.9,.9,.45),(1.5,-1.9,.8,.35)): lathe(None,[(.5,0),(.48,.006)],mat("d_pfuetze"),sx,sy,n=8,loc=(X+px,py,-.010))   # Pfuetzen
+    # Rohbau mit Geruest
+    z=mat("d_ziegel",1); 
+    for zz,hh in((0,2.7),(2.9,2.5)):
+        for x0,ww in((-.9,1.0),(1.15,1.1),(3.3,1.0)): box(None,(X+x0,6.0,zz+hh/2),(ww,.3,hh),z,us=1.1)
+        box(None,(X+1.2,6.0,zz+.45),(5.2,.28,.9),z,us=1.1); box(None,(X+1.2,6.0,zz+hh-.2),(5.2,.32,.4),mat("d_beton",1),us=1.4); box(None,(X+1.2,8.0,zz+hh+.1),(5.4,4.2,.2),mat("d_beton",1),us=2); box(None,(X+1.2,9.8,zz+hh/2),(5.2,.2,hh),mat("dark"))
+    for i in range(6): e=ding(None,(X-1.1+.92*i,7.6,5.5)); [limb(e,(0,q*1.9,0),(0,0,1.5),.06,.06,mat("oak")) for q in(-1,1)]
+    limb(None,(X-1.2,7.6,7.0),(X+3.7,7.6,7.0),.07,.07,mat("oak")); geruest(X-1.5,4.7,5.4,2); box(None,(X+1.15,4.64,2.55),(2.6,.02,.80),mat("d_plane",1,.15))
+    # Richtkranz-Ersatz: leere Kiste am Seil, Kabel aus dem Fenster
+    rohr(None,[(X+.1,5.7,3.9),(X+.05,4.5,3.1),(X+.1,4.4,1.5),(X-.1,4.0,.05),(X-.6,3.1,.04)],.018,mat("orange"))
+    hausreihe(X-4.8,8.4,4.2,4.9,"d_haus1",.10); hausreihe(X-9.0,9.0,4.0,5.3,"d_haus3",.14); hausreihe(X+6.6,8.8,4.3,4.6,"d_haus2",-.10); hausreihe(X-1.5,15,4.6,5.6,"d_haus4"); hausreihe(X+4.0,15.5,4.6,5.0,"d_haus1")
+    nachbarin(X-3.48,6.72,3.12)
+    # Kran
+    k=mat("gold"); K0=(X+5.3,13); [limb(None,(K0[0]+a*.28,K0[1]+b*.28,0),(K0[0]+a*.28,K0[1]+b*.28,10.4),.05,.05,k) for a in(-1,1) for b in(-1,1)]; [limb(None,(K0[0]+(-1)**i*.28,K0[1]-.28,.6*i),(K0[0]-(-1)**i*.28,K0[1]-.28,.6*i+.6),.03,.03,k) for i in range(17)]
+    limb(None,(K0[0]+2.4,K0[1],10.3),(K0[0]-8.5,K0[1],10.3),.07,.07,k); limb(None,(K0[0]+.3,K0[1],11.3),(K0[0]-8.5,K0[1],10.4),.04,.04,k); [limb(None,(K0[0]-8.5+.7*i,K0[1],10.3),(K0[0]-8.15+.7*i,K0[1],10.42+.045*i),.025,.025,k) for i in range(12)]; box(None,(K0[0]+2.0,K0[1],9.9),(.9,.5,.8),mat("d_beton")); box(None,(K0[0],K0[1]-.35,9.7),(.7,.6,.8),mat("win"))
+    bauzaun(X-5.2,3.35,2,0,()); bauzaun(X+1.4,3.3,3,0,(1,)); box(None,(X-2.15,3.28,1.15),(.86,.02,1.06),mat("d_bautafel",1,.25)); [limb(None,(X-2.15+q*.34,3.32,0),(X-2.15+q*.34,3.32,1.7),.03,.03,mat("oak")) for q in(-1,1)]; box(None,(X+2.2,3.24,1.1),(.72,.02,.45),mat("d_eltern",1,.25))
+    dixi(X-3.35,4.35,.12); container(X+4.0,2.3,-.05); mischer(X-.95,3.05,.5); palette(X+.25,3.0,rz=.1); steine(X-.15,2.75,.12,4,4,5); saecke(X-3.1,2.5,5,rz=.2); lathe(None,[(.75,0),(.55,.25),(.25,.48),(.04,.56)],mat("sand"),1.3,1,n=9,loc=(X-1.9,4.5,0)); schaufel(X-1.75,4.3,.28,.25,.2); karre(X-4.1,2.2,2.7)
+    laterne(X+3.1,1.72,2.9); limb(None,(X-3.75,1.75,0),(X-3.75,1.75,2.7),.03,.03,mat("grey")); box(None,(X-3.75,1.71,2.62),(.95,.02,.24),mat("d_strasse",1,.3)); box(None,(X-3.75,1.71,2.15),(.44,.02,.44),mat("d_halt",1,.3),(0,0,0))
+    muelltonne(X+1.9,1.95,"gold",.1,.35); muelltonne(X+2.45,1.98,"blau",-.08); huetchen(X-2.3,1.0); huetchen(X+2.55,.4,.3); huetchen(X+1.75,-.75,1.2,um=True); warnbake(X-2.95,.75,.15); box(None,(X-6.4,4.4,.6),(3.0,.5,1.2),mat("d_hecke",1),us=.8); baum(X-6.0,5.6,4.6,4); baum(X+5.6,6.2,5.0,8); baum(X+2.3,12,5.4,11)
+    katze(X+2.47,1.95,1.03,.3); kasten(X+1.15,1.72,.05,.3); kasten(X+1.13,1.70,.33,.15); becher(X+1.1,1.60,.61); flasche(X+.75,1.5,.09,pi/2,rz=.7)
+    limb(None,(X-8,7,6.2),(X+8,6.2,6.6),.012,.012,mat("dark")); limb(None,(X-8,7.1,6.0),(X+8,6.3,6.4),.012,.012,mat("dark"))
+    streu(X,-2.4,3.0,3.6,58,["blatt","blatt","kippe","stein","zettel","schnee","brett"],4)
+def kabine(X):   # Blick von vorn durch die Scheibe; Fahrer sitzt im Bild rechts
+    w=mat("white"); dk=mat("dark"); da=mat("d_dash",1); hi=mat("d_autohimmel",1)
+    box(None,(X,1.05,1.3),(2.5,.06,2.0),mat("d_blech",1),us=1.3); box(None,(X,.2,1.98),(2.3,1.9,.05),hi,us=.8); box(None,(X,9,2.2),(12,.1,12),mat("d_himmel",1,.8))
+    for x_ in(-.66,0,.62): box(None,(X+x_,.42,1.02),(.56 if x_ else .44,.22,1.0),mat("d_sitz",1),(-.12,0,0),us=.6); box(None,(X+x_,.52,1.62),(.30,.14,.24),mat("d_sitz",1),us=.5)
+    # Saeulen, Scheibenrahmen, Dachkante, Haube, Wischer
+    for q in(-1,1): limb(None,(X+q*1.22,-.95,1.02),(X+q*1.04,-.45,2.0),.05,.05,w); box(None,(X+q*1.16,.1,.90),(.08,1.7,.50),da,us=.6); limb(None,(X+q*1.12,.45,1.1),(X+q*1.08,.45,2.0),.06,.06,w); box(None,(X+q*1.50,-.55,1.28),(.26,.12,.36),dk); box(None,(X+q*1.50,-.615,1.28),(.20,.01,.29),mat("luft"))
+    box(None,(X,-.48,2.06),(2.35,.22,.12),mat("d_dachkante",1)); box(None,(X,-.99,.97),(2.5,.10,.08),dk); box(None,(X,-1.35,.80),(2.45,.75,.22),mat("d_haube",1),(.16,0,0)); box(None,(X,-1.74,.62),(1.7,.02,.24),dk); [box(None,(X,-1.755,.56+.05*i),(1.66,.02,.014),mat("grey")) for i in range(4)]; box(None,(X,-1.77,.64),(.62,.02,.15),mat("d_marke",1,.2)); [box(None,(X+q*1.05,-1.74,.64),(.34,.04,.22),mat("gold",1,.9)) for q in(-1,1)]; box(None,(X,-1.80,.40),(2.5,.16,.20),dk); box(None,(X,-1.89,.40),(.52,.01,.12),mat("d_kenn",1,.2)); [limb(None,(X+x_,-1.02,1.01),(X+x_+.66,-.93,1.15),.014,.010,dk) for x_ in(-.95,.12)]; [limb(None,(X+x_+.2,-1.00,1.035),(X+x_+1.0,-.95,1.06),.008,.008,dk) for x_ in(-.95,.12)]
+    for i_,(y_,m_) in enumerate(((-.35,"orange"),(-.18,"orange"),(.0,"oak"),(.2,"grey"))): limb(None,(X-1.0+.45*i_,-.62,2.27),(X-.9+.45*i_,1.2,2.27),.06,.06,mat(m_))
+    limb(None,(X-1.1,-.40,2.18),(X+1.1,-.40,2.18),.02,.02,dk); lathe(None,[(.07,0),(.11,.03),(.09,.17),(.03,.2)],mat("orange",1,1.4),n=8,loc=(X+.95,-.35,2.13))
+    # Armaturenbrett voller Kram
+    box(None,(X,-.72,1.00),(2.3,.46,.08),da,us=.5); box(None,(X,-.50,.80),(2.3,.10,.40),da,us=.5); R_=random.Random(8)
+    lathe(None,[(.0,-.0)]+[(.19,-.015),(.205,0),(.19,.015)],dk,n=8,loc=(X+.62,-.42,1.02),rot=(-1.05,0,0),cap=False); box(None,(X+.62,-.42,1.02),(.34,.03,.05),dk,(-1.05+pi/2,0,0)); lathe(None,[(.05,-.02),(.05,.02)],mat("grey"),n=8,loc=(X+.62,-.43,1.02),rot=(-1.05,0,0))
+    becher(X-.18,-.72,1.04,s=1.25); becher(X-.05,-.66,1.04,s=1.25); becher(X+.93,-.76,1.04,s=1.2); box(None,(X-.62,-.74,1.06),(.38,.26,.03),mat("zeitung"),(0,0,.25)); box(None,(X-.58,-.72,1.09),(.28,.20,.02),mat("d_plan",1),(0,0,-.2)); box(None,(X-.90,-.68,1.13),(.16,.13,.18),mat("karton"),(0,0,.3)); [lathe(None,[(.045,-.02),(.055,.0),(.03,.03)],mat("brot"),n=7,loc=(X-.90+.05*i,-.68,1.23+.01*i)) for i in(-1,1)]
+    limb(None,(X+.18,-.82,1.06),(X+.44,-.70,1.06),.012,.012,mat("gold")); box(None,(X+.30,-.84,1.055),(.34,.03,.018),mat("gold"),(0,0,-.1)); flasche(X+.12,-.60,1.08,pi/2,rz=.9); box(None,(X+.28,-.66,1.08),(.10,.07,.08),mat("red")); [limb(None,(X+.25+.02*i,-.66,1.10),(X+.25+.02*i,-.66,1.17),.006,.006,mat("white")) for i in range(4)]; [lathe(None,[(.016,0),(.014,.012)],mat("gold"),n=6,loc=(X+R_.uniform(-.4,1.0),R_.uniform(-.88,-.55),1.04)) for _ in range(12)]
+    e=ding(None,(X+.02,-.82,1.04),-.3,1.25); lathe(e,[(.05,0),(.06,.05),(.04,.09)],mat("oak"),.8,1.4,n=8); [box(e,(q*.035,-.06,.015),(.025,.05,.03),mat("oak")) for q in(-1,1)]   # Wackeldackel-Koerper
+    # Spiegel, Sonnenblende mit Zetteln, Foto, Lichterkette-Rest, Werkzeug an der Trennwand
+    box(None,(X+.05,-.50,1.90),(.34,.04,.11),dk); [box(None,(X+x_,-.40,1.93),(.60,.03,.16),hi,(.5,0,0),us=.5) for x_ in(-.62,.68)]; box(None,(X-.72,-.44,1.91),(.15,.01,.12),mat("zeitung"),(.5,.1,0)); box(None,(X+.80,-.44,1.91),(.14,.01,.14),mat("d_kalender"),(.5,-.1,0))
+    for i,(x_,z_) in enumerate(((-.34,1.75),(.30,1.78))): limb(None,(X+x_,1.0,z_),(X+x_,1.0,z_-.45),.018,.018,mat("oak")); box(None,(X+x_,.99,z_-.47),(.20,.06,.07),mat("chrom"))
+    box(None,(X-.34,1.0,1.28),(.10,.03,.10),mat("red")); box(None,(X+1.02,.98,1.62),(.26,.02,.17),mat("d_eltern",1,.2)); [limb(None,(X-.98+.03*i,.98,1.85),(X-1.02+.03*i,.96,1.30-.1*(i%2)),.012,.012,mat(["red","blau","gruen","orange"][i])) for i in range(4)]
+    hausreihe(X-4.2,6.5,3.6,4.2,"d_haus2",.1); hausreihe(X+4.3,6.5,3.6,4.4,"d_haus4",-.1); baum(X+2.4,4.5,3.4,5); baum(X-2.6,5.0,3.0,9)
+    R_=random.Random(2); [lathe(None,[(.002,-.009),(.005,0),(.002,.006)],mat("luft"),n=5,loc=(X+x_,-.93+.5*(z_-1.05)/.95,z_)) for x_,z_ in((R_.uniform(-1.05,1.05),R_.uniform(1.15,1.95)) for _ in range(34))]   # Tropfen auf der Scheibe
+def innen(X):
+    b=mat("d_beton",1); z=mat("d_ziegel",1); o_=mat("oak",1)
+    box(None,(X,1.4,-.05),(7,9.0,.1),mat("g_estrich",1),us=1.8); box(None,(X,1.4,3.02),(7,9,.12),b,us=1.6); box(None,(X-2.15,1.0,1.5),(.16,8,3),mat("d_wand",1),us=3.0)
+    # Rueckwand mit Fensterloch links, Durchgang rechts
+    for x_,w_,z_,h_ in((-1.90,.50,1.5,3.0),(-1.05,1.2,.45,.9),(-1.05,1.2,2.70,.64),(.10,1.1,1.5,3.0),(1.15,1.0,2.62,.76),(2.1,.9,1.5,3.0)): box(None,(X+x_,2.9,z_),(w_,.28,h_),z,us=1.0)
+    box(None,(X-1.05,2.86,2.33),(1.5,.34,.16),b,us=.9); box(None,(X+1.15,2.86,2.18),(1.3,.34,.16),b,us=.9); box(None,(X-1.05,2.82,.93),(1.3,.40,.06),b,us=.8); box(None,(X+2.45,1.0,1.5),(.16,8,3),z,us=1.1)
+    for i in range(3): limb(None,(X-.05+1.1*i*.35,2.3,0),(X-.05+1.1*i*.35,2.3,0),.01,.01,b)
+    for x_,y_ in((-.35,1.9),(1.95,1.2)): limb(None,(X+x_,y_,0),(X+x_,y_,1.7),.045,.045,mat("red")); limb(None,(X+x_,y_,1.6),(X+x_,y_,2.94),.033,.033,mat("chrom")); box(None,(X+x_,y_,2.95),(.22,.22,.03),mat("red")); box(None,(X+x_,y_,.01),(.22,.22,.03),mat("red"))   # Deckenstuetzen
+    # hinterer Raum und draussen
+    box(None,(X+1.3,6.2,1.5),(3.2,.2,3),mat("d_putz",1),us=2); box(None,(X+2.9,4.8,1.5),(.2,3.4,3),mat("d_putz",1),us=2); box(None,(X,13,3.4),(26,.1,10),mat("d_himmel",1,1.0)); box(None,(X-1.2,8,-.1),(9,9,.1),mat("d_matsch",1),us=2.5)
+    hausreihe(X-2.8,10.6,4.2,3.6,"d_haus1",.1); baum(X-1.2,6.6,3.6,3); geruest(X-3.4,4.2,3.0,1,.6); dixi(X-1.95,7.2,.25)
+    eimer(X+1.5,4.6,"white","white",1.1); [limb(None,(X+.95+q*.18,5.2,0),(X+.95+q*.14,5.6,2.2),.03,.03,o_) for q in(-1,1)]; [box(None,(X+.95,5.22+.06*i,.3+.32*i),(.34,.04,.05),o_) for i in range(6)]; al_lampe(X+2.0,4.6)
+    # Technik: Rohre, Kabel, Schlitze, Sicherungskasten
+    for i,(m_,r_) in enumerate((("orange",.055),("chrom",.025),("chrom",.025),("blau",.022))): rohr(None,[(X-2.02,-.6,2.55-.12*i),(X-2.02,2.60-.05*i,2.55-.12*i),(X+.30+.06*i,2.66-.03*i,2.55-.12*i),(X+.30+.06*i,2.66-.03*i,.02)],r_,mat(m_))
+    box(None,(X+.02,2.72,1.62),(.46,.12,.62),mat("grey")); box(None,(X+.02,2.65,1.62),(.38,.02,.52),mat("dark")); [box(None,(X-.12+.048*(i%7),2.635,1.74-.16*(i//7)),(.036,.03,.08),mat(["white","blau","white","red"][i%4],1,.2)) for i in range(14)]; R_=random.Random(6)
+    for i,m_ in enumerate(["red","blau","gold","gruen","red","dark","orange","white"]):
+        p=[(X-.15+.05*i,2.64,1.36)]; [p.append((p[-1][0]+R_.uniform(-.13,.13),2.60-.07*j,p[-1][2]-R_.uniform(.14,.34))) for j in range(4)]; rohr(None,p,.011,mat(m_))
+    for i,(x_,y_,l_) in enumerate(((-.9,.9,.75),(.55,1.4,.55),(1.5,.5,.8))): rohr(None,[(X+x_,y_,2.96),(X+x_+.03,y_,2.96-l_*.6),(X+x_-.02,y_,2.96-l_)],.010,mat("dark")); [limb(None,(X+x_-.02,y_,2.96-l_),(X+x_-.02+q*.05,y_-.02,2.88-l_),.007,.007,mat(c_)) for q,c_ in((-1,"blau"),(0,"gold"),(1,"red"))]
+    rohr(None,[(X+.55,1.4,2.41),(X+.55,1.4,2.34)],.02,mat("dark")); lathe(None,[(.02,-.05),(.05,0),(.03,.05)],mat("white",1,5),n=8,loc=(X+.55,1.4,2.28))
+    # Zettelwand, Plan, Kalender, Radio, Werkbank
+    box(None,(X+.02,2.64,2.16),(.50,.012,.28),mat("d_eltern",1,.25),(0,.04,0)); box(None,(X-1.72,2.74,1.72),(.34,.012,.44),mat("d_kalender",1,.25),(0,-.05,0)); [box(None,(X-.33+.04*q,2.74,1.55-.16*q),(.12,.01,.13),mat(m_),(0,.1*q,0)) for q,m_ in enumerate(("gold","rosa","tuerkis"))]
+    box(None,(X-1.10,1.95,.84),(1.15,.62,.06),o_,us=.5); [limb(None,(X-1.10+a*.48,1.95+c_*.22,0),(X-1.10+a*.42,1.95+c_*.18,.82),.03,.03,o_) for a in(-1,1) for c_ in(-1,1)]; box(None,(X-1.25,1.86,.885),(.54,.42,.012),mat("d_plan",1,.2),(0,0,.12)); becher(X-.72,1.80,.87,s=1.2); becher(X-.82,1.96,.87,s=1.2); flasche(X-.62,2.05,.87); box(None,(X-1.58,2.08,1.0),(.30,.13,.22),mat("red")); [lathe(None,[(.05,-.01),(.05,.01)],mat("dark"),n=8,loc=(X-1.58+q*.085,2.00,.98),rot=(pi/2,0,0)) for q in(-1,1)]; limb(None,(X-1.46,2.08,1.1),(X-1.36,2.08,1.42),.006,.004,mat("chrom")); box(None,(X-.98,1.80,.90),(.20,.09,.05),mat("brot")); box(None,(X-.60,1.78,.90),(.07,.16,.05),mat("orange")); schaufel(X-.42,2.52,0,-.10,.04)
+    lathe(None,[(.28,-.16),(.28,-.13),(.11,-.13),(.11,.13),(.28,.13),(.28,.16)],o_,n=12,loc=(X+.72,1.95,.28),rot=(pi/2,0,.3)); lathe(None,[(.19,-.12),(.19,.12)],mat("orange"),n=12,loc=(X+.72,1.95,.28),rot=(pi/2,0,.3))   # Kabeltrommel
+    palette(X+1.75,2.0,rz=.1,w=.9,t=.7); saecke(X+1.75,2.0,6,.12); steine(X-1.95,.55,0,3,2,4); eimer(X-1.32,.62,"dark","estr"); eimer(X-1.02,.86,"white","dark",.8); huetchen(X+1.55,1.2,um=True,rz=.5,s=.8); karre(X+.95,3.9,-1.9); kasten(X-1.62,1.15,0,.2); katze(X+1.75,1.95,.93,.5,"orange"); box(None,(X+.95,2.45,.02),(1.1,.35,.03),o_,us=.5)
+    rohr(None,[(X+.55,1.9,.03),(X+.2,1.3,.02),(X+.5,.7,.02),(X-.1,.3,.02),(X-.6,.5,.02),(X-.9,1.4,.02)],.016,mat("orange"))
+    streu(X,-.9,2.5,1.9,46,["nagel","stein","brett","kippe","zettel","stein"],7)
+def al_lampe(x,y): limb(None,(x,y,0),(x,y,1.5),.02,.02,mat("chrom")); [limb(None,(x,y,.5),(x+.35*cos(a),y+.35*sin(a),0),.015,.015,mat("chrom")) for a in(0,2.1,4.2)]; box(None,(x,y-.03,1.58),(.34,.10,.24),mat("gold")); box(None,(x,y-.09,1.58),(.28,.02,.18),mat("white",1,4))

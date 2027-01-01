@@ -35,3 +35,27 @@ Die Kurwa-Kasse (41 s, 1. Januar): Schlag im ersten Bild, Regel steht sofort als
 - [ ] am Ende ein Grund zum Folgen
 - [ ] auf der Auswahlseite für Szene 1 drei verschiedene Einstiege
 - [ ] vor dem Render mit film/erster_satz_pruefen.py nachsehen, ob das erste Wort vollständig zu hören ist
+
+## Umgebung: gelernt aus einem Vorbild-Video (1. Januar 2027)
+Beobachtet an einem fremden Handwerker-Reel im Konsolenspiel-Look (rund 107 s, 29 Schnitte, 14.900 Likes, 4.316 Mal geteilt). Nur die Machart übernehmen, keine Figuren, Sprüche, Namen oder Requisiten.
+
+- **Mehrere echte Orte** statt einer Wand: Fahrerkabine, Kreuzung, Garten, Haustür, Wohnzimmer. Drinnen und draußen wechseln, man sieht von einem Raum in den nächsten.
+- **Drei Ebenen in jedem Bild:** vorne etwas Angeschnittenes, in der Mitte die Figuren, hinten Häuser, Bäume oder ein weiterer Raum.
+- **Der Boden erzählt mit:** Risse, Schmutz, Pfützen, Kleinkram. Keine leere graue Fläche.
+- **Dinge, die Leute kennen:** Firmenwagen mit Aufschrift, vollgemülltes Armaturenbrett, Kasten, Kaffeebecher. Kleine Gags zum Entdecken.
+- **Gemusterte Oberflächen** auf Kleidung, Putz und Himmelstoff. Grobe Pixel bleiben, aber man erkennt das Material.
+- **Kamera wechselt:** von oben auf die Straße, von hinten über die Schulter, nah auf Hände und Werkzeug, Fahrt am Rohr entlang. Etwa alle 3 bis 4 Sekunden ein Schnitt.
+- **Ruhiges Licht, das zum Wetter passt.** Warmes Licht drinnen, kühles draußen.
+- **Figuren tun etwas:** hämmern, tragen, gehen, sich bücken. Auch im Hintergrund.
+
+### Prüfliste für die Umgebung (gilt für alle Reels, auch Pütz & Sohn)
+- [ ] mindestens 3 verschiedene Orte oder Blickrichtungen pro Reel
+- [ ] in jeder Einstellung Vordergrund, Mitte und Hintergrund
+- [ ] auch bei der Nahaufnahme ist hinter dem Kopf etwas los
+- [ ] Boden mit Spuren und Kleinkram
+- [ ] 2 bis 3 versteckte Gags (Schild, Zettel, Nachbarin am Fenster), Schrift groß genug fürs Handy
+- [ ] im Hintergrund bewegt sich etwas
+- [ ] Köpfe frei: nichts hängt vor dem Gesicht
+- [ ] sieht weiter wie ein 90er-Konsolenspiel aus
+
+Werkzeug dafür: `film/umwelt.py` (Orte `strasse`, `kabine`, `innen` und einzelne Requisiten), Texturen aus `film/kulissen14.py`, Kameras in `film/anim14.py`. Ein Bild mit 540 x 960 rechnet rund 8 s.
