@@ -558,3 +558,5 @@ Neue Figuren: **Pfarrer** (60, geduldig), **Braut** (30, aus Köln, resolut), **
 - B: Marlies: „Dichtung: zwei Euro. Jode Rat: zweihundert.“
 
 Stimmenproben Folge 6 (ElevenLabs): Pfarrer 1 `LTo9oDjTW1FdEgMfiXWQ`, 2 `xnSx1kqbdexKyZjk3726`, 3 `VHYWoxffK1pFlM1dtRb0`; Braut 1 `Hd5gIq4mVkoFXV4qmsRZ`, 2 `oZ93adalcGPeqhpETMt5`, 3 `zvyy63RNSf5TkjmNRMDJ`; Bräutigam 1 `KJGvwDt0zADAAvDmMQEN`, 2 `haNMapediI2iaNrQouti`, 3 `obyuvMAc6jLqllEAMDlv`.
+
+Termin Folge 5: neue Fassung im dichten Look ersetzt die alte, TikTok Sa 2.1.2027, 18 Uhr (statt So 3.1.), vom Nutzer bestätigt am 1.1.
