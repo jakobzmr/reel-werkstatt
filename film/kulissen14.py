@@ -114,3 +114,22 @@ im=Image.new("RGB",(512,32),(222,222,218)); d=ImageDraw.Draw(im); d.rectangle((0
 schild("d_marke",(200,48),[(100,25,"MURKS",34,W_)],Bl,W_,3); schild("d_kenn",(208,48),[(104,25,"K:UR 404",32,K)],W_,K,3)
 
 x=grund((96,112,136),64,64,3); d=ImageDraw.Draw(x); d.ellipse((14,20,40,30),fill=(150,168,190)); d.line((6,46,50,42),fill=(128,146,170),width=2); sp(x,"d_pfuetze")
+# ---- Baumarkt ----
+im=grund((206,204,198),g=4,fl=((60,20),)); d=ImageDraw.Draw(im); [d.line((x,0,x,256),fill=(170,168,162),width=2) for x in range(0,257,64)]; [d.line((0,y,256,y),fill=(170,168,162),width=2) for y in range(0,257,64)]; [d.line((r.randint(0,255),r.randint(0,255),r.randint(0,255),r.randint(0,255)),fill=(186,184,178),width=2) for _ in range(6)]; d.rectangle((0,120,256,128),fill=(250,210,40)); sp(im,"d_marktboden")
+im=Image.new("RGB",(512,256),(70,74,82)); d=ImageDraw.Draw(im)
+for e_ in range(4):
+    y1=60+e_*64; x=4
+    while x<500:
+        w=r.choice([22,30,38,46]); h=r.randint(28,50); c=r.choice([(200,60,50),(40,110,180),(240,190,50),(70,140,80),(196,150,100),(230,230,226),(230,120,40),(120,80,150)]); t_=r.choice("kkdfr")
+        if t_=="k": d.rectangle((x,y1-h,x+w,y1),fill=c,outline=(40,40,44)); d.rectangle((x+4,y1-h*.7,x+w-4,y1-h*.35),fill=(246,246,240)); d.line((x+6,y1-h*.52,x+w-8,y1-h*.52),fill=(90,90,96),width=2)
+        elif t_=="d": [(d.rectangle((x+q,y1-h*.6,x+q+14,y1),fill=c,outline=(40,40,44)),d.rectangle((x+q+1,y1-h*.45,x+q+13,y1-h*.2),fill=(246,246,240))) for q in range(0,w-10,16)]
+        elif t_=="f": [d.rectangle((x+q,y1-h-4,x+q+4,y1),fill=(200,180,140)) for q in range(0,w,7)]
+        else: d.ellipse((x,y1-w,x+w,y1),fill=c,outline=(40,40,44)); d.ellipse((x+w*.3,y1-w*.7,x+w*.7,y1-w*.3),fill=(50,50,54))
+        x+=w+r.randint(1,7)
+    d.rectangle((0,y1,512,y1+5),fill=(240,120,30)); [(d.rectangle((q,y1-1,q+26,y1+7),fill=(252,240,90)),d.line((q+4,y1+3,q+20,y1+3),fill=(200,30,30),width=2)) for q in range(20,512,64)]
+sp(im,"d_regal")
+schild("d_gang",(256,160),[(128,46,"GANG",44,W_),(128,110,"17",70,Ge)],Ro,W_)
+im=Image.new("RGB",(256,160),Ro); d=ImageDraw.Draw(im); d.rectangle((4,4,251,155),outline=W_,width=6); d.text((128,44),"GANG",font=F(44),fill=W_,anchor="mm"); [d.rectangle(q,fill=Ge) for q in((90,76,104,136),(78,84,92,96),(122,76,172,90),(158,76,172,100),(146,98,162,120),(138,118,152,136))]; sp(im,"d_gang")   # eigene 17, weil die 7 der Pixelschrift wie eine 1 aussieht
+schild("d_angebot",(256,128),[(128,46,"ANGEBOT!",50,Ro),(128,98,"kauf es!",36,K)],Ge,Ro)
+schild("d_murkshaus",(512,128),[(256,64,"MURKS-MARKT",76,W_)],(230,110,20),W_)
+schild("d_hilfe",(256,128),[(128,42,"BERATUNG",42,W_),(128,92,"(Pause)",38,Ge)],Bl,W_)

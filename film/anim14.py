@@ -130,7 +130,7 @@ def buero():
     box(None,(X,.02,.37),(.56,.56,.74),mat("front")); box(None,(X,.0,.77),(.70,.70,.05),mat("oak",1),us=.6)   # Schreibtisch, vorn geschlossen
     lathe(None,[(.045,0),(.05,.10)],mat("red"),n=10,loc=(X-.27,-.14,.795)); box(None,(X-.08,-.10,.80),(.24,.32,.012),mat("white"),(0,0,.2)); box(None,(X+.21,.14,.83),(.20,.28,.07),mat("wurst"),(0,0,-.1)); lathe(None,[(.07,0),(.07,.02),(.012,.03),(.012,.34)],mat("dark"),n=10,loc=(X-.18,.22,.795)); lathe(None,[(.11,0),(.05,.12)],mat("red"),n=10,loc=(X-.18,.17,1.09))
 KAP={}
-EP=["heute","stein","henge","aegypt","pisa","mauer","mond","zukunft","neujahr","strasse","kabine","innen"]
+EP=["heute","stein","henge","aegypt","pisa","mauer","mond","zukunft","neujahr","strasse","kabine","innen","baumarkt"]
 def fels(x,y,s,m="stein",z=0,sd=0): R=random.Random(sd+int(x*7+y*13)); lathe(None,[(s*.75,0),(s*R.uniform(.9,1.1),s*.3),(s*.7,s*.68),(s*.25,s*.9)],mat(m,2),1,.8,n=7,loc=(x,y,z),rot=(0,0,R.uniform(0,3)),smooth=False)
 def bus(X,Y,rz=0):
     e=empty(None,(X,Y,0),rz); box(e,(0,0,.78),(2.3,.95,1.0),mat("white")); box(e,(-1.32,0,.58),(.5,.93,.62),mat("white")); box(e,(-1.19,0,.98),(.34,.88,.42),mat("win"),(0,-.35,0)); box(e,(.25,-.485,.86),(1.1,.02,.62),mat("s_krause")); box(e,(-.78,-.485,.98),(.44,.02,.36),mat("blau")); box(e,(-1.585,0,.38),(.06,.9,.14),mat("dark")); box(e,(-1.60,-.3,.55),(.03,.16,.10),mat("gold",1,1.5))
@@ -233,14 +233,128 @@ def rohbau():
 def al(loc,e,sz,c,to): l=bpy.data.lights.new("a","AREA"); l.energy=e; l.size=sz; l.color=c; o=bpy.data.objects.new("a",l); COL.objects.link(o); o.location=loc; o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat("-Z","Y").to_euler(); return o
 w=bpy.data.worlds.new("w"); SC.world=w; w.use_nodes=True; w.node_tree.nodes["Background"].inputs[0].default_value=(.75,.82,1,1); w.node_tree.nodes["Background"].inputs[1].default_value=.55
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"umwelt.py")).read())
-NEU=dict(strasse=180,kabine=200,innen=220)
+NEU=dict(strasse=180,kabine=200,innen=220,baumarkt=240)
 for n_ in sorted({q[3].get("ep") for q in TJ["shots"]}): globals()[n_](NEU[n_]) if n_ in NEU else None
 if any(q[3].get("ep") not in NEU for q in TJ["shots"]): welt(); rohbau()
 LI=al((.45,-.55,2.05),9,.5,(1,.88,.70),(.5,.75,1.4))
 SC.render.engine="CYCLES"; c=SC.cycles; c.samples=SPP; c.use_denoising=True; c.denoising_prefilter="FAST"; c.seed=1; c.max_bounces=1; c.diffuse_bounces=1; c.glossy_bounces=0; c.transmission_bounces=0; c.use_adaptive_sampling=False; c.transparent_max_bounces=6; c.caustics_reflective=False; c.caustics_refractive=False; SC.render.resolution_x=W; SC.render.resolution_y=H; SC.view_settings.view_transform="Standard"; SC.render.image_settings.file_format="PNG"; SC.render.image_settings.compression=15; SC.render.threads_mode="FIXED"; SC.render.threads=int(os.environ.get("TH",4)); SC.render.use_persistent_data=True
 BASE=set(o.name for o in bpy.data.objects); MB=set(m.name for m in bpy.data.meshes)
 ez=lambda x:max(0,min(1,x))**2*(3-2*max(0,min(1,x)))
+def haarig(h,mt,L,bw=1.):   # Bart aus kleinen Zotteln
+    RR=random.Random(5); wd=h["w"]; n_=int(26+L*150)
+    for i_ in range(n_):
+        v_=RR.random(); z_=-.088-L*v_; br=wd*.72*(1-.72*v_)*bw; x_=RR.uniform(-1,1)*br; y_=-.030-.035*(1-(x_/max(br,.01))**2)-.02*v_-max(0,L*v_-.10)*.42+RR.uniform(-.010,.010); r_=RR.uniform(.020,.031); lathe(h,[(r_*.3,-r_*1.9),(r_,-r_*.3),(r_*.9,r_*.6),(r_*.3,r_*1.1)],mat(mt),n=6,loc=(x_,y_,z_),rot=(RR.uniform(-.3,.3),x_*2,0))
+def alter(m,wer):   # 20 Jahre aelter: grauer Bart, Pflanzen auf dem Helm
+    haarig(m[2],"bartg",dict(K=.16,Z=.40)[wer]); 
+    if wer=="K":
+        h_=m[2]; [limb(h_,(-.10+.05*i_,.06,.28),(-.13+.065*i_+.02*(i_%2),.05,.40+.03*(i_%3)),.012,.003,mat("d_hecke",1)) for i_ in range(5)]; lathe(h_,[(.05,0),(.085,.05),(.06,.055)],mat("nest"),n=8,loc=(.05,.10,.30)); lathe(h_,[(.02,.04),(.03,.07),(.01,.11)],mat("gold"),n=6,loc=(.05,.10,.30))
+def tuch(m,w): box(m[1],(.30+.10*w,-.34,.80),(.16,.012,.20),mat("white"),(0,.3*w,0))
+def schrank(x,y,z,ry,rz=0): e_=ding(None,(x,y,z)); e_.rotation_euler=(0,ry,rz); box(e_,(0,0,0),(.62,.24,.72),mat("white")); box(e_,(-.155,-.125,0),(.29,.012,.66),mat("d_pfuetze")); box(e_,(.155,-.125,0),(.29,.012,.66),mat("d_pfuetze")); [box(e_,(q*.03,-.14,0),(.02,.02,.14),mat("chrom")) for q in(-1,1)]
+def verkaeufer(x,y,ru):   # laeuft weg, nur von hinten zu sehen
+    e_=ding(None,(x,y,.05*abs(sin(ru*13)))); s_=sin(ru*13); [limb(e_,(q*.10,0,.85),(q*.11,-.28*s_*q,.45),.09,.075,mat("denim")) or limb(e_,(q*.11,-.28*s_*q,.45),(q*.11,-.28*s_*q-.25*max(0,-s_*q),.07),.075,.06,mat("denim")) for q in(-1,1)]
+    lathe(e_,[(.19,.82),(.21,1.1),(.20,1.35),(.09,1.46)],mat("red"),1.05,.7,n=10); box(e_,(0,-.155,1.18),(.30,.012,.13),mat("d_hilfe",1,.3)); [limb(e_,(q*.20,0,1.36),(q*.30,.20*s_*q,1.12),.06,.05,mat("red")) or limb(e_,(q*.30,.20*s_*q,1.12),(q*.24,.20*s_*q+.2,1.28),.05,.04,mat("haut")) for q in(-1,1)]; lathe(e_,[(.06,1.44),(.115,1.55),(.12,1.68),(.06,1.79)],mat("haut"),n=9); lathe(e_,[(.125,1.60),(.13,1.72),(.06,1.82)],mat("leder"),n=9)
 EINST=dict(
+# --- Rohbau: Nahaufnahmen K, M, F, Z ---
+ik="""
+m=K_(o-.34,-.55,.14,k.get("yell",0),hz=-.10)
+if k.get("alt"): alter(m,"K"); verwildert(o)
+if k.get("sturz") is not None:
+    v_=u-k["sturz"]; fz=max(.37,1.75-5.5*max(0,v_)**2) if v_>0 else 1.75; schrank(o+.52,.25,fz,min(.35,2.2*max(0,v_)),.1)
+    if fz<=.37: [lathe(None,[(.02,-.05),(.07+.35*(v_-.5),0),(.02,.06)],mat("staub"),n=6,loc=(o+.52+.5*(v_-.45)*cos(i_)*1.2,.1,.12+.3*(v_-.45)*abs(sin(i_)))) for i_ in range(9) if v_<1.0]; q=.03*max(0,1-(v_-.5)*3); C=lambda P,Z,f:cam((P[0]+sh(q),P[1],P[2]+sh(q)),(Z[0]+sh(q),Z[1],Z[2]+sh(q)),f)
+if not k.get("alt"): Z_(o+1.22,3.75,-.3)
+eimer(o+.46,-1.25,"blau","estr",.8,.80); box(None,(o+.45,-1.22,.77),(1.2,.3,.05),mat("oak",1),(0,0,.06),us=.5)
+nh=k.get("nah",0); C((o+.02-.12*nh,-2.55+.55*nh+(.15+.2*k.get("yell",0))*p,1.46+.04*nh),(o-.14-.16*nh,-.3,1.47+.05*nh),50)
+""",
+im="""
+if k.get("boom2"): schrank(o+.42,-.30,max(.38,1.9-6*u*u) if u<.55 else .38,.25+.1*min(1,u*2),.1)
+M_(o-.10,-.50,.10,hz=.05); Z_(o+1.20,3.9,-.3); becher(o-.42,-1.28,.80,s=1.2); box(None,(o-.45,-1.25,.77),(1.0,.3,.05),mat("oak",1),(0,0,-.06),us=.5)
+C((o+.08,-2.45+(.15+.3*k.get("zoom",0))*p+(sh(.03) if k.get("boom2") and .3<u<.75 else 0),1.42),(o+.0,-.3,1.46),49)
+""",
+if_="""
+m=F_(o+.20,-.50,-.10,hz=.05); [schrank(o-.72,1.9,.38,.2)]
+if k.get("alt"): verwildert(o)
+C((o+.02,-2.30+(.12+.2*k.get("zoom",0))*p,1.30),(o+.12,-.3,1.30),48)
+""",
+iz="""
+m=Z_(o+.14,-.50,-.10,hz=.05); alter(m,"Z"); verwildert(o)
+C((o+.0,-2.30+.15*p,1.34),(o+.08,-.3,1.38),49)
+""",
+loch="""
+lathe(None,[(.95,0),(.95,.012)],mat("dark"),1,.8,n=11,loc=(o+.1,.6,.0)); [box(None,(o+.1+.92*cos(i_*.52),.6+.74*sin(i_*.52),.03),(.26,.16,.09),mat("d_beton",1),(.2*sin(i_),.2*cos(i_*2),i_*.52)) for i_ in range(12)]
+dz=-.35*ez(u/.25); e_=ding(None,(o+.05,.62,dz+.35),.35); e_.rotation_euler=(.28,.22+.02*sin(t*9),.35); lathe(e_,[(.44,-.10),(.48,0),(.44,.02)],mat("white"),n=10); limb(e_,(.0,.38,0),(.0,.38,1.25),.02,.02,mat("chrom")); rohr(e_,[(0,.38,1.25),(0,.10,1.32),(0,.02,1.26)],.018,mat("chrom")); lathe(e_,[(.09,0),(.03,.05)],mat("chrom"),n=8,loc=(0,.02,1.20)); [limb(e_,(.05*sin(i_),.02+.04*cos(i_),1.18-.25*((t*2+i_*.3)%1)),(.05*sin(i_),.02+.04*cos(i_),1.08-.25*((t*2+i_*.3)%1)),.006,.006,mat("d_pfuetze")) for i_ in range(6)]; box(e_,(.42,.0,.6),(.02,.8,1.2),mat("d_pfuetze"))
+[lathe(None,[(.02,-.05),(.10+.25*u,0),(.02,.06)],mat("staub"),n=6,loc=(o+.1+(.7+.6*u)*cos(i_),.6+(.5+.4*u)*sin(i_),.1+.25*u)) for i_ in range(8) if u<.7]
+huetchen(o-.95,.0,.2); C((o-.15+sh(.02),-2.6+.2*p,2.35+sh(.02)),(o+.05,.75,.42),48)
+""",
+alt="""
+verwildert(o); m=Z_(o+.62,1.0,-.2); alter(m,"Z"); m=kr(o-.55,1.0,.2,4,hrot=(.25,0,.1),blink=1); alter(m,"K")
+C((o+.14,-4.0+.3*p,1.75),(o+.06,1.0,1.28),54)
+""",
+# --- Strasse ---
+sk="""
+m=K_(o-.34,-2.25,.14,k.get("yell",0),hz=-.10)
+if k.get("alt"): alter(m,"K")
+if k.get("bus",1): transporter(o+1.5,.9,-1.02); 
+if k.get("bus",1) and k.get("alt"): pass
+huetchen(o+.55,-2.9,.2,s=1.1); vogel(o-.9+1.2*p,5.2,4.2,1.1,1)
+C((o+.02,-4.25+(.15+.2*k.get("yell",0))*p,1.46),(o-.14,-2,1.50),50)
+""",
+sz="""
+w_=sin(t*7); m=az(o+.10,-2.25,-.08,1,hrot=(.05+.05*tk,.10*sin(t*3),.05),jaw=j("Z",.024),blink=1 if (i%19) in(4,5) else 0); tuch(m,w_)
+[lathe(m[2],[(.003,-.014),(.010,0),(.003,.016)],mat("d_pfuetze",1,.6),n=6,loc=(q*(.045+.02*((t*1.2+q_)%1)),-.10,.10-.16*((t*1.2+q_)%1))) for q in(-1,1) for q_ in(0,.5)]
+transporter(o+1.6,1.3,-1.02); warnbake(o-.62,-2.7,.3); vogel(o+.9-1.2*p,5.2,4.2,1.1,1)
+C((o-.02,-4.1+.15*p,1.36),(o+.06,-2,1.42),50)
+""",
+sv="""
+ra=k.get("rast",0); vx=o+.5-(5.6 if not ra else 7.5)*max(0,(u-.15))**1.5; e_=transporter(vx,-.1,0)
+if k.get("voll"): ladung(e_,t*9)
+m=(kr(o+.38,-2.2,pi-.3,1,hrot=(0,0,.5*p))); z_=az(o-.42,-2.1,pi+.2,1); tuch(z_,sin(t*7))
+if k.get("alt"): alter(m,"K")
+[lathe(None,[(.02,-.06),(.08+.12*((t*2+i_*.2)%1),0),(.02,.08)],mat("staub"),n=6,loc=(vx+1.7+.9*((t*2+i_*.2)%1)+.1*i_,-.3,.15+.5*((t*2+i_*.2)%1))) for i_ in range(9)]
+if k.get("voll"): brille(None,min(o+.9,vx+1.2+.6*u),-1.0,.25+abs(.9*cos(u*5))*max(0,1-u*.6),1.2,t*6)
+C((o+.0,-5.9+.3*p,1.95),(o-.05,-.2,1.25),55)
+""",
+sr="""
+vx=o+.75+5.5*(1-ez(u/.85))**2; e_=transporter(vx,-.1,0); e_.rotation_euler=(0,.05*max(0,1-abs(u-.8)*4),0); ladung(e_,t*9)
+m=kr(o-1.0,-1.55,-.5+.0,2,hrot=(0,0,-.3)); 
+if k.get("alt"): alter(m,"K"); z_=az(o-1.55,-.9,-.6,1); alter(z_,"Z")
+[lathe(None,[(.02,-.06),(.08+.10*((t*2+i_*.2)%1),0),(.02,.08)],mat("staub"),n=6,loc=(vx+1.7+.7*((t*2+i_*.2)%1),-.3,.15+.4*((t*2+i_*.2)%1))) for i_ in range(6)]
+C((o-.10+(sh(.02) if .7<u<1 else 0),-5.9+.3*p,1.95),(o-.05,-.2,1.45),55)
+""",
+ende="""
+m=kr(o-.48,-1.9,.12,4,hrot=(.12,0,.1),jaw=j("K")); z_=Z_(o+.42,-1.8,-.1); alter(m,"K"); alter(z_,"Z"); brille(None,o+.05,-2.5,.06,1.2,pi/2,.3); vogel(o-1.2+2*p,4.5,4.0,1.1,1)
+[box(None,(o-2+((t*.5+i_*.5)%1)*4,-1.4+.2*i_,.2+.2*abs(sin(t*3+i_))),(.10,.07,.006),mat("orange"),(t*3+i_,t*2,0)) for i_ in range(5)]
+C((o+.0,-5.1+.25*p,1.75),(o,-1.5,1.42),52)
+""",
+# --- Kabine mit Marek am Steuer ---
+mk="""
+rz_=.006*sin(t*55) if k.get("motor",1) else 0
+m=M_(o+.50,-.06,-.12,hz=-.12+(.0 if not k.get("starr") else .10)); [limb(m[1],(q*.20,-.27,.16),(q*.15+.05,-.34,.22),.04,.035,mat("handM")) for q in(-1,1)] if 0 else None
+if k.get("bart"): haarig(m[2],k.get("bartm","bartb"),k["bart"])
+if k.get("voll"): palme(None,o-.10,.18,.75,1.05,t*7); flamingo(None,o-.66,-.02,.85,1.2); brille(None,o-.38,-.62,1.30,.9,0,.2); zwerg(None,o-.86,-.45,1.06,1.0); grill(None,o+.02,.50,.95,.9)
+else: box(None,(o-.62,.0,1.15),(.42,.30,.30),mat("karton"),(0,0,.15)); zwerg(None,o-.62,-.05,1.30,.7)
+if k.get("duebel"): limb(m[1],(-.30,-.42,.50),(-.30,-.44,.74),.045,.034,mat("red",1,.5)); [lathe(m[1],[(.052,-.008),(.052,.008)],mat("red",1,.4),n=6,loc=(-.30,-.425-.004*i_,.55+.05*i_)) for i_ in range(3)]
+C((o+.10+rz_,-2.75+(.15+.25*k.get("zoom",0))*p,1.60+rz_),(o+.22,0,1.46),50)
+""",
+# --- Baumarkt ---
+bm="""
+zt=k.get("zelt"); m=M_(o-(.30 if zt else .04),-.55,.08,hz=.05); wagen(o+.56,-.35,.3) if not zt else wagen(o-1.1,1.6,.2); 
+if k.get("bart"): haarig(m[2],k.get("bartm","bartb"),k["bart"])
+if k.get("zelt"): zelt(o+.45,2.5,.1); al((o+.0,1.2,.6),7+3*sin(t*13),.2,(1,.5,.15),(o+.3,2.5,.6)); [lathe(None,[(.05,0),(.06,.08),(.004,.22+.08*abs(sin(t*9+i_)))],mat("flamme",1,.8),n=6,loc=(o-.10+.05*cos(i_*2),1.45+.05*sin(i_*2),.1)) for i_ in range(4)]
+C((o+.14,-2.65+(.15+.2*k.get("zoom",0))*p,1.55),(o+.06,-.3,1.50),54)
+""",
+bt="""
+xg=-1.2+1.9*ez(u/1.1); m=mk(o-.05,xg-.45,pi,0,hrot=(0,0,.5*sin(t*3))); e_=wagen(o-.05,xg+.45,pi)
+if k.get("zelt"): zelt(o+.1,5.2,.1)
+C((o+.25,-3.3+.2*p,2.25),(o+.0,3.0,1.30),58)
+""",
+bp="""
+m=M_(o-.28,-.55,.30,hz=.30); verkaeufer(o+.42,4.2+.25*sin(t),.0); palme(None,o-.62,-.95,0,1.25,t*3); box(None,(o+.0,-1.2,.82),(1.4,.3,.05),mat("orange"))
+C((o+.10,-2.55+.25*p,1.52),(o+.06,.2,1.48),52)
+""",
+bf="""
+verkaeufer(o+.25-.1*u,2.6+5.0*u,u); [box(None,(o+.3+.25*sin(i_*2.1)*(1+u),2.4+.4*i_,.3+1.2*abs(sin(u*5+i_))*max(0,1-u)),(.16,.20,.006),mat("zeitung"),(t*5+i_,t*4,0)) for i_ in range(6)]; m=mk(o-.52,.3,pi-.3,1)
+C((o+.08+sh(.012),-1.9+.9*p,1.6+sh(.012)),(o+.1,4.0,1.62),54)
+""",
 st1="""
 trn=transporter(o+1.18,.75,-1.02,1.0)
 k_=K_(o-.34,-2.15,.10,1,hz=.10); m_=M_(o-1.20,-1.0,.45,hz=.35); z_=Z_(o-.72,5.05,.1); z_[0].location.z=1.97
@@ -325,6 +439,8 @@ def frame(t):
         for loc_,to_,e_,c_ in(((o-6,-7,8),(o,2,1),1050,(1,.90,.76)),((o+6,-5,7),(o+1,4,2),380,(.76,.86,1)),((o-1,2.5,9),(o+1,6,2),650,(1,.95,.88))): al(loc_,e_,3.,c_,to_)
     elif ep=="kabine":
         al((o-1.1,-3.0,3.0),62,1.4,(1,.95,.88),(o,.1,1.4)); al((o+1.4,-2.6,2.2),36,1.2,(.82,.90,1),(o,.1,1.3)); al((o,-3,7),420,3,(1,.95,.9),(o,6,2)); al((o,-.6,1.9),5,.5,(1,.95,.85),(o,.3,1.4))
+    elif ep=="baumarkt":
+        al((o-.9,-2.8,3.0),105,1.4,(1,.97,.90),(o,.2,1.3)); al((o+1.2,-2.0,2.4),40,1.0,(.82,.90,1),(o,.2,1.2)); [al((o,1.2+3.6*i_,3.6),95,1.2,(.95,.98,1),(o,1.4+3.6*i_,0)) for i_ in range(4)]
     elif ep=="innen":
         al((o-.9,-2.8,2.7),150,1.2,(1,.90,.74),(o,.4,1.2)); al((o+1.5,-2.0,2.4),62,1.0,(.72,.84,1),(o,.4,1.2)); al((o-1.05,3.6,2.3),110,.9,(.86,.93,1),(o-.5,1.2,.4)); al((o+1.9,4.2,1.6),85,.5,(1,.88,.6),(o+1.0,5.6,1.2)); al((o+.55,1.3,2.2),34,.3,(1,.82,.5),(o+.3,2.4,1.0)); al((o-2,6,7),900,3,(1,.95,.9),(o-2,10,2))
     elif ep=="neujahr":
@@ -402,7 +518,8 @@ def frame(t):
     def M0(x,y,rz,hz=0): return mk(x,y,rz,k.get("g",0),hrot=(.03+.06*tk,.05*tk,hz+(.14*sin(u*7) if k.get("nein") else .08*n1)),jaw=j("M",.030),blink=bl*(not k.get("rot")),anger=min(1,.3+u)*k.get("rot",0))
     def F_(x,y,rz,hz=0): return lady(x,y,rz,k.get("gf",0),hrot=(-.03+.05*tk,.04*sin(t*3),hz+.05*sin(t*2)),jaw=j("F",.024),blink=bl)
     WER=dict(K=K_,Z=Z_,M=M_,F=F_)
-    if s in("st1","ka1","in1","in2"): exec(EINST[s],{**globals(),**locals()})
+    if s=="if": s="if_"
+    if s in EINST: exec(EINST[s],{**globals(),**locals()})
     elif s=="weit":
         w_=k["wer"]; xs={1:(0,),2:(-.52,.52),3:(-.72,.02,.74)}[len(w_)]
         for c_,x_ in zip(w_,xs): m=WER[c_](o+x_,-.30-(.12 if x_ else -.15),-x_*.75,hz=-x_*.45)

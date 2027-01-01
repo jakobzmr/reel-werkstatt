@@ -162,3 +162,38 @@ def innen(X):
     rohr(None,[(X+.55,1.9,.03),(X+.2,1.3,.02),(X+.5,.7,.02),(X-.1,.3,.02),(X-.6,.5,.02),(X-.9,1.4,.02)],.016,mat("orange"))
     streu(X,-.9,2.5,1.9,46,["nagel","stein","brett","kippe","zettel","stein"],7)
 def al_lampe(x,y): limb(None,(x,y,0),(x,y,1.5),.02,.02,mat("chrom")); [limb(None,(x,y,.5),(x+.35*cos(a),y+.35*sin(a),0),.015,.015,mat("chrom")) for a in(0,2.1,4.2)]; box(None,(x,y-.03,1.58),(.34,.10,.24),mat("gold")); box(None,(x,y-.09,1.58),(.28,.02,.18),mat("white",1,4))
+# ---------- Baumarkt und Mitbringsel ----------
+def palme(e,x,y,z,s=1,w=0):
+    q=ding(e,(x,y,z),0,s); lathe(q,[(.13,0),(.17,.24)],mat("ziegel"),n=8); rohr(q,[(0,0,.2),(.03,0,.5),(.0,0,.8),(.06,0,1.05)],.035,mat("leder"))
+    for i in range(8): a=i*.785; rohr(q,[(.06,0,1.05),(.06+.22*cos(a),.22*sin(a),1.17+.02*sin(w+i)),(.06+.42*cos(a),.42*sin(a),1.02+.04*sin(w+i))],.022,mat("d_hecke")); box(q,(.06+.30*cos(a),.30*sin(a),1.12),(.34,.10,.012),mat("d_hecke"),(0,.35,a))
+def grill(e,x,y,z,s=1): q=ding(e,(x,y,z),0,s); [limb(q,(.05*cos(a),.05*sin(a),.45),(.26*cos(a),.26*sin(a),0),.014,.014,mat("chrom")) for a in(0,2.1,4.2)]; lathe(q,[(.06,.42),(.24,.52),(.27,.62)],mat("red"),n=10); lathe(q,[(.27,.63),(.22,.76),(.06,.84)],mat("red"),n=10); box(q,(0,0,.87),(.12,.03,.04),mat("dark"))
+def brille(e,x,y,z,s=1,rx=0,rz=0): q=ding(e,(x,y,z),0,s); q.rotation_euler=(rx,0,rz); [limb(q,(.15*cos(a*.785),0,.20*sin(a*.785)),(.15*cos(a*.785+.785),0,.20*sin(a*.785+.785)),.04,.04,mat("rosa")) for a in range(8)]
+def flamingo(e,x,y,z,s=1): q=ding(e,(x,y,z),0,s); lathe(q,[(.03,-.16),(.12,0),(.10,.10),(.02,.2)],mat("rosa"),n=8,rot=(0,pi/2,0),loc=(0,0,.45)); [limb(q,(d_,0,.4),(d_,0,0),.01,.01,mat("gold")) for d_ in(-.03,.05)]; rohr(q,[(-.13,0,.5),(-.22,0,.66),(-.16,0,.82),(-.22,0,.88)],.025,mat("rosa")); limb(q,(-.22,0,.88),(-.30,0,.82),.03,.006,mat("dark"))
+def zwerg(e,x,y,z,s=1): q=ding(e,(x,y,z),0,s); lathe(q,[(.11,0),(.13,.12),(.08,.24)],mat("blau"),n=8); lathe(q,[(.05,.22),(.08,.28),(.05,.36)],mat("haut"),n=8); lathe(q,[(.09,.33),(.05,.44),(.005,.58)],mat("red"),n=8); lathe(q,[(.02,.12),(.06,.2),(.05,.27)],mat("white"),n=6,loc=(0,-.06,0))
+def ladung(e,w=0):   # alles ausser dem Duebel, aufs Dach geschnallt
+    palme(e,.9,.1,1.95,1.0,w); grill(e,.05,-.25,1.92,1.0); flamingo(e,.45,-.5,1.92,1.1); brille(e,-.45,-.5,2.15,1.1,0,.2); zwerg(e,-.75,.1,1.95,1.1); box(e,(-.1,.35,2.1),(.7,.5,.35),mat("karton"),(0,0,.1)); box(e,(1.25,-.4,2.05),(.4,.4,.25),mat("karton"),(0,0,-.2)); rohr(e,[(-.1,-.72,1.75),(-.1,-.35,2.5),(-.1,.4,2.35),(-.1,.72,1.75)],.014,mat("blau"))
+def wagen(x,y,rz=0,voll=1):
+    e=ding(None,(x,y,0),rz); c=mat("chrom"); box(e,(0,0,.32),(.62,1.0,.05),mat("grey")); [limb(e,(a*.30,b*.48,.06),(a*.30,b*.48,1.0 if b<0 else .36),.016,.016,c) for a in(-1,1) for b in(-1,1)]; limb(e,(-.33,-.48,1.0),(.33,-.48,1.0),.025,.025,mat("orange")); [lathe(e,[(.05,-.02),(.05,.02)],mat("dark"),n=8,loc=(a*.28,b*.44,.05),rot=(0,pi/2,0)) for a in(-1,1) for b in(-1,1)]
+    if voll: palme(e,.12,.30,.36,1.0); grill(e,-.14,-.05,.36,1.0); box(e,(.10,-.22,.5),(.34,.30,.30),mat("karton"),(0,0,.2)); brille(e,.14,-.40,.86,.9,0,.3); flamingo(e,-.22,.38,.36,1.1)
+    return e
+def zelt(x,y,rz=0):   # in Gang 17 wohnt jemand
+    e=ding(None,(x,y,0),rz); me=bpy.data.meshes.new("z"); me.from_pydata([(-.55,-.7,0),(.55,-.7,0),(0,-.7,1.0),(-.55,.7,0),(.55,.7,0),(0,.7,1.0)],[],[(0,2,5,3),(1,4,5,2),(3,5,4)]); u=me.uv_layers.new(); [setattr(u.data[i],"uv",((i%4 in(1,2))*1.,(i//2%2)*1.)) for i in range(len(me.loops))]; obj(me,e,mat("gruen"),smooth=False); box(e,(0,.1,.06),(.6,1.0,.10),mat("blau")); box(e,(0,.45,.16),(.4,.25,.10),mat("white"))
+    for i in range(5): limb(None,(x-.55+.12*cos(i*1.25),y-1.05+.12*sin(i*1.25),.02),(x-.55,y-1.05,.20),.02,.015,mat("oak"))
+    rohr(None,[(x-1.15,y+.3,2.05),(x,y+.3,1.85),(x+1.15,y+.3,2.05)],.01,mat("white")); [box(None,(x-.6+.4*i,y+.3,1.72-.02*abs(i-1.5)),(.24,.012,.28),mat(m_)) for i,m_ in enumerate(("red","white","blau","gold"))]
+def baumarkt(X):
+    rg=mat("d_regal",1,.10); box(None,(X,5,-.05),(8,18,.1),mat("d_marktboden",1),us=1.6); box(None,(X,5,3.9),(8,18,.1),mat("d_blech",1),us=2); box(None,(X,13.5,2),(8,.1,4),mat("d_ziegel",1),us=1.4); box(None,(X,13.4,2.9),(3.6,.06,.9),mat("d_murkshaus",1,.4))
+    for q in(-1,1):
+        for j in range(5): y=-1.6+2.9*j; box(None,(X+q*1.75,y+1.4,1.35),(.60,2.8,2.7),rg); [box(None,(X+q*1.44,y+.0,1.4),(.07,.07,2.8),mat("orange")) ]; [box(None,(X+q*1.60+(-q)*.02,y+.5+.62*i,2.86),(.5,.5,.34+.1*(i%3)),mat(["karton","blau","karton","red"][(i+j)%4]),(0,0,.1*i)) for i in range(4)]
+        for j in range(4): y=-.9+2.2*j; [lathe(None,[(.09,0),(.10,.20),(.09,.22)],mat(["white","gold","tuerkis","red"][(i+j)%4]),n=8,loc=(X+q*1.36,y+.24*i,0.02 if i%2 else .02)) for i in range(4)]
+        for j in range(3): box(None,(X+q*1.40,.9+3.1*j,1.95),(.02,.64,.34),mat("d_angebot",1,.35))
+    for j in range(6): box(None,(X,-1.0+2.4*j,3.78),(1.5,.24,.06),mat("white",1,3)); [limb(None,(X+q*.8,-1+2.4*j,3.8),(X+q*.8,-1+2.4*j,3.7),.01,.01,mat("dark")) for q in(-1,1)]
+    box(None,(X+.0,2.9,2.95),(1.1,.05,.68),mat("d_gang",1,.35)); [limb(None,(X+q*.45,2.9,3.3),(X+q*.45,2.9,3.85),.01,.01,mat("dark")) for q in(-1,1)]; box(None,(X-.75,7.5,2.75),(1.0,.05,.5),mat("d_hilfe",1,.35)); [limb(None,(X-.75+q*.4,7.5,3.0),(X-.75+q*.4,7.5,3.85),.01,.01,mat("dark")) for q in(-1,1)]
+    palette(X+.85,6.2,rz=.1); saecke(X+.85,6.2,7,.12); huetchen(X-.95,2.1); streu(X,-1,7,1.0,16,["zettel","nagel","brett"],3)
+    box(None,(X+1.1,1.6,.22),(.3,.4,.44),mat("karton"),(0,0,.3)); box(None,(X+1.1,1.6,.52),(.24,.3,.16),mat("karton"),(0,0,-.2)); zwerg(None,X-1.15,1.2,0,1.2); zwerg(None,X-1.2,1.6,0,1.2)
+def verwildert(X):   # 20 Jahre spaeter: Pflanzen und Spinnweben im Rohbau
+    R_=random.Random(12); h=mat("d_hecke",1)
+    for i in range(26): x,y=X+R_.uniform(-1.8,1.9),R_.uniform(.2,2.6); [limb(None,(x,y,0),(x+R_.uniform(-.12,.12),y,R_.uniform(.14,.42)),.014,.003,h) for _ in range(4)]
+    for x0 in(-1.55,-.55,.45,1.85):
+        p=[(X+x0,2.70,3.0)]; [p.append((p[-1][0]+R_.uniform(-.16,.16),2.66,p[-1][2]-.32)) for _ in range(R_.randint(4,8))]; rohr(None,p,.016,h); [box(None,(a+R_.uniform(-.12,.12),2.62,c+R_.uniform(-.1,.1)),(.13,.02,.10),mat("d_hecke",1,.6),(0,R_.uniform(0,3),0)) for a,b,c in p for _ in range(3)]
+    baum(X+1.45,.95,2.2,6); [lathe(None,[(.04,-.10),(.20,-.02),(.16,.12),(.03,.2)],h,n=7,loc=(X+1.45+R_.uniform(-.4,.4),.95+R_.uniform(-.3,.3),1.75+R_.uniform(-.3,.5))) for _ in range(9)]
+    for a,b in(((-2.0,.9,2.9),1),((1.0,2.6,2.9),-1)): [limb(None,(X+a[0],a[1],a[2]),(X+a[0]+b*.75*cos(k*.3),a[1],a[2]-.75*sin(k*.3)),.004,.004,mat("white")) for k in range(6)]; [limb(None,(X+a[0]+b*r_*cos(k*.3),a[1],a[2]-r_*sin(k*.3)),(X+a[0]+b*r_*cos(k*.3+.3),a[1],a[2]-r_*sin(k*.3+.3)),.004,.004,mat("white")) for k in range(5) for r_ in(.25,.48,.68)]
