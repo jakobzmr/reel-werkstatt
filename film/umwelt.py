@@ -59,16 +59,45 @@ def bauzaun(x,y,n,rz=0,pl=(),lam=None):
         x0=i*1.75; rohr(e,[(x0,0,.15),(x0,0,1.75),(x0+1.68,0,1.75),(x0+1.68,0,.15),(x0,0,.15)],.02,s); box(e,(x0+.84,0,.95),(1.66,.002,1.58),g)
         box(e,(x0-.02,0,.06),(.24,.62,.12),mat("d_beton",1),us=.6)
         if i in pl: box(e,(x0+.84,-.03,1.12),(1.56,.01,.62),mat("d_plane",1,.18))
-def transporter(x,y,rz=0,s=1,offen=True):   # Front nach -x
-    e=ding(None,(x,y,0),rz,s); w=mat("white"); L_=3.0; B=1.45
-    box(e,(.35,0,1.02),(2.3,B,1.42),w); box(e,(.35,-B/2-.006,1.02),(2.3,.012,1.40),mat("d_busseite",1,.10)); box(e,(.35,B/2+.006,1.02),(2.3,.012,1.40),mat("d_busseite",1,.1)); box(e,(1.508,0,1.02),(.012,B,1.40),mat("d_busheck",1,.10))
-    box(e,(-1.20,0,.66),(.86,B,.70),w); box(e,(-1.02,0,1.34),(.78,B*.94,.72),w); box(e,(-1.42,0,1.30),(.03,B*.88,.66),mat("win"),(0,.42,0)); [box(e,(-.98,q*(B*.47+.008),1.38),(.56,.014,.46),mat("win")) for q in(-1,1)]; box(e,(-1.645,0,.64),(.03,.80,.22),mat("dark")); box(e,(-1.66,0,.40),(.10,B,.20),mat("dark")); [box(e,(-1.645,q*.56,.72),(.04,.24,.20),mat("gold",1,1.0)) for q in(-1,1)]; [box(e,(-1.33,q*(B/2+.12),1.24),(.08,.16,.26),mat("dark")) for q in(-1,1)]; box(e,(1.55,0,.33),(.08,B,.14),mat("dark")); box(e,(-.05,-B/2-.012,.30),(2.0,.02,.08),mat("dark"))
-    for X_ in(-1.05,.95):
-        for q in(-1,1): lathe(e,[(.12,-.10),(.30,-.095),(.30,.095),(.12,.10)],mat("dark"),n=12,loc=(X_,q*(B/2-.06),.30),rot=(pi/2,0,0)); lathe(e,[(.16,-.11),(.16,.11)],mat("grey"),n=8,loc=(X_,q*(B/2-.06),.30),rot=(pi/2,0,0)); lathe(e,[(.05,-.12),(.05,.12)],mat("chrom"),n=6,loc=(X_,q*(B/2-.06),.30),rot=(pi/2,0,0)); box(e,(X_,q*(B/2+.002),.52),(.70,.02,.26),mat("dark"))
-    for X_ in(-.5,.35,1.2): limb(e,(X_,-.68,1.82),(X_,.68,1.82),.02,.02,mat("dark")); [limb(e,(X_,q*.66,1.72),(X_,q*.66,1.84),.02,.02,mat("dark")) for q in(-1,1)]
-    for q in(-.50,-.18): limb(e,(-1.1,q,1.88),(1.55,q,1.88),.022,.022,mat("oak"))
-    for i in range(9): limb(e,(-1.0+.3*i,-.50,1.88),(-1.0+.3*i,-.18,1.88),.014,.014,mat("oak"))
-    [limb(e,(-.9,.10+.10*i,1.89),(1.75+.1*(i%2),.10+.10*i,1.89),.045,.045,mat(["orange","grey","orange","chrom"][i])) for i in range(4)]; box(e,(1.80,.15,1.80),(.02,.10,.16),mat("red",1,.5)); lathe(e,[(.05,0),(.085,.02),(.07,.13),(.03,.15)],mat("orange",1,1.2),n=8,loc=(-.95,0,1.72)); return e
+def flaeche(par,P,N,uv,m,name="f"):   # Gitterflaeche: P Punkte, N Vierecke, uv je Punkt
+    me=bpy.data.meshes.new(name); me.from_pydata(P,[],N); l=me.uv_layers.new()
+    for i,lo in enumerate(me.loops): l.data[i].uv=uv[lo.vertex_index]
+    return obj(me,par,m,smooth=False)
+def karosse(e,rad=0):   # Peugeot Partner 2006: gewoelbter Kasten aus Laengsschnitt und Breitenverlauf
+    PR=[(-1.84,.26),(-1.90,.34),(-1.91,.52),(-1.88,.645),(-1.83,.665),(-1.79,.80),(-1.70,.90),(-1.42,1.00),(-1.13,1.07),(-.86,1.34),(-.62,1.575),(-.42,1.645),(.0,1.685),(.7,1.69),(1.3,1.665),(1.52,1.60),(1.60,1.30),(1.645,.95),(1.66,.58),(1.70,.55),(1.70,.36),(1.64,.26)]
+    W=lambda z:.74-.02*max(0,(.5-z)/.3) if z<.95 else .74-.115*((z-.95)/.74)**1.25
+    def pu(x,z,t):   # t -1..1 quer
+        a=abs(t); f=max(0,min(1,(-1.25-x)/.6)); h=max(0,(x-1.3)/.4); return (x+.27*f*a**3+.07*h*a**4,t*W(z),z-(.05*a**6 if z>1.5 else .05*a**4*f if z>.7 else 0))
+    T=[-1,-.94,-.8,-.5,-.17,.17,.5,.8,.94,1]; n=len(T)
+    def streifen(i0,i1,m,uvf):
+        P=[];U=[]
+        for i in range(i0,i1+1):
+            for t in T: p=pu(*PR[i],t); P.append(p); U.append(uvf(p,(i-i0)/(i1-i0),t))
+        flaeche(e,P,[(r*n+c,r*n+c+1,(r+1)*n+c+1,(r+1)*n+c) for r in range(i1-i0) for c in range(n-1)],U,m)
+    yz=lambda z0,z1:(lambda p,s,t:(.5+p[1]/1.5,(p[2]-z0)/(z1-z0)))
+    streifen(0,6,mat("p_front",1,.08),lambda p,s,t:(.5-p[1]/1.5,(p[2]-.20)/.82)); streifen(6,8,mat("p_haube",1,.08),lambda p,s,t:(.5-t*.5,s)); streifen(8,10,mat("p_scheibe",1,.12),lambda p,s,t:(.5-t*.5,s)); streifen(10,15,mat("p_lack",1,.05),lambda p,s,t:(.5+t*.5,s*2)); streifen(15,21,mat("p_heck",1,.08),lambda p,s,t:(.5+p[1]/1.5,(p[2]-.20)/1.56))
+    for q in(-1,1):
+        K_=[pu(*PR[i],q) for i in range(1,21)]; K_=[p for i,p in enumerate(K_) if i==0 or p[0]>max(r[0] for r in K_[:i])+.004]; P=[];U=[];L_=8
+        for x,_,zt in K_:
+            zs=[.26,.26+(min(zt,.95)-.26)*.5,min(zt,.95)]; zs+=[zs[2]+(zt-zs[2])*k_/5 for k_ in range(1,6)]
+            for z in zs: P.append((x,q*(W(z)+.0),z)); U.append(((x+1.92)/3.64,(z-.20)/1.56))
+        flaeche(e,P,[(r*L_+c,(r+1)*L_+c,(r+1)*L_+c+1,r*L_+c+1) for r in range(len(K_)-1) for c in range(L_-1)],U,mat("p_seite" if q<0 else "p_seite2",1,.10))
+        # Scheinwerfer, Spiegel, Raeder
+        au=lambda x,z,t,d_=.012:(lambda p:(p[0]-d_,p[1]+q*d_*.6,p[2]+d_*.4))(pu(x,z,t)); RZ=[(-1.835,.668,.50,.97),(-1.79,.80,.52,.975),(-1.70,.90,.60,.98),(-1.52,.968,.80,.985)]; H=[]; HU=[]
+        for i_,(x_,z_,ta,tb) in enumerate(RZ):
+            for c_ in range(6): H.append(au(x_,z_,q*(ta+(tb-ta)*c_/5),.018)); HU.append((c_/5,i_/3))
+        flaeche(e,H,[(r_*6+c_,r_*6+c_+1,(r_+1)*6+c_+1,(r_+1)*6+c_) for r_ in range(3) for c_ in range(5)],HU,mat("p_licht",1,.55))
+        lathe(e,[(.05,-.11),(.10,-.06),(.10,.06),(.05,.10)],mat("dark"),.55,1,n=8,loc=(-.96,q*.86,1.13)); box(e,(-.955,q*.76,1.07),(.07,.10,.05),mat("dark")); box(e,(-.905,q*.865,1.13),(.01,.13,.13),mat("d_pfuetze"))
+        for X_ in(-1.16,1.06):
+            r_=ding(e,(X_,q*.655,.285)); r_.rotation_euler=(0,rad,0); lathe(r_,[(.16,-.10),(.265,-.095),(.285,-.05),(.285,.05),(.265,.095),(.16,.10)],mat("dark"),n=8,rot=(pi/2,0,0)); R_=.235; flaeche(r_,[(R_*cos(a*pi/6),q*.103,R_*sin(a*pi/6)) for a in range(12)],[tuple(range(12))],[(.5+.5*cos(a*pi/6),.5+.5*sin(a*pi/6)) for a in range(12)],mat("p_felge",1,.12)); lathe(e,[(.30,-.05),(.33,0)],mat("dark"),n=8,loc=(X_,q*.69,.30),rot=(pi/2,0,0))
+    box(e,(0,0,.24),(3.2,1.2,.08),mat("dark")); p=pu(-1.80,.785,0); flaeche(e,[(p[0]-.035,-.085,.70),(p[0]-.035,.085,.70),(p[0]-.0,.085,.87),(p[0]-.0,-.085,.87)],[(0,1,2,3)],[(1,0),(0,0),(0,1),(1,1)],mat("p_wappen",1,.35))
+    [limb(e,(-1.16,y0,1.065),(-1.02,y0+.50,1.19),.014,.010,mat("dark")) for y0 in(-.58,.02)]; limb(e,(-.35,.3,1.66),(.05,.42,2.05),.008,.004,mat("dark"))
+def transporter(x,y,rz=0,s=1,offen=True,leer=0):   # Front nach -x; rollende Raeder ueber die Strecke
+    e=ding(None,(x,y,0),rz,s); karosse(e,-x/.285)
+    for X_ in(-.5,.35,1.2): limb(e,(X_,-.60,1.80),(X_,.60,1.80),.02,.02,mat("chrom")); [limb(e,(X_,q*.58,1.64),(X_,q*.58,1.82),.02,.02,mat("dark")) for q in(-1,1)]
+    for q in(-.50,-.18): limb(e,(-.95,q,1.86),(1.60,q,1.86),.022,.022,mat("oak"))
+    for i in range(9): limb(e,(-.85+.29*i,-.50,1.86),(-.85+.29*i,-.18,1.86),.014,.014,mat("oak"))
+    [limb(e,(-.85,.10+.10*i,1.87),(1.80+.1*(i%2),.10+.10*i,1.87),.045,.045,mat(["orange","grey","orange","chrom"][i])) for i in range(4)]; box(e,(1.85,.15,1.78),(.02,.10,.16),mat("red",1,.5)); lathe(e,[(.05,0),(.085,.02),(.07,.13),(.03,.15)],mat("orange",1,1.2),n=8,loc=(-.45,0,1.64)); return e
 def nachbarin(x,y,z):   # lehnt mit Kissen im Fenster und schaut zu
     e=ding(None,(x,y,z),0,1.35); box(e,(0,0,0),(.62,.20,.10),mat("red")); lathe(e,[(.20,.02),(.22,.18),(.12,.34)],mat("lila"),1,.6,n=8,loc=(0,.06,0)); lathe(e,[(.05,.33),(.11,.40),(.115,.50),(.07,.58)],mat("haut"),n=8,loc=(0,.02,0)); lathe(e,[(.12,.47),(.145,.55),(.10,.66),(.03,.69)],mat("white"),n=8,loc=(0,.05,0)); [limb(e,(q*.20,.03,.20),(q*.08,-.14,.07),.05,.04,mat("lila")) for q in(-1,1)]; [box(e,(q*.04,-.09,.50),(.06,.02,.05),mat("dark")) for q in(-1,1)]
 def katze(x,y,z,rz=0,m_="dark"):
@@ -115,12 +144,12 @@ def strasse(X):
     limb(None,(X-8,7,6.2),(X+8,6.2,6.6),.012,.012,mat("dark")); limb(None,(X-8,7.1,6.0),(X+8,6.3,6.4),.012,.012,mat("dark"))
     streu(X,-2.4,3.0,3.6,58,["blatt","blatt","kippe","stein","zettel","schnee","brett"],4)
 def kabine(X):   # Blick von vorn durch die Scheibe; Fahrer sitzt im Bild rechts
-    w=mat("white"); dk=mat("dark"); da=mat("d_dash",1); hi=mat("d_autohimmel",1)
+    w=mat("p_lack",1); dk=mat("dark"); da=mat("d_dash",1); hi=mat("d_autohimmel",1)
     box(None,(X,1.05,1.3),(2.5,.06,2.0),mat("d_blech",1),us=1.3); box(None,(X,.2,1.98),(2.3,1.9,.05),hi,us=.8); box(None,(X,9,2.2),(12,.1,12),mat("d_himmel",1,.8))
     for x_ in(-.66,0,.62): box(None,(X+x_,.42,1.02),(.56 if x_ else .44,.22,1.0),mat("d_sitz",1),(-.12,0,0),us=.6); box(None,(X+x_,.52,1.62),(.30,.14,.24),mat("d_sitz",1),us=.5)
     # Saeulen, Scheibenrahmen, Dachkante, Haube, Wischer
     for q in(-1,1): limb(None,(X+q*1.22,-.95,1.02),(X+q*1.04,-.45,2.0),.05,.05,w); box(None,(X+q*1.16,.1,.90),(.08,1.7,.50),da,us=.6); limb(None,(X+q*1.12,.45,1.1),(X+q*1.08,.45,2.0),.06,.06,w); box(None,(X+q*1.50,-.55,1.28),(.26,.12,.36),dk); box(None,(X+q*1.50,-.615,1.28),(.20,.01,.29),mat("luft"))
-    box(None,(X,-.48,2.06),(2.35,.22,.12),mat("d_dachkante",1)); box(None,(X,-.99,.97),(2.5,.10,.08),dk); box(None,(X,-1.35,.80),(2.45,.75,.22),mat("d_haube",1),(.16,0,0)); box(None,(X,-1.74,.62),(1.7,.02,.24),dk); [box(None,(X,-1.755,.56+.05*i),(1.66,.02,.014),mat("grey")) for i in range(4)]; box(None,(X,-1.77,.64),(.62,.02,.15),mat("d_marke",1,.2)); [box(None,(X+q*1.05,-1.74,.64),(.34,.04,.22),mat("gold",1,.9)) for q in(-1,1)]; box(None,(X,-1.80,.40),(2.5,.16,.20),dk); box(None,(X,-1.89,.40),(.52,.01,.12),mat("d_kenn",1,.2)); [limb(None,(X+x_,-1.02,1.01),(X+x_+.66,-.93,1.15),.014,.010,dk) for x_ in(-.95,.12)]; [limb(None,(X+x_+.2,-1.00,1.035),(X+x_+1.0,-.95,1.06),.008,.008,dk) for x_ in(-.95,.12)]
+    box(None,(X,-.48,2.06),(2.35,.22,.12),mat("d_dachkante",1)); box(None,(X,-.99,.97),(2.5,.10,.08),dk); flaeche(None,[(X+c*(1.17-.10*(r_/5)**3),-1.02-.16*r_,.955-.006*r_*r_-.05*abs(c)**4) for r_ in range(6) for c in(-1,-.9,-.6,-.2,.2,.6,.9,1)],[(r_*8+c,(r_+1)*8+c,(r_+1)*8+c+1,r_*8+c+1) for r_ in range(5) for c in range(7)],[(.5+(c*.5-.05)*1.25,.84-.84*r_/5) for r_ in range(6) for c in(-1,-.9,-.6,-.2,.2,.6,.9,1)],mat("p_haube",1,.16)); box(None,(X,-1.35,.62),(2.25,.7,.3),mat("p_lack",1)); box(None,(X,-1.74,.62),(1.7,.02,.24),dk); [box(None,(X,-1.755,.56+.05*i),(1.66,.02,.014),mat("grey")) for i in range(4)]; box(None,(X,-1.77,.64),(.62,.02,.15),mat("d_marke",1,.2)); [box(None,(X+q*1.05,-1.74,.64),(.34,.04,.22),mat("gold",1,.9)) for q in(-1,1)]; box(None,(X,-1.80,.40),(2.5,.16,.20),dk); box(None,(X,-1.89,.40),(.52,.01,.12),mat("d_kenn",1,.2)); [limb(None,(X+x_,-1.02,1.01),(X+x_+.66,-.93,1.15),.014,.010,dk) for x_ in(-.95,.12)]; [limb(None,(X+x_+.2,-1.00,1.035),(X+x_+1.0,-.95,1.06),.008,.008,dk) for x_ in(-.95,.12)]
     for i_,(y_,m_) in enumerate(((-.35,"orange"),(-.18,"orange"),(.0,"oak"),(.2,"grey"))): limb(None,(X-1.0+.45*i_,-.62,2.27),(X-.9+.45*i_,1.2,2.27),.06,.06,mat(m_))
     limb(None,(X-1.1,-.40,2.18),(X+1.1,-.40,2.18),.02,.02,dk); lathe(None,[(.07,0),(.11,.03),(.09,.17),(.03,.2)],mat("orange",1,1.4),n=8,loc=(X+.95,-.35,2.13))
     # Armaturenbrett voller Kram

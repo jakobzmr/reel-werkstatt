@@ -59,3 +59,9 @@ Beobachtet an einem fremden Handwerker-Reel im Konsolenspiel-Look (rund 107 s, 2
 - [ ] sieht weiter wie ein 90er-Konsolenspiel aus
 
 Werkzeug dafür: `film/umwelt.py` (Orte `strasse`, `kabine`, `innen` und einzelne Requisiten), Texturen aus `film/kulissen14.py`, Kameras in `film/anim14.py`. Ein Bild mit 540 x 960 rechnet rund 8 s.
+
+## Firmenauto und Logo (seit Reel 11)
+- Krauses Auto ist ein schwarzer Peugeot Partner (Baujahr 2006): `transporter()` in `film/umwelt.py`, Texturen aus `film/kulissen15.py`. Kennzeichen KUR:WA 60.
+- Logo: Schnauzbart mit Helm, Hammer und Kelle im Kreis, dazu schräge Schrift „KRAUSE BAU & MURKS SANITÄTER“. Steht auf Auto, Haube, Heck, Bauplane und Bautafel.
+- Das Auto im Dreiviertelblick zeigen (Drehung etwa 0.6 bis 0.75), damit Front, Schrift und Logo zugleich lesbar sind.
+- Echte Firmennamen, Adressen und Kennzeichen von Vorlagenfotos nicht übernehmen.

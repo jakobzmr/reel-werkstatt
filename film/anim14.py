@@ -42,7 +42,7 @@ _mat=mat
 def mat(tex,rep=1,emit=0,path=None):
     m=_mat(tex,rep,emit,path)
     for q in m.node_tree.nodes:
-        if q.type=="TEX_IMAGE": grob(q.image,512 if tex in("d_himmel","d_wand","d_busseite") else 256 if tex[:2]=="d_" else 9999 if tex[:5]=="face_" or tex in("s_kurwa","s_kasse") else 150 if tex[:2]=="b_" else 100 if tex[:2]=="s_" else 128 if tex.startswith("torso") else 64,24 if tex[:2]=="b_" else 32)
+        if q.type=="TEX_IMAGE": grob(q.image,512 if tex in("d_himmel","d_wand","d_busseite","p_seite","p_seite2","d_plane","p_haube") else 256 if tex[:2]=="p_" else 256 if tex[:2]=="d_" else 9999 if tex[:5]=="face_" or tex in("s_kurwa","s_kasse") else 150 if tex[:2]=="b_" else 100 if tex[:2]=="s_" else 128 if tex.startswith("torso") else 64,24 if tex[:2]=="b_" else 32)
     return m
 HID=[]; CB=None
 man_ohne=man
@@ -254,6 +254,9 @@ def verkaeufer(x,y,ru):   # laeuft weg, nur von hinten zu sehen
     e_=ding(None,(x,y,.05*abs(sin(ru*13)))); s_=sin(ru*13); [limb(e_,(q*.10,0,.85),(q*.11,-.28*s_*q,.45),.09,.075,mat("denim")) or limb(e_,(q*.11,-.28*s_*q,.45),(q*.11,-.28*s_*q-.25*max(0,-s_*q),.07),.075,.06,mat("denim")) for q in(-1,1)]
     lathe(e_,[(.19,.82),(.21,1.1),(.20,1.35),(.09,1.46)],mat("red"),1.05,.7,n=10); box(e_,(0,-.155,1.18),(.30,.012,.13),mat("d_hilfe",1,.3)); [limb(e_,(q*.20,0,1.36),(q*.30,.20*s_*q,1.12),.06,.05,mat("red")) or limb(e_,(q*.30,.20*s_*q,1.12),(q*.24,.20*s_*q+.2,1.28),.05,.04,mat("haut")) for q in(-1,1)]; lathe(e_,[(.06,1.44),(.115,1.55),(.12,1.68),(.06,1.79)],mat("haut"),n=9); lathe(e_,[(.125,1.60),(.13,1.72),(.06,1.82)],mat("leder"),n=9)
 EINST=dict(
+auto="""
+transporter(o+.1,-.6,k.get("rz",.62)); C((o+.1,-7.2,1.95),(o+.05,-.6,.95),50)
+""",
 # --- Rohbau: Nahaufnahmen K, M, F, Z ---
 ik="""
 m=K_(o-.34,-.55,.14,k.get("yell",0),hz=-.10)
@@ -314,11 +317,11 @@ if k.get("voll"): brille(None,min(o+.9,vx+1.2+.6*u),-1.0,.25+abs(.9*cos(u*5))*ma
 C((o+.0,-5.9+.3*p,1.95),(o-.05,-.2,1.25),55)
 """,
 sr="""
-vx=o+.75+5.5*(1-ez(u/.85))**2; e_=transporter(vx,-.1,0); e_.rotation_euler=(0,.05*max(0,1-abs(u-.8)*4),0); ladung(e_,t*9)
+vx=o+1.05+6.0*(1-ez(u/.85))**2; rz_=.62*ez((u-.25)/.6); e_=transporter(vx,.35,rz_); e_.rotation_euler=(.03*max(0,1-abs(u-.8)*4),.06*max(0,1-abs(u-.8)*4),rz_); ladung(e_,t*9)
 m=kr(o-1.0,-1.55,-.5+.0,2,hrot=(0,0,-.3)); 
 if k.get("alt"): alter(m,"K"); z_=az(o-1.55,-.9,-.6,1); alter(z_,"Z")
 [lathe(None,[(.02,-.06),(.08+.10*((t*2+i_*.2)%1),0),(.02,.08)],mat("staub"),n=6,loc=(vx+1.7+.7*((t*2+i_*.2)%1),-.3,.15+.4*((t*2+i_*.2)%1))) for i_ in range(6)]
-C((o-.10+(sh(.02) if .7<u<1 else 0),-5.9+.3*p,1.95),(o-.05,-.2,1.45),55)
+C((o-.05+(sh(.02) if .7<u<1 else 0),-6.7+.4*p,1.95),(o+.12,-.2,1.38),55)
 """,
 ende="""
 m=kr(o-.48,-1.9,.12,4,hrot=(.12,0,.1),jaw=j("K")); z_=Z_(o+.42,-1.8,-.1); alter(m,"K"); alter(z_,"Z"); brille(None,o+.05,-2.5,.06,1.2,pi/2,.3); vogel(o-1.2+2*p,4.5,4.0,1.1,1)
