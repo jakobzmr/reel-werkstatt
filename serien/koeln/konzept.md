@@ -503,3 +503,7 @@ Termine laut Strategie: Di 05.01., Do 07.01., So 10.01.2027, jeweils 18 Uhr.
 3. **Was steckt im Klo?** (Empfehlung Folge 8): Dragan zieht immer größere Dinge aus dem Klo, am Ende Pascal. Keine neue Stimme.
 4. **Marlies auf der Baustelle** (Reserve): Willi und Marlies tauschen einen Tag. Keine neue Stimme.
 5. **Das Klo aus Japan** (Reserve): Dr. Lindlars Wundertoilette ohne Anleitung, Can drückt alle Knöpfe. Eine neue Stimme (das Klo).
+
+## Look ab Folge 6: detailliertere Umgebung (Hinweis vom 01.01.2027)
+Quelle: Nachricht aus der Sitzung „Polnische Baustelle“, die den Nutzer so wiedergibt: „unsere videos müssen detailierter werden. besonders von der visuellen umgebung“, auch für die kommenden Folgen von Pütz & Sohn. Hier vom Nutzer noch nicht bestätigt. Fertige und eingeplante Folgen bleiben, wie sie sind.
+Prüfliste und Werkzeug: Branch `main`, `LERNEN.md` Abschnitt „Umgebung“, `film/umwelt.py`, `film/kulissen14.py`, `film/anim14.py`. Nur die Machart des Vorbilds übernehmen. Der neue Look ist dort noch nicht freigegeben.
