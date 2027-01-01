@@ -495,3 +495,11 @@ Gewählt am 30.12.2026: 3, „Silvester 1999“ (Extra ohne Folgennummer, `extra
 Ablauf: Marlies' Computer kann das Jahr 2000 nicht, Dragan zählt herunter, BUMM, das ganze Büro steht im Jahr 1900 (Kaiserbart, Schreibmaschine, Pferd als Firmenwagen, Frau Schmitz: Toilette kaputt). Willi will neben der Gaslampe rauchen, BUMM, zurück im Jahr 2000. Bart und Pferd bleiben.
 Folge 5 ist auf TikTok eingeplant: So 03.01.2027, 18:00 Uhr.
 Silvester-Spezial: freigegeben und auf TikTok eingeplant für Do 31.12.2026, 16:00 Uhr.
+
+## Folgen 6, 7 und 8: vorgeschlagen am 01.01.2027, Wahl offen (nicht gewählte danach streichen)
+Termine laut Strategie: Di 05.01., Do 07.01., So 10.01.2027, jeweils 18 Uhr.
+1. **Der pünktliche Handwerker** (Empfehlung Folge 6): Der neue Geselle kommt auf die Minute, putzt und ruft zurück. Alle geraten in Panik. Eine neue Stimme.
+2. **Wenn Ärzte wie Handwerker arbeiten** (Empfehlung Folge 7): Willi liegt bei Dr. Lindlar: „Ohohoh. Wer hat DAS denn gemacht?!“ Lindlar sagt Willis Raucherspruch. Keine neue Stimme.
+3. **Was steckt im Klo?** (Empfehlung Folge 8): Dragan zieht immer größere Dinge aus dem Klo, am Ende Pascal. Keine neue Stimme.
+4. **Marlies auf der Baustelle** (Reserve): Willi und Marlies tauschen einen Tag. Keine neue Stimme.
+5. **Das Klo aus Japan** (Reserve): Dr. Lindlars Wundertoilette ohne Anleitung, Can drückt alle Knöpfe. Eine neue Stimme (das Klo).
