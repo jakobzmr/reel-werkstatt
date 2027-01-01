@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Szenenwahl Die Hochzeit</title>
+<meta name="claude:search" content="Auswahlseite für die sechste Folge der Sketchserie Pütz & Sohn, Die Hochzeit. Zu jeder der acht Szenen zwei Fassungen lesen, eine wählen und den Auswahlcode kopieren.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1b1210);--ink:light-dark(#211512,#fdeedd);--rot:#c81e1e;--gelb:#f4d43c;--gruen:#1c543a;--karte:light-dark(#fff,#2b1d19);--rand:light-dark(#211512,#6b4a40);--leise:light-dark(#6d5148,#d3b5a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;padding-bottom:128px}
+header{background:var(--rot);color:#fff;padding:0 max(16px,4vw) 24px}
+.wimpel{display:flex;gap:10px;height:34px;overflow:hidden;margin:0 calc(-1*max(16px,4vw)) 20px}.wimpel i{flex:0 0 34px;height:30px;clip-path:polygon(0 0,100% 0,50% 100%);background:var(--gelb)}.wimpel i:nth-child(3n){background:#fff}.wimpel i:nth-child(3n+1){background:#2fa39a}
+h1{font:400 clamp(28px,6.4vw,48px)/1.08 "Bowlby One",Impact,sans-serif;margin:0 0 12px;max-width:16ch}
+header p{margin:0;max-width:60ch;font-size:17px}
+main{max-width:1240px;margin:auto;padding:24px max(16px,3vw);display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+.play{justify-self:center;width:min(100%,330px)}
+video{width:100%;aspect-ratio:9/16;display:block;background:#211512}
+.play video{border-radius:16px;border:4px solid var(--gruen)}
+#now{text-align:center;font-weight:700;margin:10px 0 0}
+#list{display:grid;gap:40px}
+h2{font:400 22px/1.2 "Bowlby One",Impact,sans-serif;margin:0 0 12px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.v{background:var(--karte);border:2px solid var(--rand);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.v.on{border-color:var(--rot);box-shadow:0 0 0 3px var(--rot)}
+.v video{cursor:pointer}
+.t{padding:10px 12px;flex:1;font-size:15px}.t p{margin:0 0 5px}.t b{color:var(--leise);font-weight:700}.t em{font-style:normal;font-weight:500;display:block;margin-bottom:6px}
+button{font:700 16px/1.1 Rubik,system-ui,sans-serif;min-height:48px;border:0;cursor:pointer;padding:8px 16px;color:#211512;background:#f1e3cf}
+.v button{width:100%}.v.on button{background:var(--rot);color:#fff}
+button:focus-visible,video:focus-visible{outline:4px solid #2fa39a;outline-offset:-4px}
+#bar{position:fixed;inset:auto 0 0;background:var(--gruen);color:#fff;padding:12px max(12px,3vw) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;z-index:5}
+#bar button{border-radius:10px}#go{background:var(--gelb)}
+#code{font-weight:700;user-select:all;-webkit-user-select:all}
+@media(min-width:900px){main{max-width:820px}.play{position:sticky;top:16px}.play video{max-height:calc(100vh - 170px);width:auto;max-width:100%;margin:auto}.row{max-width:680px}}
+</style></head><body>
+<header><div class="wimpel" aria-hidden="true" id="w"></div><h1>Die Hochzeit</h1><p>Folge 6 von Pütz &amp; Sohn. Willi repariert unter dem Altar ein Rohr und schimpft. Oben denken alle, er meint den Bräutigam. Nimm in jeder Szene A oder B und schick mir den Code in den Chat. Bild und Ton baue ich nach deiner Wahl.</p></header>
+<main><div id="list"></div></main>
+<div id="bar"><button id="copy">Code kopieren</button><span id="code"></span></div>
+<script>{
+const SC=[["In der Kirche", [["Wasser schießt aus dem Altar. Das Brautpaar steht unter einem Regenschirm.", [["Pfarrer", "Liebes Brautpaar. Es regnet nur hier vorne."]]], ["Wasser schießt aus dem Altar. Der Pfarrer tut, als wäre nichts.", [["Braut", "Herr Pfarrer, der Altar tropft!"], ["Pfarrer", "Das ist Weihwasser."]]]]], ["Unter dem Altar", [["Pütz &amp; Sohn liegen im engen Keller unter der Kirche.", [["Dragan", "Šef. Oben ist Hochzeit."], ["Willi", "Fünf Minutte. Dat merk keiner. (Fünf Minuten. Das merkt keiner.)"]]], ["Can guckt durch ein Loch im Boden nach oben.", [["Can", "Schef, da oben heiratet einer!"], ["Willi", "Selver schold. (Selber schuld.)"]]]]], ["Die große Frage", [["Willi sieht das alte Rohr und schimpft. Oben denken alle, er meint den Bräutigam.", [["Pfarrer", "Hat jemand etwas dagegen?"], ["Willi", "Ohohoh! Wä hät DAT dann usjesök?! (Wer hat DAS denn ausgesucht?!)"]]], ["Willi klopft auf das Rohr. Oben denken alle, er meint die Ehe.", [["Pfarrer", "Hat jemand etwas dagegen?"], ["Willi", "Dat hält kein zwei Johr! (Das hält keine zwei Jahre!)"]]]]], ["Es wird schlimmer", [["Die ganze Kirche dreht sich zum Bräutigam um.", [["Bräutigam", "Wer war das?!"], ["Willi", "Alles krumm un schief! Dat muss eruss! (Alles krumm und schief! Das muss raus!)"]]], ["Die Braut hält die Stimme für ihren Vater. Der schüttelt den Kopf.", [["Braut", "Papa?!"], ["Willi", "Un vill zo düür wor et och! (Und viel zu teuer war es auch!)"]]]]], ["Eesch ens ein rauche", [["Willi klettert hoch und will die Zigarette an der Altarkerze anzünden. Der Pfarrer pustet die Kerze aus.", [["Willi", "Eesch ens ein rauche. (Erst mal eine rauchen.)"], ["Pfarrer", "Amen."]]], ["Can dreht am falschen Hahn. Die Orgel bläst Willi die Zigarette aus dem Mund.", [["Willi", "Eesch ens ein rauche. (Erst mal eine rauchen.)"]]]]], ["Die Ringe", [["Der Ringträger ist weggespült. Can hilft aus.", [["Pfarrer", "Die Ringe, bitte."], ["Can", "Halb Zoll oder drei Viertel?"]]], ["Die Braut hat einen Dichtungsring am Finger.", [["Braut", "Das ist ja Gummi!"], ["Dragan", "Hält länger als Gold."]]]]], ["Doch etwas dagegen", [["In der Kirche wird es totenstill.", [["Bräutigam", "Und gefeiert wird bei uns in Düsseldorf!"], ["Willi", "JETZ han isch jet dojäje. (JETZT habe ich etwas dagegen.)"]]], ["Willi dreht sich langsam um. Das Wasser schießt wieder hoch.", [["Bräutigam", "Und gefeiert wird bei uns in Düsseldorf!"], ["Willi", "Dragan. Wasser widder op. (Dragan. Wasser wieder auf.)"]]]]], ["Die Rechnung", [["Marlies sitzt im Büro am Taschenrechner.", [["Marlies", "Op dä Ring jitt et zwei Johr Jarantie. Op dä Mann nit. (Auf den Ring gibt es zwei Jahre Garantie. Auf den Mann nicht.)"]]], ["Marlies liest die Rechnung vor.", [["Marlies", "Dichtung: zwei Euro. Jode Rat: zweihundert. (Dichtung: zwei Euro. Guter Rat: zweihundert.)"]]]]]];
+const L="AB",$=i=>document.getElementById(i),KEY="puetz_f6";let P=SC.map(()=>0);
+const ok=o=>Array.isArray(o)&&o.length===SC.length&&o.every(v=>v===0||v===1);
+try{const o=JSON.parse(localStorage.getItem(KEY));if(ok(o))P=o}catch(e){}
+const h=window.claude?.hot;h?.snapshot?.(()=>({P}));if(ok(h?.data?.P))P=h.data.P;
+$("w").innerHTML="<i></i>".repeat(60);
+$("list").innerHTML=SC.map(([t,v],i)=>`<section><h2>${i+1}. ${t}</h2><div class="row">${v.map(([z,q],j)=>`<div class="v" id="v${i}${j}"><div class="t">${z?`<em>${z}</em>`:""}${q.map(([n,c])=>`<p><b>${n}:</b> ${c}</p>`).join("")}</div><button data-i="${i}" data-j="${j}"></button></div>`).join("")}</div></section>`).join("");
+const code=()=>P.map((v,i)=>i+1+L[v]).join(" ");
+function paint(){SC.forEach(([,v],i)=>v.forEach((_,j)=>{const e=$("v"+i+j),on=P[i]===j,b=e.querySelector("button");e.classList.toggle("on",on);b.textContent=on?`${L[j]} gewählt`:`${L[j]} nehmen`;b.setAttribute("aria-pressed",on)}));$("code").textContent=code();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+$("list").addEventListener("click",e=>{const b=e.target.closest("button");if(b){P[+b.dataset.i]=+b.dataset.j;paint()}});
+$("copy").onclick=async()=>{const b=$("copy");try{await navigator.clipboard.writeText("Meine Auswahl: "+code());b.textContent="Kopiert"}catch(e){b.textContent="Code rechts markieren"}setTimeout(()=>b.textContent="Code kopieren",2500)};
+paint();
+}</script></body></html>

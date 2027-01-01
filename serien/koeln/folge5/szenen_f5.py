@@ -29,6 +29,8 @@ def haus():
 haus(); buero(); welt(.50)
 for e,(p1,c1) in enumerate(((52,(1,.90,.74)),(58,(.94,.98,1)),(52,(1,.84,.74)),(56,(1,.93,.80)),(50,(.92,.97,1)))): al((-1.1,-2.4,Z(e)+2.0),p1,1.0,c1,(0,.6,Z(e)+.9)); al((1.5,-1.0,Z(e)+2.1),18,.7,(1,.95,.86),(-.1,1.0,Z(e)+.9))
 al((0,.2,Z(2)-.7),16,.5,(1,.93,.84),(.1,.5,Z(2)+2)); al((19.2,-2.2,2.4),60,1.0,(1,.92,.80),(20,.1,1.2)); al((21.4,-1.4,2.4),26,.8,(.88,.93,1),(20,.1,1.2)); al((3,-14,9),700,4,(1,.96,.9),(0,0,6))
+DICHT=os.environ.get("DICHT","1")=="1"
+if DICHT: exec(open(HIER+"/dicht_f5.py").read())
 technik(); c=SC.cycles; c.denoising_prefilter="FAST"; c.seed=1; c.max_bounces=1; c.diffuse_bounces=1; c.glossy_bounces=0; c.use_adaptive_sampling=False; SC.render.threads_mode="FIXED"; SC.render.threads=int(os.environ.get("TH",4)); SC.render.use_persistent_data=True; SC.render.image_settings.compression=15
 BASE=set(o.name for o in bpy.data.objects); MB=set(m.name for m in bpy.data.meshes)
 ez=lambda x:max(0,min(1,x))**2*(3-2*max(0,min(1,x)))
@@ -48,9 +50,10 @@ def frame(t):
         if m.name not in MB and not m.users: bpy.data.meshes.remove(m)
     for m in list(bpy.data.cameras):
         if not m.users: bpy.data.cameras.remove(m)
-    a,b,s,k=next((q for q in TJ["shots"] if q[0]<=t<q[1]),TJ["shots"][-1]); u=t-a; p=u/(b-a); e=TJ["env"][min(len(TJ["env"])-1,int(t*12+.5))]; wh=next((l[2] for l in TJ["lines"] if l[0]-.04<=t<=l[1]+.04),None); i=int(t*12+.5); g=k.get("g",0)
+    a,b,s,k=next((q for q in TJ["shots"] if q[0]<=t<q[1]),TJ["shots"][-1]); V=k.get("v",0); a=k.get("t0",a); b=k.get("t1",b); u=t-a; p=u/(b-a); e=TJ["env"][min(len(TJ["env"])-1,int(t*12+.5))]; wh=next((l[2] for l in TJ["lines"] if l[0]-.04<=t<=l[1]+.04),None); i=int(t*12+.5); g=k.get("g",0)
     j=lambda w,g=.028:g*min(1,e*1.15) if wh and w in wh else 0
     tk=sin(t*7.3)*(1 if wh else 0); bl=lambda n:1 if (i+n*13)%37 in(4,5) else 0; ET=k.get("e",0); wk=0
+    if DICHT: leben(t,s)
     def zu(n):   # noch heile Decken: Boden von Stockwerk 1..n
         for q in range(1,n+1): box(None,(0,(HV+HH)/2,Z(q)-.02),(2*HB,HH-HV,.04),mat(BO[q]),us=1.3); box(None,(0,(HV+HH)/2,Z(q)-.12),(2*HB,HH-HV,.16),mat("beton2"),us=1.3)
     def kante(q):   # ausgefranster Rand am Loch in Boden q
@@ -130,7 +133,7 @@ def frame(t):
         if ET<=2: bett(Z(2),k.get("B",0))
         if ET<=1: arzt(Z(1))
         if ET==0: willi((.0,-.5,0),0); dragan((-1.0,.6,0),.3); can((.95,.35,0),-.3,ham=1)
-        cam((1.0,-7.2,zz+1.0),(0,.4,zz+.35),44)
+        cam((1.9,-9.0,zz+1.3),(.55,.4,zz+.35),44)
     # ---------- 3: Frau Schmitz ----------
     if s in("krause","schmitz","helga","paar","arzt","arztk"):
         z=Z(ET); zu(ET); [kante(q) for q in range(ET+1,5)]; riesel(z,8,ET)
@@ -139,9 +142,10 @@ def frame(t):
         top={3:.46,2:0,1:0,0:0}[ET]; hr=k.get("hr"); q=ez(u/.3); w,m=wanne(z+top,jaw=j("K",.034),hr=(0,.04*tk,hr*q+.03*sin(t*2)) if hr else None,blink=0 if k.get("auf") else None)
         if ET==3: tisch(z,1); schmitz(z); cam((-.02,-1.85+.10*p,z+1.58),(-.02,.3,z+1.40),45)
         if ET==2: bett(z,k.get("B",0)); cam((.04,-1.95+.10*p,z+1.28),(.06,.3,z+.98),46)
-        if ET==1: arzt(z,(.95,.25)); cam((-.02,-1.85+.1*p,z+1.16),(-.02,.3,z+.93),45)
-        if ET==0: nass(); cam((-.05,-1.95+.1*p,1.20),(-.05,.3,.95),46)
+        if ET==1: arzt(z,(.95,.25)); cam((-.02,-1.85+.1*p,z+1.16),(-.02,.3,z+.93),45); V and cam((1.28,-1.30,z+1.98),(-.10,.55,z+.72),54)
+        if ET==0: nass(); cam((-.05,-1.95+.1*p,1.20),(-.05,.3,.95),46); V and cam((-.1,-2.75+.1*p,1.5),(.0,.4,1.02),54)
     if s=="helga": bett(z,k.get("B",0),hh=(.0,.05*tk,.12)); cam((.16,-.35+.08*p,z+1.50),(.20,1.6,z+1.26),46)
+    if s=="helga" and V: wanne(z,x=-.52,y=-.05,hr=(0,0,pi*.93)); cam((.05,-1.75+.1*p,z+1.62),(.16,1.3,z+1.02),50)
     if s=="paar": bett(z,k.get("B",0),hh=(0,0,-.5*ez(u*3)),hn=(.38*ez(u*3-.6),0,.0)); cam((.62,-.45,z+1.42),(.66,1.6,z+1.14),44)
     if s=="arzt": wanne(z,y=.55,x=-.30); arzt(z,(.42,-.15),-.10,blink=0 if g else .45,hrot=(.16 if not g else 0,.03*tk,.0)); cam((.22,-2.0+.1*p,z+1.50),(.24,.2,z+1.34),44)
     if s=="titel":   # Standbild fuer das Titelbild
@@ -152,13 +156,13 @@ def frame(t):
         if w: willi((-.05,-.10,0),0,hrot=hr(0) if o else (.02,.05*tk,.05),blink=0 if o else bl(0))
         dragan((-.78,.62,0),.25,**({"hrot":hr(.1),"blink":0} if o else {})); can((.80,.55,0),-.25,ham=1,**({"hrot":hr(-.1),"blink":0} if o else {}))
     if s in("canh","willi","alle","rauche","platsch","dragan","dreizwei"): zu(ET if ET else 1); riesel(0,10+16*k.get("rie",0),2,.9)
-    if s=="canh": can((-.02,.05,0),0,ham=1,blink=0 if g else bl(5)); willi((-.72,.75,0),.35,hrot=(0,0,.3),blink=0); cam((.0,-1.65+.08*p,1.46),(.03,.1,1.34),45)
+    if s=="canh": can((-.02,.05,0),0,ham=1,blink=0 if g else bl(5)); willi((-.72,.75,0),.35,hrot=(0,0,.3),blink=0); cam((.0,-1.65+.08*p,1.46),(.03,.1,1.34),45); V and cam((.72-.05*p,-.62+.1*p,1.02),(1.06,1.1,.42),48)
     if s=="willi": willi((-.05,.05,0),0,blink=0,hrot=(-.05,.05*tk,-.12)); can((.72,.70,0),-.35,ham=1); cam((.02,-1.65+.35*p,1.52),(-.02,.1,1.49),43)
     if s=="alle": wk=.02; team(o=ez(u/.35)); cam((.02,-3.0+.3*p,1.35),(.02,.3,1.30),50)
     if s=="rauche": m=willi((-.02,.10,0),0,arms=[HANG[0],((.38,-.12,.24),(.16,-.30,.62),{"dir":(-.3,-.1,1)})],blink=.35,hrot=(0,0,0)); zigi(m); l=empty(m[1],(.10,-.36,.70)); box(l,(0,0,0),(.028,.018,.065),mat("tuerk")); box(l,(0,0,.038),(.026,.018,.014),mat("steel")); dragan((-.72,.85,0),.25,hrot=(-.35,0,.1),blink=0); can((.66,.90,0),-.25,blink=0,hrot=(-.35,0,-.1)); cam((-.02,-1.6+.1*p,1.52),(-.02,.1,1.48),43)
     if s=="dragan": dragan((-.05,.10,0),0,arms=[HANG[0],((.38,-.10,.40),(.32,-.24,.74),{"point":1,"dir":(-.05,-.1,1)})] if g==1 else HANG); m=willi((.70,.45,0),-.3,blink=.4,hrot=(0,0,-.1)); zigi(m); cam((.05,-1.6+.08*p,1.50),(.05,.1,1.46),44)
     if s=="dreizwei":   # Dragan zaehlt an den Fingern, Willi steht genau darunter
-        n=3-min(2,int(p*3)); m=dragan((-.36,.10,0),.15,hrot=(-.25,0,.1),arms=[HANG[0],((.36,-.14,.40),(.26,-.32,.66),{"dir":(0,-.1,1)})]); m=willi((.34,.30,0),-.1,blink=.35,hrot=(0,0,0),arms=[HANG[0],((.38,-.12,.24),(.16,-.30,.62),{"dir":(-.3,-.1,1)})]); zigi(m); cam((.0,-2.45+.15*p,1.52),(.0,.2,1.42),46)
+        n=3-min(2,int(p*3)); m=dragan((-.36,.10,0),.15,hrot=(-.25,0,.1),arms=[HANG[0],((.36,-.14,.40),(.26,-.32,.66),{"dir":(0,-.1,1)})]); m=willi((.34,.30,0),-.1,blink=.35,hrot=(0,0,0),arms=[HANG[0],((.38,-.12,.24),(.16,-.30,.62),{"dir":(-.3,-.1,1)})]); zigi(m); cam((.0,-2.45+.15*p,1.52),(.0,.2,1.42),46); V==1 and cam((.50,-.95,2.12),(.22,.25,1.42),52); V==2 and cam((-.05,-1.75,.62),(.05,.3,1.62),56)
     if s=="platsch":   # Landung hinter Willi, die Welle kommt
         T0=.22; v=u-T0; h=max(0,2.3*(1-(u/T0)**2)) if v<0 else 0; [kante(q) for q in range(1,5)]; wk=.06*max(0,1-max(0,v)*2.5); wanne(h,y=.75,jaw=.03,arm=HOCH,blink=0); krach(0,v,3); f=ez(v/.35)
         m=willi((-.02,-.25,0),0,blink=1 if v>.12 else 0,hrot=(-.05+.25*f,0,0),jaw=.02,arms=[((-.44,-.10,.36),(-.62,-.22,.50),{"dir":(-.6,-.3,.6)}),((.44,-.10,.36),(.62,-.22,.50),{"dir":(.6,-.3,.6)})]); 
@@ -178,9 +182,10 @@ def frame(t):
     # ---------- Buero ----------
     if s in("marlies","krauseb"):
         X=20; arm=[((-.33,-.12,.24),(-.20,-.34,.10),{}),((.33,-.14,.26),(.17,-.38,.40),{"dir":(-.2,-.2,1)})]; kl=s=="krauseb"
-        m=figur("marlies",(X+.24,.30),-.05 if not kl else .2,arm,hrot=(.03,.04*tk,.06*sin(t*1.9)+.18),jaw=j("M",.028),blink=max(bl(2),.3 if g==1 else 0),anger=.35,lean=-.06); box(m[1],(.17,-.46,.47),(.33,.012,.37),mat("rechnungW"),(-.12,0,.05))
+        m=figur("marlies",(X+.24,.30),-.05 if not kl else .2,arm,hrot=(.03,.04*tk,.06*sin(t*1.9)+.18),jaw=j("M",.028),blink=max(bl(2),.3 if g==1 else 0),anger=.35,lean=-.06); box(m[1],(.17-.10*(V>0),-.46,.47+.13*(V>0)),(.33,.012,.37),mat("rechnungW"),(-.12,0,.05))
         n=figur("krause",(X-.42,.42),.25 if not kl else .05,[((-.34,-.10,.20),(-.20,-.26,.02),{"dir":(.5,-.2,0)}),((.34,-.12,.22),(.10,-.30,.16),{"dir":(-.5,-.2,.1)})],jaw=j("K",.030),blink=bl(3),hrot=(.05,.03*tk,-.25 if not kl else -.1)); haube(n); lathe(n[1],[(.275,-.30),(.27,.0),(.262,.10)],mat("weiss"),1.02,.86,n=14); ente(n[1],(.02,-.36,.24),.0); tropf(16,X-.42,.30,1.5,.25,-.2,.2,bo=.8,sp=1.1)
         if kl: cam((X-.36,-1.55,1.50),(X-.38,.3,1.42),42)
+        elif V: cam((X+.14,-1.25+.08*p,1.98),(X+.33,-.1,1.30),36)
         else: cam((X+.0,-2.65+.12*p,1.46),(X+.0,.2,1.32),46)
     if s=="ende":   # ganzes Haus, vier Loecher, unten die Wanne
         [kante(q) for q in range(1,5)]; wanne(0); m=willi((-1.2,.3,0),.2,hrot=(-.3,0,0)); dragan((1.0,1.2,0)); can((1.35,.3,0),-.2,ham=0,hrot=(-.3,0,0)); arzt(Z(1)); bett(Z(2),k.get('B',0)); schmitz(Z(3)); f=ez(u/1.1); cam((1.2*(1-f)+1.6*f,-6-15.5*f,1.8+4.4*f),(0,.4,1.2+5.1*f),44)

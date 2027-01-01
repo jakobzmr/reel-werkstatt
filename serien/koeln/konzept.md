@@ -507,3 +507,54 @@ Termine laut Strategie: Di 05.01., Do 07.01., So 10.01.2027, jeweils 18 Uhr.
 ## Look ab Folge 6: detailliertere Umgebung (Hinweis vom 01.01.2027)
 Quelle: Nachricht aus der Sitzung „Polnische Baustelle“, die den Nutzer so wiedergibt: „unsere videos müssen detailierter werden. besonders von der visuellen umgebung“, auch für die kommenden Folgen von Pütz & Sohn. Hier vom Nutzer noch nicht bestätigt. Fertige und eingeplante Folgen bleiben, wie sie sind.
 Prüfliste und Werkzeug: Branch `main`, `LERNEN.md` Abschnitt „Umgebung“, `film/umwelt.py`, `film/kulissen14.py`, `film/anim14.py`. Nur die Machart des Vorbilds übernehmen. Der neue Look ist dort noch nicht freigegeben.
+
+## Folge 6: neue Vorschläge am 01.01.2027 (Wunsch: drei neue Ideen)
+1. **Die Hochzeit** (Empfehlung): Willi repariert unter dem Altar und ruft im falschen Moment „Wer hat DAS denn ausgesucht?!“
+2. **Der fleißige Einbrecher**: Willi hält den Einbrecher für die neue Aushilfe, am Ende ruft der selbst die Polizei.
+3. **Luft holen kostet extra**: Jedes Mal, wenn Willi Luft durch die Zähne zieht, steigt der Preis.
+Vorgabe des Nutzers (01.01.2027): Handwerker und Kölner müssen sich wiedererkennen, und alle anderen müssen auch lachen können. Je Idee:
+- Hochzeit: Pfusch vom Vorgänger, Dichtungsring statt Ehering / Bräutigam aus Düsseldorf / Zwischenruf im falschen Moment.
+- Einbrecher: Aushilfe ohne Feierabend / Willi kennt seinen Vater aus dem Veedel / Einbrecher ruft selbst die Polizei.
+- Luft holen: das „Pffff“ vor dem Kostenvoranschlag / „Et hätt noch immer jot jejange“ kostet extra / Rechnung, die jeder kennt.
+
+Gewählt am 01.01.2027: 1, „Die Hochzeit“. Die Ideen 2 und 3 sowie „Der pünktliche Handwerker“ sind damit für Folge 6 gestrichen.
+
+Folge 5 wird auf Wunsch des Nutzers vom 01.01.2027 in den detaillierteren Look umgebaut und soll am 02.01. kommen.
+
+## FOLGE 6, gewählt: „Die Hochzeit“ – Drehbuch, je Szene A und B (01.01.2027)
+Ziel: höchstens 45 Sekunden, neuer dichter Look (drei Orte und mehr: Kirche, Kriechkeller unter dem Altar, Straße mit Bulli, Büro). **Kernwitz:** Willi schimpft unter dem Altar über ein Rohr, oben klingt es, als meine er den Bräutigam. Ton: Willi und Marlies Kölsch, Untertitel Hochdeutsch.
+Neue Figuren: **Pfarrer** (60, geduldig), **Braut** (30, aus Köln, resolut), **Bräutigam** (32, geschniegelt, aus Düsseldorf).
+
+**1. In der Kirche** (Sekunde 1: Wasser schießt aus dem Altar, das Brautpaar steht unter einem Schirm)
+- A: Pfarrer: „Liebes Brautpaar. Es regnet nur hier vorne.“
+- B: Braut: „Herr Pfarrer, der Altar tropft!“ / Pfarrer: „Das ist Weihwasser.“
+
+**2. Unter dem Altar**
+- A: Dragan: „Šef. Oben ist Hochzeit.“ / Willi: „Fünf Minutte. Dat merk keiner.“
+- B: Can: „Schef, da oben heiratet einer!“ / Willi: „Selver schold.“
+
+**3. Die Frage**
+- A: Pfarrer: „Hat jemand etwas dagegen?“ / Willi von unten: „Ohohoh! Wä hät DAT dann usjesök?!“
+- B: Pfarrer: „Hat jemand etwas dagegen?“ / Willi von unten: „Dat hält kein zwei Johr!“
+
+**4. Es wird schlimmer**
+- A: Bräutigam: „Wer war das?!“ / Willi: „Alles krumm un schief! Dat muss eruss!“
+- B: Braut: „Papa?!“ / Willi: „Un vill zo düür wor et och!“
+
+**5. Eesch ens ein rauche**
+- A: Willi will die Zigarette an der Altarkerze anzünden. Der Pfarrer pustet die Kerze aus: „Amen.“
+- B: Can dreht am falschen Hahn, die Orgel bläst Willi die Zigarette aus dem Mund.
+
+**6. Die Ringe**
+- A: Pfarrer: „Die Ringe, bitte.“ / Can: „Halb Zoll oder drei Viertel?“
+- B: Braut: „Das ist ja Gummi!“ / Dragan: „Hält länger als Gold.“
+
+**7. Doch etwas dagegen**
+- A: Bräutigam: „Und gefeiert wird bei uns in Düsseldorf!“ / Willi: „JETZ han isch jet dojäje.“
+- B: Bräutigam: „Und gefeiert wird bei uns in Düsseldorf!“ / Willi: „Drajan. Wasser widder op.“
+
+**8. Die Rechnung**
+- A: Marlies: „Op dä Ring jitt et zwei Johr Jarantie. Op dä Mann nit.“
+- B: Marlies: „Dichtung: zwei Euro. Jode Rat: zweihundert.“
+
+Stimmenproben Folge 6 (ElevenLabs): Pfarrer 1 `LTo9oDjTW1FdEgMfiXWQ`, 2 `xnSx1kqbdexKyZjk3726`, 3 `VHYWoxffK1pFlM1dtRb0`; Braut 1 `Hd5gIq4mVkoFXV4qmsRZ`, 2 `oZ93adalcGPeqhpETMt5`, 3 `zvyy63RNSf5TkjmNRMDJ`; Bräutigam 1 `KJGvwDt0zADAAvDmMQEN`, 2 `haNMapediI2iaNrQouti`, 3 `obyuvMAc6jLqllEAMDlv`.
