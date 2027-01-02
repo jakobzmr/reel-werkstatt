@@ -81,7 +81,7 @@ def karosse(e,rad=0):   # Peugeot Partner 2006: gewoelbter Kasten aus Laengsschn
         for x,_,zt in K_:
             zs=[.26,.26+(min(zt,.95)-.26)*.5,min(zt,.95)]; zs+=[zs[2]+(zt-zs[2])*k_/5 for k_ in range(1,6)]
             for z in zs: P.append((x,q*(W(z)+.0),z)); U.append(((x+1.92)/3.64,(z-.20)/1.56))
-        flaeche(e,P,[(r*L_+c,(r+1)*L_+c,(r+1)*L_+c+1,r*L_+c+1) for r in range(len(K_)-1) for c in range(L_-1)],U,mat("p_seite" if q<0 else "p_seite2",1,.10))
+        flaeche(e,P,[(r*L_+c,(r+1)*L_+c,(r+1)*L_+c+1,r*L_+c+1) for r in range(len(K_)-1) for c in range(L_-1)],U,mat(SEITE if q<0 else "p_seite2",1,.10))
         # Scheinwerfer, Spiegel, Raeder
         au=lambda x,z,t,d_=.012:(lambda p:(p[0]-d_,p[1]+q*d_*.6,p[2]+d_*.4))(pu(x,z,t)); RZ=[(-1.835,.668,.50,.97),(-1.79,.80,.52,.975),(-1.70,.90,.60,.98),(-1.52,.968,.80,.985)]; H=[]; HU=[]
         for i_,(x_,z_,ta,tb) in enumerate(RZ):
@@ -226,3 +226,56 @@ def verwildert(X):   # 20 Jahre spaeter: Pflanzen und Spinnweben im Rohbau
         p=[(X+x0,2.70,3.0)]; [p.append((p[-1][0]+R_.uniform(-.16,.16),2.66,p[-1][2]-.32)) for _ in range(R_.randint(4,8))]; rohr(None,p,.016,h); [box(None,(a+R_.uniform(-.12,.12),2.62,c+R_.uniform(-.1,.1)),(.13,.02,.10),mat("d_hecke",1,.6),(0,R_.uniform(0,3),0)) for a,b,c in p for _ in range(3)]
     baum(X+1.45,.95,2.2,6); [lathe(None,[(.04,-.10),(.20,-.02),(.16,.12),(.03,.2)],h,n=7,loc=(X+1.45+R_.uniform(-.4,.4),.95+R_.uniform(-.3,.3),1.75+R_.uniform(-.3,.5))) for _ in range(9)]
     for a,b in(((-2.0,.9,2.9),1),((1.0,2.6,2.9),-1)): [limb(None,(X+a[0],a[1],a[2]),(X+a[0]+b*.75*cos(k*.3),a[1],a[2]-.75*sin(k*.3)),.004,.004,mat("white")) for k in range(6)]; [limb(None,(X+a[0]+b*r_*cos(k*.3),a[1],a[2]-r_*sin(k*.3)),(X+a[0]+b*r_*cos(k*.3+.3),a[1],a[2]-r_*sin(k*.3+.3)),.004,.004,mat("white")) for k in range(5) for r_ in(.25,.48,.68)]
+# ---------- Pruefhalle und Schaeden am Firmenwagen ----------
+SEITE="p_seite"
+def profil(x,z,t):
+    W=.74-.02*max(0,(.5-z)/.3) if z<.95 else .74-.115*((z-.95)/.74)**1.25
+    a=abs(t); f=max(0,min(1,(-1.25-x)/.6)); return (x+.27*f*a**3,t*W,z-(.05*a**4*f if z>.7 else 0))
+def front_stueck(e,pr,d,m,uvf=None,z_=0):
+    T=[-1,-.94,-.8,-.5,-.17,.17,.5,.8,.94,1]; n=len(T); P=[]; U=[]
+    for i,(x,z) in enumerate(pr):
+        for t in T: p=profil(x,z,t); P.append((p[0]-d,p[1]*(1+d*.6),p[2]+z_)); U.append((.5-p[1]/1.5,(z-.20)/.82) if uvf is None else uvf(p,i/(len(pr)-1),t))
+    return flaeche(e,P,[(r*n+c,r*n+c+1,(r+1)*n+c+1,(r+1)*n+c) for r in range(len(pr)-1) for c in range(n-1)],U,m)
+SP=[(-1.84,.26),(-1.90,.34),(-1.91,.52),(-1.88,.645),(-1.83,.665)]
+def stossstange(par): r=ding(par,(-1.9,0,.45)); e=ding(r,(1.9,0,-.45)); front_stueck(e,SP,.035,mat("p_front",1,.08)); front_stueck(e,SP,.005,mat("dark")); return r   # Drehpunkt in der Stange
+def ohne_stange(e):
+    front_stueck(e,SP,.014,mat("dark")); q=[profil(-1.90,.47,t) for t in(-.9,-.5,0,.5,.9)]; rohr(e,[(p[0]-.03,p[1],p[2]) for p in q],.035,mat("chrom")); [limb(e,(-1.93,q_*.45,.47),(-1.86,q_*.45,.47),.05,.05,mat("orange")) for q_ in(-1,1)]; rohr(e,[(-1.93,.2,.44),(-1.97,.25,.3),(-1.95,.15,.12),(-2.0,.2,.02)],.012,mat("red")); rohr(e,[(-1.93,-.3,.44),(-1.99,-.25,.26),(-1.96,-.33,.10)],.012,mat("blau"))
+TUR=[(-1.14,1.0),(-1.10,.72),(-1.00,.36),(-.12,.36),(-.10,1.0),(-.15,1.56),(-.66,1.55)]
+def tuer_flaeche(par,d,m,uv=True):
+    Y=lambda z:-(.74-.02*max(0,(.5-z)/.3) if z<.95 else .74-.115*((z-.95)/.74)**1.25)-d
+    P=[(x,Y(z),z) for x,z in TUR+[(-.90,1.28),(-.125,1.28)]]; return flaeche(par,P,[(1,2,3),(0,1,3,4),(0,4,8,7),(7,8,5,6)],[((p[0]+1.92)/3.64,(p[2]-.20)/1.56) if uv else (p[0],p[2]) for p in P],m)
+def staubw(r,mt,loc):   # Staubwolke aus drei kleinen Knollen
+    for i,(dx,dz,q) in enumerate(((-.55,-.1,.42),(.45,.0,.50),(-.05,.5,.36))): R_=r*q; lathe(None,[(.25*R_,-.8*R_),(.8*R_,-.45*R_),(R_,0),(.8*R_,.45*R_),(.25*R_,.8*R_)],mat(mt),n=7,loc=(loc[0]+dx*r,loc[1]+.1*r*i,loc[2]+dz*r))
+def ohne_tuer(e): tuer_flaeche(e,.035,mat("dark"),False); box(e,(-.42,-.80,.72),(.40,.02,.22),mat("d_sitz",1),us=.5); box(e,(-.27,-.80,1.05),(.14,.02,.62),mat("d_sitz",1),(0,.12,0),us=.5); rohr(e,[(-.92,-.80,1.02),(-.80,-.77,1.12),(-.72,-.77,.98)],.018,mat("grey"))
+def auto_k(x,y,rz=0,stange=True,tuer=True,seite="p_seite",s=1):
+    global SEITE
+    SEITE=seite; e=transporter(x,y,rz,s); SEITE="p_seite"
+    if not stange: ohne_stange(e)
+    if not tuer: ohne_tuer(e)
+    return e
+def kleinwagen(x,y,z,rz,m_):
+    e=ding(None,(x,y,z),rz); P=[(-1.7,.25),(-1.72,.62),(-.95,.78),(-.45,1.22),(.75,1.24),(1.35,.80),(1.62,.72),(1.62,.25)]; n=len(P)
+    flaeche(e,[(a,q*.72,b) for q in(-1,1) for a,b in P],[tuple(range(n)),tuple(range(n,2*n))[::-1]]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],[(.5,.5)]*(2*n),mat(m_))
+    [flaeche(e,[(a,q*.73,b) for a,b in((-.80,.80),(-.42,1.15),(.68,1.17),(1.12,.80))],[(0,1,2,3)],[(0,0),(0,1),(1,1),(1,0)],mat("d_pfuetze")) for q in(-1,1)]
+    [lathe(e,[(.27,-.09),(.27,.09)],mat("dark"),n=9,loc=(a,q*.66,.25),rot=(pi/2,0,0)) or lathe(e,[(.15,-.10),(.15,.10)],mat("chrom"),n=7,loc=(a,q*.66,.25),rot=(pi/2,0,0)) for a in(-1.08,1.0) for q in(-1,1)]; [lathe(e,[(.09,0),(.09,.03)],mat("white",1,.8),n=7,loc=(-1.74,q*.48,.58),rot=(0,-pi/2,0)) for q in(-1,1)]; return e
+def halle(X):
+    b=mat("d_beton",1); w=mat("d_hallwand",1); wn=mat("d_warn",1)
+    box(None,(X,2.5,-.05),(12,16,.1),mat("d_halle",1),us=1.9); box(None,(X+1.55,6.0,1.9),(5.3,.2,3.8),w,us=3.8); box(None,(X-4.9,6.0,1.9),(2.2,.2,3.8),w,us=3.8); box(None,(X-2.45,6.0,3.45),(2.8,.2,.8),w,us=3.8); box(None,(X+4.0,2,1.9),(.2,8,3.8),w,us=3.8); box(None,(X-4.6,2,1.9),(.2,8,3.8),w,us=3.8); box(None,(X,2.5,3.85),(12,9,.1),mat("d_blech",1),us=2)
+    # Tor nach draussen
+    box(None,(X-2.5,14,3.4),(20,.1,11),mat("d_himmel",1,.95)); box(None,(X-2.5,10,-.06),(9,8,.1),mat("d_asphalt",1),us=2.4); hausreihe(X-3.9,12.2,3.4,2.6,"d_haus2"); baum(X-1.55,9.6,3.0,4); [box(None,(X-2.45,5.86,2.98-.10*i),(2.9,.05,.085),mat("grey")) for i in range(4)]; [box(None,(X-2.45+q*1.42,5.85,1.5),(.14,.14,3.0),wn,us=.5) for q in(-1,1)]; kleinwagen(X-2.9,9.0,0,.5,"grey")
+    # Arbeitsgrube, Rollen
+    box(None,(X+.45,.7,.004),(1.15,4.4,.012),mat("dark")); [box(None,(X+.45+q*.62,.7,.012),(.12,4.5,.02),wn,us=.5) for q in(-1,1)]; [lathe(None,[(.07,-.28),(.07,.28)],mat("steel"),n=8,loc=(X+.45+q*1.0,-1.9+.2*i,-.02),rot=(0,pi/2,0)) for q in(-1,1) for i in(0,1)]
+    # Hebebuehne mit Patient
+    for q in(-1,1): box(None,(X+2.6+q*1.15,4.5,1.6),(.18,.22,3.2),mat("blau")); box(None,(X+2.6+q*.75,4.5,1.50),(.8,.12,.09),mat("gold"))
+    kleinwagen(X+2.6,4.5,1.50,-.12,"red"); lathe(None,[(.16,0),(.18,.30)],mat("blau"),n=8,loc=(X+2.5,4.2,0))
+    # Schilder
+    box(None,(X-.12,5.86,3.22),(2.3,.06,.72),mat("d_hu",1,.5)); box(None,(X+.22,5.86,1.95),(.95,.05,.95),mat("d_ruhe",1,.3)); box(None,(X-.68,5.86,2.00),(.72,.05,.72),mat("d_regel",1,.3)); box(None,(X+1.2,5.86,2.45),(.8,.05,.4),mat("d_warten",1,.3))
+    # Werkzeugschrank, Reifen, Kompressor, Besenecke
+    e=ding(None,(X-.45,5.35,0)); box(e,(0,0,.5),(.95,.5,1.0),mat("red")); [box(e,(0,-.26,.14+.16*i),(.86,.02,.13),mat("torte" if 0 else "red")) or box(e,(0,-.28,.17+.16*i),(.5,.02,.025),mat("chrom")) for i in range(6)]; kasten(X-.45,5.3,1.0,.1)
+    for i in range(5): lathe(None,[(.14,0),(.27,.02),(.27,.15),(.14,.17)],mat("dark"),n=10,loc=(X-3.9+.02*(i%2),4.6,.17*i)); lathe(None,[(.14,0),(.27,.02),(.27,.15),(.14,.17)],mat("dark"),n=10,loc=(X-3.35,4.9,.17*(i%3)))
+    e=ding(None,(X+3.3,1.4,0),.3); lathe(e,[(.05,-.45),(.20,-.40),(.20,.40),(.05,.45)],mat("gruen"),n=9,loc=(0,0,.35),rot=(0,pi/2,0)); box(e,(0,0,.64),(.4,.26,.2),mat("grey"))
+    [box(None,(X+x_,y_,3.76),(1.6,.18,.06),mat("white",1,3)) for x_ in(-2.2,.3,2.6) for y_ in(.6,3.4)]; rohr(None,[(X-.9,5.8,2.9),(X+4,5.8,2.9)],.035,mat("gold")); rohr(None,[(X+.9,5.78,.4),(X+.9,5.78,1.5),(X+1.3,5.7,1.2),(X+1.4,5.4,.1),(X+1.0,5.0,.03),(X+.3,4.7,.03)],.022,mat("orange"))
+    for i in range(3): box(None,(X+1.05+.34*i,5.45,.42),(.30,.32,.05),mat("orange")); box(None,(X+1.05+.34*i,5.62,.66),(.30,.05,.40),mat("orange"))
+    skelett(X+1.39,5.42); huetchen(X-1.6,2.6,.2,s=1.1); huetchen(X+2.3,-.6,.4,um=True); streu(X,-2.0,4,2.2,34,["nagel","zettel","nagel","kippe"],4)
+def skelett(x,y):   # wartet seit 1994
+    e=ding(None,(x,y,.45)); w=mat("white"); limb(e,(0,0,.02),(0,.08,.48),.03,.03,w); [limb(e,(-.12,-.02+.012*i,.20+.075*i),(.12,-.02+.012*i,.20+.075*i),.018,.018,w) for i in range(4)]; lathe(e,[(.05,.52),(.10,.60),(.11,.70),(.06,.79)],w,n=8,loc=(0,.06,0)); [box(e,(q*.045,-.055,.69),(.045,.03,.05),mat("dark")) for q in(-1,1)]; box(e,(0,-.05,.58),(.10,.02,.02),mat("dark")); [limb(e,(q*.06,0,.02),(q*.09,-.34,.02),.024,.02,w) or limb(e,(q*.09,-.34,.02),(q*.09,-.34,-.42),.022,.018,w) for q in(-1,1)]; [limb(e,(q*.14,0,.44),(q*.18,-.10,.22),.018,.016,w) or limb(e,(q*.18,-.10,.22),(q*.05,-.24,.22),.016,.014,w) for q in(-1,1)]; box(e,(0,-.28,.24),(.26,.16,.01),mat("zeitung"),(.5,0,0))
