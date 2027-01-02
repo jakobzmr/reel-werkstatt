@@ -560,3 +560,7 @@ Neue Figuren: **Pfarrer** (60, geduldig), **Braut** (30, aus Köln, resolut), **
 Stimmenproben Folge 6 (ElevenLabs): Pfarrer 1 `LTo9oDjTW1FdEgMfiXWQ`, 2 `xnSx1kqbdexKyZjk3726`, 3 `VHYWoxffK1pFlM1dtRb0`; Braut 1 `Hd5gIq4mVkoFXV4qmsRZ`, 2 `oZ93adalcGPeqhpETMt5`, 3 `zvyy63RNSf5TkjmNRMDJ`; Bräutigam 1 `KJGvwDt0zADAAvDmMQEN`, 2 `haNMapediI2iaNrQouti`, 3 `obyuvMAc6jLqllEAMDlv`.
 
 Termin Folge 5: neue Fassung im dichten Look ersetzt die alte, TikTok Sa 2.1.2027, 18 Uhr (statt So 3.1.), vom Nutzer bestätigt am 1.1.
+
+Folge 6, Szenenwahl des Nutzers (2.1.2027): **1B 2A 3A 4A 5A 6A 7B 8A**. Stimmen für Pfarrer, Braut und Bräutigam noch offen.
+Folge 6, Stimmenwahl (2.1.2027): **Pfarrer 1** `LTo9oDjTW1FdEgMfiXWQ`, **Braut 3** `zvyy63RNSf5TkjmNRMDJ`, **Bräutigam 2** `haNMapediI2iaNrQouti`.
+Wunsch des Nutzers (2.1.2027): Die Kirche braucht Hochzeitsmusik. Umsetzung: „Treulich geführt“ (Wagner, gemeinfrei), selbst als Orgel erzeugt; oben laut, unten im Keller dumpf durch den Boden.
