@@ -572,3 +572,40 @@ Nicht noch einmal vorgeschlagen, weil schon gezeigt und nicht gewählt: Wenn Är
 1. **„Wo Sie schon mal da sind…“** (Empfehlung): Willi will bei Frau Schmitz nur einen Hahn reparieren und muss immer absurdere Gefallen tun. Am Ende tropft der Hahn immer noch. Keine neue Stimme.
 2. **Mahlzeit!**: Punkt zwölf ist Pause, egal was gerade platzt. Keine neue Stimme.
 3. **Selbst gemacht**: Ein Heimwerker hat sein Haus selbst angeschlossen, jeder Schalter löst das Falsche aus. Eine neue Stimme.
+
+Gewählt am 02.01.2027: 1. Ideen 2 und 3 sind gestrichen, nicht noch einmal vorschlagen.
+
+## FOLGE 7, gewählt: „Wo Sie schon mal da sind“ – Drehbuch, je Szene A und B (02.01.2027)
+Ziel: höchstens 45 Sekunden, dichter Look, Terminvorschlag Do 07.01.2027, 18 Uhr (nicht bestätigt). **Kernwitz:** Ein tropfender Hahn, immer absurdere Gefallen, und der Hahn tropft am Ende immer noch. Keine neue Stimme. Ton: Willi und Marlies Kölsch, Untertitel Hochdeutsch.
+
+**1. Mitten im Chaos**
+- A: Willi bügelt mit Schürze, Dragan massiert Frau Schmitz die Füße, Can dreht ihr Lockenwickler ein. Willi: „Mer wollte doch nur dä Hahn maache. (Wir wollten doch nur den Hahn reparieren.)“
+- B: Dasselbe Bild. Can hält inne und schaut in die Runde. Can: „Schef, was sind wir eigentlich von Beruf?“ / Willi: „Isch weiß et nit mih. (Ich weiß es nicht mehr.)“
+
+**2. Drei Stunden vorher**
+- A: Der Wasserhahn tropft. Willi hat die Zange schon in der Hand. Willi: „Fünf Minutte. (Fünf Minuten.)“ / Frau Schmitz: „Wo Sie schon mal da sind…“
+- B: Frau Schmitz zieht eine Liste aus der Schürze. Sie rollt bis auf den Boden. Frau Schmitz: „Wo Sie schon mal da sind…“ / Dragan: „Šef. Ist lange Liste.“
+
+**3. Der erste Gefallen**
+- A: Dragan hält die Glühbirne fest. Willi und Can drehen Dragan. Frau Schmitz: „Und wo Sie schon mal oben sind: die Katze!“
+- B: Alle drei ziehen mit aller Kraft an einem Gurkenglas. Frau Schmitz: „Nur kurz das Glas aufmachen.“ / Willi: „Can! De Rohrzang! (Can! Die Rohrzange!)“
+
+**4. Das Klavier**
+- A: Die drei schleppen ein Klavier in den vierten Stock und stellen es keuchend ab. Frau Schmitz: „Ein Stück nach links. Nein. Doch wieder runter.“
+- B: Das Klavier steht endlich oben. Frau Schmitz schaut aus dem Fenster. Frau Schmitz: „Ach. Das gehört nach gegenüber.“ / Dragan: „Šef. Ich kündige.“
+
+**5. Eesch ens ein rauche**
+- A: Willi will vor die Tür. Frau Schmitz drückt ihm den Müll in die Hand. Willi: „Eesch ens ein rauche. (Erst mal eine rauchen.)“ / Frau Schmitz: „Wo Sie schon mal rausgehen…“
+- B: Willi zückt das Feuerzeug. Er muss damit 80 Kerzen auf ihrer Torte anzünden, dann ist es leer. Willi: „Eesch ens ein rauche. (Erst mal eine rauchen.)“ / Frau Schmitz: „Wo Sie schon mal Feuer haben…“
+
+**6. Jetzt wird es verrückt**
+- A: Can springt für den Enkel im Schultheater ein. Er steht als Baum verkleidet auf der Bühne. Can: „Schef, isch bin Baum.“ / Willi: „Dat määs do jot. (Das machst du gut.)“
+- B: Dragan muss am Telefon den Arzt spielen. Frau Schmitz: „Sagen Sie meiner Schwester, Sie sind Arzt.“ / Dragan: „Hier Doktor Dragan. Ist alles kaputt.“
+
+**7. Abends**
+- A: Alle drei sitzen in Strickpullis auf dem Familienfoto. Es blitzt. Dann hört man es tropfen. Frau Schmitz: „Und jetzt alle lächeln!“ / Willi: „Dä Hahn! (Der Hahn!)“
+- B: Alle drei liegen zugedeckt nebeneinander im Bett. Licht aus. Dann hört man es tropfen. Frau Schmitz: „Gute Nacht, Jungs.“ / Willi: „Dä Hahn! (Der Hahn!)“
+
+**8. Die Rechnung**
+- A: Marlies sitzt im Büro am Taschenrechner. Marlies: „Hahn: null Euro. Enkel spille: dreihundert. (Hahn: null Euro. Enkel spielen: dreihundert.)“
+- B: Frau Schmitz kommt zum Bezahlen ins Büro. Marlies drückt ihr einen Besen in die Hand. Marlies: „Wo Se schon ens do sin… (Wo Sie schon mal da sind…)“
