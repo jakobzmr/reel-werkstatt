@@ -653,3 +653,4 @@ Termin: Di 05.01.2027, 18 Uhr. Höchstens 45 Sekunden, dichter Look, erster Auft
 **8. Der Schluss**
 - A: Marlies sitzt im Büro am Taschenrechner. Vor dem Fenster steht der Transit auf Ziegelsteinen. Marlies: „Düür op: null. Auto widder zesamme: vierhundert. (Tür auf: null. Auto wieder zusammen: vierhundert.)“
 - B: Abends ist alles wieder zusammengebaut. Can wirft zufrieden die letzte Tür zu. Klick. Der Schlüssel steckt. Dragan: „Šef. Schlüssel.“
+Auswahl des Nutzers für Folge 8 (02.01.2027): **1A 2A 3A 4A 5A 6B 7A 8B**.
