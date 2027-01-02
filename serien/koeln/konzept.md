@@ -610,3 +610,5 @@ Ziel: höchstens 45 Sekunden, dichter Look, Termin: Tag nach Folge 6. **Kernwitz
 - A: Marlies sitzt im Büro am Taschenrechner. Marlies: „Hahn: null Euro. Enkel spille: dreihundert. (Hahn: null Euro. Enkel spielen: dreihundert.)“
 - B: Frau Schmitz kommt zum Bezahlen ins Büro. Marlies drückt ihr einen Besen in die Hand. Marlies: „Wo Se schon ens do sin… (Wo Sie schon mal da sind…)“
 Termin (Wunsch des Nutzers, 02.01.2027): Folge 7 läuft am Tag nach Folge 6. Bei Folge 6 am Di 05.01. also Mi 06.01.2027, 18 Uhr. Termin von Folge 6 noch nicht bestätigt.
+Auswahl des Nutzers für Folge 7 (02.01.2027): **1B 2A 3A 4B 5B 6A 7A 8B**.
+Termine (Nutzer, 02.01.2027): **Folge 6 am So 03.01., 18 Uhr; Folge 7 am Mo 04.01., 18 Uhr.** „Jeden Tag muss was kommen“: ab jetzt täglich ein Video.
