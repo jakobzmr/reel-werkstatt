@@ -115,7 +115,7 @@ def frame(t):
         m=figur("braeutigam",(.0,.80,h-.80+.05*sin(t*9)),.0,HOCH,hrot=(-.15,0,.2*sin(t*6)),blink=0,jaw=.034,sitz=1); return m
     if s=="hoch": h=.1+2.2*ez((u-.2)/.45); strahl(max(.2,h),.15); reiten(max(.72,h)); pfarrer((-.60,2.42,.12),hrot=(-.35,0,-.2),blink=0); braut((-.82,.40,0),.3,blink=0,hrot=(-.42,0,-.3)); willi((.84,.45,0),-.3,blink=.45); wk=.05*max(0,1-abs(u-.35)*2.5); cam((.0,-3.9,1.5),(0,.9,1.25+.55*ez((u-.2)/.5)),50)
     if s=="ende": strahl(1.95,.15); reiten(1.95); pfarrer((-.55,2.42,.12),hrot=(-.3,0,-.2),blink=0); m=braut((-.72,.35,0),.2,arms=S_,jaw=0); schirm(m,(-.14,-.30,.44)); willi((.58,.15,0),-.15,blink=.4); dragan((1.12,.55,0),-.3); can((-1.25,.6,0),.3); cam((.0,-3.9-.5*p,1.55),(0,.9,1.55),54)
-    if s=="titel": strahl(1.10,.15); figur("braeutigam",(.02,.80,.32),.0,HOCH,hrot=(-.10,0,.15),blink=0,jaw=.036,sitz=1); m=braut((-.66,.55,0),.35,arms=S_,jaw=.03,blink=0,hrot=(-.30,0,-.35)); pfarrer((-.50,2.42,.12),hrot=(-.2,0,-.2),blink=0); m=willi((.50,-.30,0),-.18,jaw=0,blink=.35,hrot=(.02,0,.10)); zigi(m); cam((.0,-3.3,1.60),(.0,.9,1.72),50)
+    if s=="titel": strahl(1.10,.15); figur("braeutigam",(.02,.80,.32),.0,HOCH,hrot=(-.10,0,.15),blink=0,jaw=.036,sitz=1); m=braut((-.66,.55,0),.35,arms=S_,jaw=.03,blink=0,hrot=(-.30,0,-.35)); m=willi((.50,-.30,0),-.18,jaw=0,blink=.35,hrot=(.02,0,.10)); zigi(m); cam((.0,-3.3,1.60),(.0,.9,1.72),50)
     if s in("unten","williu"): flammen(gr); lampe()
     if s=="unten": willi((.34,.72,z),-.1,blink=.3,hrot=(-.15,0,.2)); dragan((-.34,.42,z),.15,hrot=(-.18,.04*tk,-.05)); can((.98,1.0,z),-.45,hrot=(-.35,0,0),blink=0); cam((.02,-2.15+.1*p,z+1.35),(.02,.6,z+1.22),52)
     if s=="williu":
