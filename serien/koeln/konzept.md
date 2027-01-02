@@ -612,3 +612,11 @@ Ziel: höchstens 45 Sekunden, dichter Look, Termin: Tag nach Folge 6. **Kernwitz
 Termin (Wunsch des Nutzers, 02.01.2027): Folge 7 läuft am Tag nach Folge 6. Bei Folge 6 am Di 05.01. also Mi 06.01.2027, 18 Uhr. Termin von Folge 6 noch nicht bestätigt.
 Auswahl des Nutzers für Folge 7 (02.01.2027): **1B 2A 3A 4B 5B 6A 7A 8B**.
 Termine (Nutzer, 02.01.2027): **Folge 6 am So 03.01., 18 Uhr; Folge 7 am Mo 04.01., 18 Uhr.** „Jeden Tag muss was kommen“: ab jetzt täglich ein Video.
+
+## Firmenwagen und Logo (Wunsch vom 02.01.2027)
+**Ford Transit, Bauform der 90er (bis 2000)**, weiß, grüner Streifen, Dachträger mit Leiter, Rohren und Kloschüssel. Marke und Modell echt (Vorgabe des Nutzers), Köln ist Ford-Stadt. Kennzeichen „K·ÖLN 11“ (kann es nicht geben). Logo: Wappen mit drei Kronen, das P ist ein tropfendes Kupferrohr; dazu „PÜTZ & SOHN, Heizung · Sanitär · Köln“, Spruch „Bei uns läuf et.“ Dateien: `auto/transit.py`, `auto/logo.py`, `auto/texturen_auto.py`, Bild `auto/firmenwagen.jpg`. Ab Folge 8 in jeder Folge zeigen.
+
+## Folge 8 (Di 05.01.2027): vorgeschlagen am 02.01.2027, Wahl offen (nicht gewählte danach streichen)
+1. **Geblitzt** (Empfehlung): Marlies legt Willi vier Blitzerfotos vom Firmenwagen hin, jedes verrückter. Auf dem letzten ist sie selbst. Keine neue Stimme.
+2. **Der TÜV**: Der Transit muss durch die Prüfung und zerfällt bei jedem Handgriff. Eine neue Stimme (Prüfer).
+3. **Der Schlüssel steckt**: Ausgesperrt, ganz Köln steht drumherum und weiß es besser. Keine neue Stimme.
