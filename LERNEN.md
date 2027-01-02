@@ -8,9 +8,10 @@ Vor jedem neuen Drehbuch lesen, nach jedem Post ergänzen. Gepostete Reels werde
 | Dixi-Klo | 65 s | nach rund 7,5 Std. | 402 | 16,0 s | 14,4 % | 12 | 0 |
 | Immer so gemacht | 74 oder 75 s | nach rund 1 Std. | 70 | 11,1 s | 1,7 % | ? | 0 |
 | Dieses Jahr noch fertig | 43 s | nach knapp 24 Std. | 776 | 15,3 s | 18,3 % | ? | 0 |
+| Die Kurwa-Kasse | 41 s | nach rund 7 Std. | 809 | 17,3 s | 21,4 % | ? | 4 |
 
 Rechnung: (16,0 - 0,144 x 65) / 0,856 = rund 8 s. So lange bleiben im Schnitt die, die nicht bis zum Ende schauen.
-Bisher nur drei Videos, zu verschiedenen Zeitpunkten abgelesen: Hinweise, keine Beweise.
+Bisher nur vier Videos, zu verschiedenen Zeitpunkten abgelesen: Hinweise, keine Beweise.
 
 Halt mal kurz (73 s): noch vor dem Posten auf den neuen Einstieg umgebaut (Blick voraus: grauer Bart, "Zwanzig Jahre!", dann zurück). Vergleichen, ob weniger Leute bei Sekunde 2 gehen.
 
@@ -23,6 +24,9 @@ Die Kurwa-Kasse (41 s, 1. Januar): Schlag im ersten Bild, Regel steht sofort als
 - "Dixi-Klo" wird viel öfter zu Ende gesehen. Vermutung: ein Ort, ein Problem, das immer dringender wird. Die Zeitreise fängt alle 8 Sekunden neu an, man kann jederzeit gehen.
 
 - "Dieses Jahr noch fertig": bisher bestes Reel, im Schnitt 35 % gesehen (Dixi-Klo rund 25 %). Kürzer und mit laufender Uhr hilft wohl. Die meisten springen aber schon bei 0:01 ab, die Aufrufe enden nach rund 14 Stunden. Zuordnung aus der Länge errechnet (15,3 s / 35 % = rund 43 s).
+
+- "Die Kurwa-Kasse": bestes Reel bisher in allen Werten, im Schnitt 42 % gesehen, erste 4 Follower, nach 7 Stunden schon mehr Aufrufe als Silvester nach 24. Eine Regel, ein Zähler, rund 40 Sekunden: dabei bleiben. Zuordnung aus der Länge errechnet (17,3 s / 42 % = rund 41 s). Die meisten springen weiter bei 0:01 ab, der Schlag im ersten Bild hat das also nicht gelöst. Nächster Versuch: im ersten Bild schon das Ergebnis zeigen (Blick voraus), Text in 3 bis 4 Wörtern.
+- "Nur kurz zum Baumarkt" (44 s): beginnt mit der Kundin, der erste Knall kommt erst bei 2,8 s. Zum Vergleich merken.
 
 ## Prüfliste für den Einstieg
 - [ ] Sekunde 0: Figur groß im Bild und sofort laut, kein Schild, keine leere Kulisse
