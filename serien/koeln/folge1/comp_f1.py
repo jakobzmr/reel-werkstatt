@@ -28,7 +28,7 @@ for i,q in enumerate(F):
     for a_,b_,s_ in T["pov"]:
         if a_<=t<b_: pov(im,s_)
     for a,b,s in T["txt"]:
-        if a<=t<b: r=random.Random(i); big=s[0]=="B" and s[1]=="O"; put(im,s,(380 if not big else 330)+r.randint(-9,9),104 if big else 88,r.choice([5,7,9]) ,W/2+r.randint(-10,10),(255,214,40))
+        if a<=t<b: r=random.Random(i); big=s[0]=="B" and s[1]=="O"; put(im,s,(380 if not big else 330)+r.randint(-9,9),104 if big else int(min(88,88*12.5/len(s))),r.choice([5,7,9]) ,W/2+r.randint(-10,10),(255,214,40))
     ce=lambda x:next((q[1] for q in T["shots"] if q[0]<=x<q[1]),1e9); c=next((l for l in T["lines"] if l[0]-.05<=t<=l[1]+.15 and t<ce(l[1]-.05)-.01),None)
     if c: put(im,c[3],int(H*.735),74 if c[2]=="X" else 50,0,W/2,{"W":(255,255,255),"M":(255,206,226),"O":(226,200,255),"J":(255,214,150),"K":(255,186,130),"R":(255,140,130),"S":(214,236,255),"D":(170,240,170),"C":(150,220,255),"H":(255,190,170),"L":(200,240,225),"N":(255,200,130),"X":(255,214,40),"B":(255,210,235),"G":(200,224,255),"P":(222,214,255)}.get(c[2],(240,240,240))); 
     if c and (best is None or abs(t-(c[0]+.4))<.06): best=im.copy()
