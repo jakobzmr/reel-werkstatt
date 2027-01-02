@@ -26,7 +26,7 @@ Die Kurwa-Kasse (41 s, 1. Januar): Schlag im ersten Bild, Regel steht sofort als
 - "Dieses Jahr noch fertig": bisher bestes Reel, im Schnitt 35 % gesehen (Dixi-Klo rund 25 %). Kürzer und mit laufender Uhr hilft wohl. Die meisten springen aber schon bei 0:01 ab, die Aufrufe enden nach rund 14 Stunden. Zuordnung aus der Länge errechnet (15,3 s / 35 % = rund 43 s).
 
 - "Die Kurwa-Kasse": bestes Reel bisher in allen Werten, im Schnitt 42 % gesehen, erste 4 Follower, nach 7 Stunden schon mehr Aufrufe als Silvester nach 24. Eine Regel, ein Zähler, rund 40 Sekunden: dabei bleiben. Zuordnung aus der Länge errechnet (17,3 s / 42 % = rund 41 s). Die meisten springen weiter bei 0:01 ab, der Schlag im ersten Bild hat das also nicht gelöst. Nächster Versuch: im ersten Bild schon das Ergebnis zeigen (Blick voraus), Text in 3 bis 4 Wörtern.
-- "Nur kurz zum Baumarkt" (44 s): beginnt mit der Kundin, der erste Knall kommt erst bei 2,8 s. Zum Vergleich merken.
+- "Nur kurz zum Baumarkt": vor dem Posten umgebaut (jetzt 45 s): die Dusche stürzt schon im ersten Bild ab, Aufschlag nach 0,2 s, danach brüllt die Kundin. Vergleichen, ob weniger Leute bei 0:01 gehen.
 
 ## Prüfliste für den Einstieg
 - [ ] Sekunde 0: Figur groß im Bild und sofort laut, kein Schild, keine leere Kulisse

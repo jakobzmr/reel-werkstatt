@@ -282,10 +282,20 @@ iz="""
 m=Z_(o+.14,-.50,-.10,hz=.05); alter(m,"Z"); verwildert(o)
 C((o+.0,-2.30+.15*p,1.34),(o+.08,-.3,1.38),49)
 """,
+krach="""
+ui=.17; nach=u>=ui; v_=max(0,u-ui); wk=max(0,1-v_*1.6)
+if nach: lathe(None,[(.95,0),(.95,.012)],mat("dark"),1,.8,n=11,loc=(o+.1,.6,.0)); [box(None,(o+.1+.92*cos(i_*.52),.6+.74*sin(i_*.52),.03),(.26,.16,.09),mat("d_beton",1),(.2*sin(i_),.2*cos(i_*2),i_*.52)) for i_ in range(12)]
+dz=(1.05-36*u*u if not nach else -.35+.06*sin(v_*30)*wk); e_=ding(None,(o+.05,.62,dz+.35),.35); e_.rotation_euler=(.28+(.25*(1-u/ui) if not nach else 0),.22+(.30*(1-u/ui) if not nach else .05*sin(v_*26)*wk),.35); lathe(e_,[(.44,-.10),(.48,0),(.44,.02)],mat("white"),n=10); limb(e_,(.0,.38,0),(.0,.38,1.25),.02,.02,mat("chrom")); rohr(e_,[(0,.38,1.25),(0,.10,1.32),(0,.02,1.26)],.018,mat("chrom")); lathe(e_,[(.09,0),(.03,.05)],mat("chrom"),n=8,loc=(0,.02,1.20)); [limb(e_,(.05*sin(i_),.02+.04*cos(i_),1.18-.25*((t*2+i_*.3)%1)),(.05*sin(i_),.02+.04*cos(i_),1.08-.25*((t*2+i_*.3)%1)),.006,.006,mat("d_pfuetze")) for i_ in range(6)]; box(e_,(.42,.0,.6),(.02,.8,1.2),mat("d_pfuetze"))
+if nach: [lathe(None,[(.02,-.05),(.10+.42*v_,0),(.02,.06)],mat("staub"),n=6,loc=(o+.1+(.75+1.0*v_)*cos(i_*.63),.6+(.55+.7*v_)*sin(i_*.63),.10+.7*v_*(1+.5*(i_%2)))) for i_ in range(10) if v_<.62]; [box(None,(o+.1+(.5+2.3*v_)*cos(i_*.9),.55-(.3+1.5*v_)*abs(sin(i_*.9)),max(.05,.2+(3.2+.4*(i_%3))*v_-7.5*v_*v_)),(.16,.12,.07),mat("d_beton",1),(v_*9+i_,v_*7,i_)) for i_ in range(9)]
+if not nach: [box(None,(o+.1+.5*cos(i_*1.3),.6+.4*sin(i_*1.3),2.1+.2*(i_%3)-6*u),(.12,.10,.05),mat("d_beton",1),(u*9+i_,i_,0)) for i_ in range(6)]
+F_(o+.62,2.05,-.2,hz=.0); s_=.09*wk if nach else 0
+C((o-.12+sh(s_),-3.0+.25*p,1.72+sh(s_)),(o+.12,.9,.98),50)
+""",
 loch="""
 lathe(None,[(.95,0),(.95,.012)],mat("dark"),1,.8,n=11,loc=(o+.1,.6,.0)); [box(None,(o+.1+.92*cos(i_*.52),.6+.74*sin(i_*.52),.03),(.26,.16,.09),mat("d_beton",1),(.2*sin(i_),.2*cos(i_*2),i_*.52)) for i_ in range(12)]
-dz=-.35*ez(u/.25); e_=ding(None,(o+.05,.62,dz+.35),.35); e_.rotation_euler=(.28,.22+.02*sin(t*9),.35); lathe(e_,[(.44,-.10),(.48,0),(.44,.02)],mat("white"),n=10); limb(e_,(.0,.38,0),(.0,.38,1.25),.02,.02,mat("chrom")); rohr(e_,[(0,.38,1.25),(0,.10,1.32),(0,.02,1.26)],.018,mat("chrom")); lathe(e_,[(.09,0),(.03,.05)],mat("chrom"),n=8,loc=(0,.02,1.20)); [limb(e_,(.05*sin(i_),.02+.04*cos(i_),1.18-.25*((t*2+i_*.3)%1)),(.05*sin(i_),.02+.04*cos(i_),1.08-.25*((t*2+i_*.3)%1)),.006,.006,mat("d_pfuetze")) for i_ in range(6)]; box(e_,(.42,.0,.6),(.02,.8,1.2),mat("d_pfuetze"))
-[lathe(None,[(.02,-.05),(.10+.25*u,0),(.02,.06)],mat("staub"),n=6,loc=(o+.1+(.7+.6*u)*cos(i_),.6+(.5+.4*u)*sin(i_),.1+.25*u)) for i_ in range(8) if u<.7]
+dz=-.35 if k.get("ruhe") else -.35*ez(u/.25); e_=ding(None,(o+.05,.62,dz+.35),.35); e_.rotation_euler=(.28,.22+.02*sin(t*9),.35); lathe(e_,[(.44,-.10),(.48,0),(.44,.02)],mat("white"),n=10); limb(e_,(.0,.38,0),(.0,.38,1.25),.02,.02,mat("chrom")); rohr(e_,[(0,.38,1.25),(0,.10,1.32),(0,.02,1.26)],.018,mat("chrom")); lathe(e_,[(.09,0),(.03,.05)],mat("chrom"),n=8,loc=(0,.02,1.20)); [limb(e_,(.05*sin(i_),.02+.04*cos(i_),1.18-.25*((t*2+i_*.3)%1)),(.05*sin(i_),.02+.04*cos(i_),1.08-.25*((t*2+i_*.3)%1)),.006,.006,mat("d_pfuetze")) for i_ in range(6)]; box(e_,(.42,.0,.6),(.02,.8,1.2),mat("d_pfuetze"))
+[lathe(None,[(.02,-.05),(.10+.25*u,0),(.02,.06)],mat("staub"),n=6,loc=(o+.1+(.7+.6*u)*cos(i_),.6+(.5+.4*u)*sin(i_),.1+.25*u)) for i_ in range(8) if u<.7 and not k.get("ruhe")]
+if k.get("ruhe"): box(None,(o-.45,-.15,max(.03,1.9-9*u*u)),(.20,.20,.02),mat("white"),(u*5 if u<.45 else 0,0,.4))
 huetchen(o-.95,.0,.2); C((o-.15+sh(.02),-2.6+.2*p,2.35+sh(.02)),(o+.05,.75,.42),48)
 """,
 alt="""
