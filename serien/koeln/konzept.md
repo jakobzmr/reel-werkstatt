@@ -616,7 +616,40 @@ Termine (Nutzer, 02.01.2027): **Folge 6 am So 03.01., 18 Uhr; Folge 7 am Mo 04.0
 ## Firmenwagen und Logo (Wunsch vom 02.01.2027)
 **Ford Transit, Bauform der 90er (bis 2000)**, weiß, grüner Streifen, Dachträger mit Leiter, Rohren und Kloschüssel. Marke und Modell echt (Vorgabe des Nutzers), Köln ist Ford-Stadt. Kennzeichen „K·ÖLN 11“ (kann es nicht geben). Logo: Wappen mit drei Kronen, das P ist ein tropfendes Kupferrohr; dazu „PÜTZ & SOHN, Heizung · Sanitär · Köln“, Spruch „Bei uns läuf et.“ Dateien: `auto/transit.py`, `auto/logo.py`, `auto/texturen_auto.py`, Bild `auto/firmenwagen.jpg`. Ab Folge 8 in jeder Folge zeigen.
 
-## Folge 8 (Di 05.01.2027): vorgeschlagen am 02.01.2027, Wahl offen (nicht gewählte danach streichen)
-1. **Geblitzt** (Empfehlung): Marlies legt Willi vier Blitzerfotos vom Firmenwagen hin, jedes verrückter. Auf dem letzten ist sie selbst. Keine neue Stimme.
-2. **Der TÜV**: Der Transit muss durch die Prüfung und zerfällt bei jedem Handgriff. Eine neue Stimme (Prüfer).
-3. **Der Schlüssel steckt**: Ausgesperrt, ganz Köln steht drumherum und weiß es besser. Keine neue Stimme.
+## Folge 8: Ideen vom 02.01.2027
+Gewählt: 3 „Der Schlüssel steckt“. Gestrichen, nicht noch einmal vorschlagen: **Geblitzt** (Blitzerfotos vom Firmenwagen), **Der TÜV**.
+
+## FOLGE 8, gewählt: „Der Schlüssel steckt“ – Drehbuch, je Szene A und B (02.01.2027)
+Termin: Di 05.01.2027, 18 Uhr. Höchstens 45 Sekunden, dichter Look, erster Auftritt des Ford Transit. **Kernwitz:** Alle helfen, Dragan zerlegt den Wagen, die Beifahrertür war immer offen. Keine neue Stimme.
+
+**1. Nase an der Scheibe**
+- A: Blick aus dem Wagen: Drei Gesichter kleben platt an der Scheibe. Vorne baumelt der Schlüssel im Zündschloss. Can: „Schef, der Schlüssel steckt.“ / Willi: „Jo. Vun enne. (Ja. Von innen.)“
+- B: Der Transit steht mit Blinker und lautem Radio auf der Straße. Dragan rüttelt am Griff, der Griff bricht ab. Dragan: „Šef. Auto ist jetzt ganz zu.“
+
+**2. Wir sind Profis**
+- A: Willi holt mit der großen Rohrzange aus. Die Alarmanlage heult, die ganze Straße reißt die Fenster auf. Willi: „Mer krije jedes Rohr op! (Wir kriegen jedes Rohr auf!)“
+- B: Can angelt mit einem Draht durch den Fensterspalt. Er zieht stolz etwas heraus. Can: „Schef, isch hab Leberwurst.“ / Willi: „Dat es ming Brut! (Das ist mein Brot!)“
+
+**3. Die Schlauen kommen**
+- A: Dr. Lindlar und der Köbes stellen sich dazu und schauen mit verschränkten Armen zu. Dr. Lindlar: „Im Fernsehen geht das mit einer Kreditkarte.“ / Köbes: „Falsch. Kleiderbügel.“
+- B: Jupp kommt mit Klappstuhl, setzt sich in die erste Reihe und gibt Befehle. Jupp: „Links! Dat andere Links! (Links! Das andere Links!)“
+
+**4. Der Ersatzschlüssel**
+- A: Willi ruft aus der Telefonzelle im Büro an. Marlies blättert im Ordner. Marlies: „Dä Ersatzschlössel? Dä litt em Auto. (Der Ersatzschlüssel? Der liegt im Auto.)“
+- B: Marlies kommt im Taxi und hält feierlich einen Schlüssel hoch. Er passt nicht. Marlies: „Dat es dä vum Klo. (Das ist der vom Klo.)“
+
+**5. Eesch ens ein rauche**
+- A: Willi klopft seine Taschen ab. Dann sieht er die Packung: Sie liegt im Wagen auf dem Armaturenbrett. Willi: „Eesch ens ein rauche. (Erst mal eine rauchen.)“ / Dragan: „Šef. Sind auch drin.“
+- B: Dragan flext am Schloss, die Funken fliegen. Willi hält die Zigarette in die Funken. Jupp löscht ihn mit einem Eimer Wasser. Willi: „Eesch ens ein rauche. (Erst mal eine rauchen.)“ / Jupp: „Et brennt! (Es brennt!)“
+
+**6. Dragan regelt das**
+- A: Dragan hat Räder, Türen und Motor abgeschraubt und ordentlich aufgereiht. Nur die eine Tür ist noch zu. Can: „Schef, das war der Motor.“ / Dragan: „Tür ist nächste.“
+- B: Die Straße feiert ein Fest. Der Köbes verteilt Kölsch, Girlanden hängen am Transit, Dragan schraubt in der Mitte. Köbes: „Noch e Kölsch? (Noch ein Kölsch?)“ / Dragan: „Erst Motor. Dann Kölsch.“
+
+**7. Frau Schmitz**
+- A: Frau Schmitz geht zur Beifahrerseite und zieht am Griff. Die Tür geht auf. Die ganze Straße verstummt. Frau Schmitz: „War doch offen.“
+- B: Frau Schmitz öffnet die Beifahrertür, nimmt ihren Regenschirm heraus, drückt den Knopf runter und schlägt die Tür zu. Frau Schmitz: „So. Jetzt ist zu.“ / Willi: „NÄÄÄ! (NEIIIN!)“
+
+**8. Der Schluss**
+- A: Marlies sitzt im Büro am Taschenrechner. Vor dem Fenster steht der Transit auf Ziegelsteinen. Marlies: „Düür op: null. Auto widder zesamme: vierhundert. (Tür auf: null. Auto wieder zusammen: vierhundert.)“
+- B: Abends ist alles wieder zusammengebaut. Can wirft zufrieden die letzte Tür zu. Klick. Der Schlüssel steckt. Dragan: „Šef. Schlüssel.“
