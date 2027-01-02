@@ -576,7 +576,7 @@ Nicht noch einmal vorgeschlagen, weil schon gezeigt und nicht gewählt: Wenn Är
 Gewählt am 02.01.2027: 1. Ideen 2 und 3 sind gestrichen, nicht noch einmal vorschlagen.
 
 ## FOLGE 7, gewählt: „Wo Sie schon mal da sind“ – Drehbuch, je Szene A und B (02.01.2027)
-Ziel: höchstens 45 Sekunden, dichter Look, Terminvorschlag Do 07.01.2027, 18 Uhr (nicht bestätigt). **Kernwitz:** Ein tropfender Hahn, immer absurdere Gefallen, und der Hahn tropft am Ende immer noch. Keine neue Stimme. Ton: Willi und Marlies Kölsch, Untertitel Hochdeutsch.
+Ziel: höchstens 45 Sekunden, dichter Look, Termin: Tag nach Folge 6. **Kernwitz:** Ein tropfender Hahn, immer absurdere Gefallen, und der Hahn tropft am Ende immer noch. Keine neue Stimme. Ton: Willi und Marlies Kölsch, Untertitel Hochdeutsch.
 
 **1. Mitten im Chaos**
 - A: Willi bügelt mit Schürze, Dragan massiert Frau Schmitz die Füße, Can dreht ihr Lockenwickler ein. Willi: „Mer wollte doch nur dä Hahn maache. (Wir wollten doch nur den Hahn reparieren.)“
@@ -609,3 +609,4 @@ Ziel: höchstens 45 Sekunden, dichter Look, Terminvorschlag Do 07.01.2027, 18 Uh
 **8. Die Rechnung**
 - A: Marlies sitzt im Büro am Taschenrechner. Marlies: „Hahn: null Euro. Enkel spille: dreihundert. (Hahn: null Euro. Enkel spielen: dreihundert.)“
 - B: Frau Schmitz kommt zum Bezahlen ins Büro. Marlies drückt ihr einen Besen in die Hand. Marlies: „Wo Se schon ens do sin… (Wo Sie schon mal da sind…)“
+Termin (Wunsch des Nutzers, 02.01.2027): Folge 7 läuft am Tag nach Folge 6. Bei Folge 6 am Di 05.01. also Mi 06.01.2027, 18 Uhr. Termin von Folge 6 noch nicht bestätigt.
