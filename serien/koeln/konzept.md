@@ -564,3 +564,11 @@ Termin Folge 5: neue Fassung im dichten Look ersetzt die alte, TikTok Sa 2.1.202
 Folge 6, Szenenwahl des Nutzers (2.1.2027): **1B 2A 3A 4A 5A 6A 7B 8A**. Stimmen für Pfarrer, Braut und Bräutigam noch offen.
 Folge 6, Stimmenwahl (2.1.2027): **Pfarrer 1** `LTo9oDjTW1FdEgMfiXWQ`, **Braut 3** `zvyy63RNSf5TkjmNRMDJ`, **Bräutigam 2** `haNMapediI2iaNrQouti`.
 Wunsch des Nutzers (2.1.2027): Die Kirche braucht Hochzeitsmusik. Umsetzung: „Treulich geführt“ (Wagner, gemeinfrei), selbst als Orgel erzeugt; oben laut, unten im Keller dumpf durch den Boden.
+
+Entscheidung des Nutzers (02.01.2027): Die alten Folgen bleiben im alten Look online, nichts löschen oder neu hochladen.
+
+## Folge 7: neue Vorschläge am 02.01.2027, Wahl offen (nicht gewählte danach streichen)
+Nicht noch einmal vorgeschlagen, weil schon gezeigt und nicht gewählt: Wenn Ärzte wie Handwerker arbeiten, Was steckt im Klo?, Marlies auf der Baustelle, Das Klo aus Japan.
+1. **„Wo Sie schon mal da sind…“** (Empfehlung): Willi will bei Frau Schmitz nur einen Hahn reparieren und muss immer absurdere Gefallen tun. Am Ende tropft der Hahn immer noch. Keine neue Stimme.
+2. **Mahlzeit!**: Punkt zwölf ist Pause, egal was gerade platzt. Keine neue Stimme.
+3. **Selbst gemacht**: Ein Heimwerker hat sein Haus selbst angeschlossen, jeder Schalter löst das Falsche aus. Eine neue Stimme.
